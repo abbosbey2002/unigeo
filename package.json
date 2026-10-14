@@ -1,0 +1,11 @@
+{
+  "name": "unigeo-web-site",
+  "private": true,
+  "scripts": {
+    "build": "python3 scripts/build_html.py && tailwindcss -i ./src/input.css -o ./dist/styles.css --minify",
+    "dev": "tailwindcss -i ./src/input.css -o ./dist/styles.css --watch"
+  },
+  "devDependencies": {
+    "tailwindcss": "3.4.17"
+  }
+}

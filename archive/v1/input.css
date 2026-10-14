@@ -1,0 +1,46 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  html.a11y-large { font-size: 118.75%; }
+  body { @apply bg-white font-sans text-stone-900 antialiased; font-size: 1.0625rem; line-height: 1.6; }
+  :focus-visible { outline: 3px solid theme('colors.lapis.600'); outline-offset: 3px; border-radius: 4px; }
+  [id] { scroll-margin-top: 6rem; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  /* Ko'zi ojizlar rejimi: yuqori kontrast, rasmlar oq-qora */
+  html.a11y-contrast body { background: #fff; color: #000; }
+  html.a11y-contrast img { filter: grayscale(1) contrast(1.1); }
+  html.a11y-contrast .text-stone-600, html.a11y-contrast .text-stone-500 { color: #111 !important; }
+}
+
+@layer components {
+  .btn { @apply inline-flex whitespace-nowrap min-h-[44px] items-center justify-center gap-2 rounded-lg px-5 py-2.5 font-semibold transition-colors duration-200; }
+  .btn-primary { @apply btn bg-forest-700 text-white hover:bg-forest-800; }
+  .btn-outline { @apply btn border border-stone-300 bg-white text-forest-800 hover:border-forest-700 hover:bg-forest-50; }
+  .eyebrow { @apply text-sm font-semibold tracking-wide text-garnet-600; }
+  .h2 { @apply font-display text-3xl font-semibold leading-tight text-stone-900 sm:text-4xl; }
+  .link-arrow { @apply inline-flex min-h-[44px] items-center gap-1.5 font-semibold text-forest-700 underline-offset-4 hover:underline; }
+  .tab[aria-selected="true"] { @apply bg-forest-700 text-white; }
+  /* Yopiq panel display:none — joy egallamaydi, gorizontal scroll bermaydi */
+  .nav-panel { @apply absolute left-0 top-full hidden w-[min(40rem,90vw)] rounded-xl border border-stone-200 bg-white p-6 shadow-xl; }
+  .nav-item[data-open="true"] .nav-panel { @apply block; }
+}
+
+/* Imzo element: stratigrafik kesim */
+.strata-layer { position: relative; }
+.strata-layer::after { content: ""; position: absolute; inset: auto 0 -1px 0; height: 6px;
+  background: radial-gradient(circle at 3px 3px, rgba(0,0,0,.14) 1.2px, transparent 1.6px) 0 0/14px 6px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+@media print {
+  header, footer, .no-print { display: none !important; }
+  body { font-size: 11pt; }
+  a { color: #000; text-decoration: underline; }
+}

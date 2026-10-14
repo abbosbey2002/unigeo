@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { -webkit-text-size-adjust: 100%; }
+  html.a11y-large { font-size: 118.75%; }
+  body { @apply bg-basalt-950 font-sans text-basalt-200 antialiased; font-size: 1.0625rem; line-height: 1.6; }
+  :focus-visible { outline: 3px solid theme('colors.gold.400'); outline-offset: 3px; border-radius: 6px; }
+  /* Yorug' qatlamlarda fokus halqasi qorong'i (1.4.11) */
+  .tex-limestone :focus-visible, .tex-graph :focus-visible { outline-color: theme('colors.basalt.950'); }
+  /* JS bo'lsa tab panellari yashiriladi; JS'siz — hammasi ko'rinadi, tab tugmalari yo'q */
+  .js [data-js-hidden] { display: none; }
+  .no-js [role="tablist"] { display: none; }
+  [id] { scroll-margin-top: 5rem; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+  html.a11y-contrast { filter: contrast(1.15); }
+  html.a11y-contrast img { filter: grayscale(1); }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap rounded-full px-6 font-semibold transition-colors duration-200; }
+  .btn-gold { @apply btn bg-gold-500 text-basalt-950 hover:bg-gold-300; }
+  .btn-ghost { @apply btn border border-basalt-600 text-white hover:border-gold-400 hover:text-gold-300; }
+  .btn-dark { @apply btn bg-basalt-900 text-white hover:bg-basalt-700; }
+  /* Chuqurlik yorlig'i: har bir bo'lim qaysi qatlamda ekanini bildiradi */
+  .depth-tag { @apply inline-flex items-center gap-2 font-mono text-xs font-medium uppercase tracking-[0.18em]; }
+  .depth-tag::before { content: ""; @apply inline-block h-px w-8 bg-current; }
+  .h-layer { @apply font-display text-[1.7rem] [overflow-wrap:anywhere] min-[400px]:text-[2rem] font-semibold leading-[1.05] tracking-tight sm:text-5xl lg:text-6xl; }
+  .nav-panel { @apply absolute left-0 top-full hidden w-[min(36rem,90vw)] rounded-2xl border border-basalt-700 bg-basalt-900 p-5 shadow-2xl; }
+  .nav-item[data-open="true"] .nav-panel { @apply block; }
+  .nav-link { @apply block rounded-lg px-3 py-2.5 text-basalt-200 hover:bg-basalt-800 hover:text-white; }
+}
+
+/* ---------- Qatlam teksturalari (CSS gradient, rasm yuklanmaydi) ---------- */
+.tex-soil {
+  background-color: theme('colors.basalt.900');
+  background-image: radial-gradient(rgba(235,185,63,.06) 1px, transparent 1.5px), radial-gradient(rgba(255,255,255,.035) 1px, transparent 1.5px);
+  background-size: 18px 18px, 11px 11px; background-position: 0 0, 5px 7px;
+}
+.tex-limestone {
+  background-color: theme('colors.limestone.100');
+  background-image: linear-gradient(transparent 31px, rgba(10,14,12,.06) 32px), linear-gradient(90deg, transparent 63px, rgba(10,14,12,.05) 64px);
+  background-size: 100% 32px, 128px 32px;
+}
+.tex-graph {
+  background-color: theme('colors.limestone.50');
+  background-image: linear-gradient(rgba(59,125,216,.10) 1px, transparent 1px), linear-gradient(90deg, rgba(59,125,216,.10) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+.tex-granite {
+  background-color: theme('colors.basalt.800');
+  background-image: radial-gradient(rgba(219,129,89,.10) 2px, transparent 2.5px), radial-gradient(rgba(255,255,255,.05) 1.5px, transparent 2px), radial-gradient(rgba(0,0,0,.25) 2px, transparent 2.5px);
+  background-size: 23px 19px, 13px 17px, 31px 29px;
+}
+/* Qatlam chegarasi — to'lqinsimon kontakt chizig'i */
+.contact-line { display: block; width: 100%; height: 48px; }
+
+/* ---------- Kern (burg'ilash namunasi) ---------- */
+.core {
+  position: relative; border-radius: 999px; overflow: hidden;
+  background: var(--bands);
+  box-shadow: inset 0 10px 14px -8px rgba(255,255,255,.35), inset 0 -14px 16px -8px rgba(0,0,0,.55), 0 6px 16px rgba(0,0,0,.35);
+  transition: transform .35s cubic-bezier(.2,.8,.2,1);
+}
+.core::after { /* silindr hajmi */
+  content: ""; position: absolute; inset: 0; border-radius: inherit;
+  background: linear-gradient(180deg, rgba(255,255,255,.18) 0%, rgba(255,255,255,0) 35%, rgba(0,0,0,0) 60%, rgba(0,0,0,.35) 100%);
+  pointer-events: none;
+}
+.core-slot:hover .core, .core-slot:focus-visible .core { transform: translateX(14px); }
+.core-box { background: linear-gradient(180deg, #4A3424, #3A281B); box-shadow: inset 0 0 0 6px #5B412D, inset 0 0 0 7px #2A1C12, 0 30px 60px -20px rgba(0,0,0,.6); }
+
+/* ---------- Kirish animatsiyalari (faqat JS yoqilganda) ---------- */
+.js .reveal { opacity: 0; transform: translateY(28px); transition: opacity .6s ease, transform .6s cubic-bezier(.2,.8,.2,1); }
+.js .reveal.is-in { opacity: 1; transform: none; }
+.js .log-path { stroke-dasharray: var(--len, 3000); stroke-dashoffset: var(--len, 3000); transition: stroke-dashoffset 2.2s cubic-bezier(.4,0,.2,1); }
+.js .is-in .log-path { stroke-dashoffset: 0; }
+/* 2.2.2: foydalanuvchi barcha harakatni to'xtata oladi */
+html.paused *, html.paused *::before, html.paused *::after { animation-play-state: paused !important; }
+.marquee { animation: marquee 50s linear infinite; }
+.marquee > span { padding-right: 2.5rem; }
+@keyframes marquee { to { transform: translateX(-50%); } }
+.route { stroke-dasharray: 6 8; animation: route-flow 1.2s linear infinite; }
+@keyframes route-flow { to { stroke-dashoffset: -28; } }
+.ping { transform-box: fill-box; transform-origin: center; animation: ping 2.4s ease-out infinite; }
+@keyframes ping { 0% { transform: scale(.6); opacity: .9; } 100% { transform: scale(3.2); opacity: 0; } }
+.magma { background: radial-gradient(120% 140% at 50% 0%, #F3CD72 0%, #DB8159 18%, #B3263A 38%, #3A0F14 62%, #0A0E0C 80%); }
+.bit-track { background-image: linear-gradient(90deg, theme('colors.gold.500') 0 50%, transparent 50% 100%); background-size: 14px 2px; background-repeat: repeat-x; background-position: 0 50%; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .js .reveal { opacity: 1; transform: none; }
+  .js .log-path { stroke-dashoffset: 0; }
+}
+
+@media print {
+  header, footer, canvas, .no-print { display: none !important; }
+  body { background: #fff; color: #000; }
+}
