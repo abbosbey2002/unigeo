@@ -1,10 +1,19 @@
-# Task: Redesign News & Events Section (Editorial Magazine Grid)
-The client specifically requested Option A for News & Events: `unimelb.edu.au`'s signature asymmetric grid featuring 1 large featured story and 3–4 smaller secondary items.
+# 05 — News & Events Bento Grid (`newuu.uz` `1 + 2 + 4` Layout)
 
-## Requirements:
-1. **Asymmetric Layout (Desktop 12-col grid):**
-   - **Left (6 or 7 cols):** 1 large **Featured News Card** with a high-res image, category tag (e.g., `Ilm-fan`, `Xalqaro`, `Qabul`), publication date, bold headline, and a 2–3 line excerpt.
-   - **Right (5 or 6 cols):** A vertical stack or 2x2 grid of **3–4 Compact News & Upcoming Events Cards** (clean thumbnail on the left + date, category, and 2-line clamped title on the right).
-2. **Header & Footer of Section:**
-   - Section title `"Yangiliklar va E’lonlar"` on the left, subtle filter tabs (`Barchasi`, `Yangiliklar`, `Tadbirlar`) and `"Barcha yangiliklar →"` link on the right.
-3. **Data Wiring:** Preserve existing mock/API news arrays from the codebase, ensuring date formatting is consistent and broken images have a clean fallback.
+## Objective
+Upgrade the News & Events section (`#yangiliklar`) from `1 + 4` into `newuu.uz`'s signature **3-column `1 + 2 + 4` Bento Magazine Grid**, powered by `src/news.js` (`api.unigeo.uz`) with static fallback and `dd.mm.yyyy` dates.
+
+## Specifications
+1. **Header Row:**
+   - Left: Eyebrow + Two-tone heading (`"Yangiliklar"` + `"va E’lonlar"` in `#0E4A33`).
+   - Right: Subtle pill filter tabs (`Barchasi`, `Yangiliklar`, `Tadbirlar`) + `"Barcha yangiliklar →"` (`news.html`).
+
+2. **3-Column Bento Grid (`lg:grid-cols-12`, `7` visible stories = `HOME_SHOW = 7`, fetching `HOME_PAGE = 10`):**
+   - **Left (`lg:col-span-5`) — 1 Large Featured Story:** `16:10` image with floating bottom-left brand-green date badge (`15.12.2026`), category tag, bold serif headline, and 2–3 line excerpt.
+   - **Center (`lg:col-span-3`) — 2 Medium Stacked Cards:** Compact `16:10` image cards with floating date badge, category tag, and 2–3 line headline.
+   - **Right (`lg:col-span-4`) — 4 Compact Horizontal Cards:** Left `4:3` thumbnail + right category tag, date, and 2-line clamped headline.
+   - Subtle geometric lattice/topographic SVG backdrop accent behind the right side of the section (`pointer-events-none`, low opacity).
+
+3. **Data Wiring & Resilience:**
+   - Preserve `src/news.js` sanitization (`DOMParser` allowlist), `referrerPolicy = 'no-referrer'` for `api.unigeo.uz/media/*`, empty-title filtering, and `[data-empty]` fallback placeholder.
+   - Keep `news.html` archive & article reader working seamlessly.
