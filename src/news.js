@@ -10,7 +10,7 @@
   const LIST = '/api/main/news/';
   const TIMEOUT_MS = 12000;
   const CAT_NEWS = 2, CAT_ANN = 1;          // news-categories: 2 = Yangilik, 1 = Elon
-  const HOME_PAGE = 8, HOME_MAX_PAGES = 1;  // fetch 8 so filtering empty-title CMS items still yields 1 + 4 editorial cards
+  const HOME_PAGE = 8, HOME_MAX_PAGES = 3;  // fetch 8 so filtering empty-title CMS items still yields 1 + 4 editorial cards; "Load more" up to 3 pages
   const HOME_SHOW = 5;
   const PAGE = 12, AUTO_PAGES = 5;          // news.html: 5 sahifa avtomatik, keyin tugma (footer'ga yetish uchun)
 
@@ -355,6 +355,15 @@
     const say = (msg) => { status.textContent = ''; setTimeout(() => { status.textContent = msg; }, 50); };
 
     const editorial = panel.classList.contains('news-editorial');
+    function moreGrid() {
+      let grid = $('.news-more-grid', panel);
+      if (!grid) {
+        grid = document.createElement('div');
+        grid.className = 'news-more-grid news-grid';
+        panel.appendChild(grid);
+      }
+      return grid;
+    }
     function render(feed) {
       panel.removeAttribute('aria-busy');
       panel.replaceChildren();
@@ -367,6 +376,10 @@
             col.className = 'news-secondary-col';
             shown.slice(1).forEach((it) => col.appendChild(makeCard(it, false)));
             panel.appendChild(col);
+          }
+          if (feed.page > 1 && feed.items.length > HOME_SHOW) {
+            const dst = moreGrid();
+            feed.items.slice(HOME_SHOW).forEach((it) => dst.appendChild(makeCard(it, false)));
           }
         } else {
           feed.items.forEach((it) => panel.appendChild(makeCard(it, false)));
@@ -393,16 +406,23 @@
     function append(manual) {
       const feed = current;
       if (!feed || feed.loading || feed.done) return Promise.resolve();
+      const shownCount = panel.querySelectorAll('.news-card').length;
       more.disabled = true;
       $('.news-state', panel)?.remove();
       return loadNext(feed).then((fresh) => {
         if (current !== feed) return;
-        const before = panel.querySelectorAll('.news-card').length;
-        fresh.forEach((it, i) => panel.appendChild(makeCard(it, before === 0 && i === 0)));
-        if (fresh.length) say(t().added(fresh.length));
+        const extra = editorial ? feed.items.slice(shownCount) : fresh;
+        const dst = editorial ? moreGrid() : panel;
+        let firstNew = null;
+        extra.forEach((it, i) => {
+          const card = makeCard(it, !editorial && shownCount === 0 && i === 0);
+          if (i === 0) firstNew = card;
+          dst.appendChild(card);
+        });
+        if (extra.length) say(t().added(extra.length));
         sync(feed);
         // Tugma yo'qolsa fokus yo'qolmasin — yangi birinchi kartaga
-        if (manual && more.hidden && fresh.length) $('.news-card a', panel.children[before])?.focus();
+        if (manual && more.hidden && firstNew) $('a', firstNew)?.focus();
       }).catch(() => {
         if (current !== feed) return;
         panel.appendChild(stateBox('error', () => append(true)));

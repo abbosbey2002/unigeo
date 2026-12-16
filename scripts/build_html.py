@@ -82,8 +82,11 @@ def nav():
     for pid, key, label, extra, links in NAV:
         items = ''.join(
             f'<a class="nav-link" href="{e(h)}">'
-            f'<span class="block font-semibold text-fg" data-i18n="{e(lk)}">{e(t)}</span>'
+            f'<span class="min-w-0 flex-1">'
+            f'<span class="nav-link-title" data-i18n="{e(lk)}">{e(t)}</span>'
             f'<span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="{e(dk)}">{e(desc)}</span>'
+            f'</span>'
+            f'{icon("arrow", "nav-link-arrow")}'
             f'</a>'
             for h, lk, t, dk, desc in links
         )
@@ -398,23 +401,29 @@ def stats():
 
 # ---------- Official Ministries & Strategic Partners (from api.unigeo.uz/api/main/foydali-havolalar/) ----------
 PARTNERS = [
-    ('ptMinGeo', 'Tog‘-kon sanoati va geologiya vazirligi', 'https://gov.uz/oz/mingeo', 'MKG'),
-    ('ptMinEdu', 'Oliy ta’lim, fan va innovatsiyalar vazirligi', 'https://gov.uz/oz/edu', 'OTV'),
-    ('ptNgmk', 'Navoiy kon-metallurgiya kombinati', 'https://www.ngmk.uz/uz', 'NKMK'),
-    ('ptAgmk', 'Olmaliq kon-metallurgiya kombinati', 'https://agmk.uz/', 'OKMK'),
-    ('ptUng', 'O‘zbekneftgaz AJ', 'https://www.ung.uz/', 'UNG'),
-    ('ptUran', 'Navoiyuran DK', 'https://navoiyuran.uz/', 'NU'),
+    ('ptMinGeo', 'Tog‘-kon sanoati va geologiya vazirligi', 'ptRoleMin', 'Davlat boshqaruvi', 'https://gov.uz/oz/mingeo', 'assets/partners/mingeo.jpg'),
+    ('ptMinEdu', 'Oliy ta’lim, fan va innovatsiyalar vazirligi', 'ptRoleMin', 'Davlat boshqaruvi', 'https://gov.uz/oz/edu', 'assets/partners/minedu.jpg'),
+    ('ptNgmk', 'Navoiy kon-metallurgiya kombinati', 'ptRoleInd', 'Strategik hamkor', 'https://www.ngmk.uz/uz', 'assets/partners/ngmk.png'),
+    ('ptAgmk', 'Olmaliq kon-metallurgiya kombinati', 'ptRoleInd', 'Strategik hamkor', 'https://agmk.uz/', 'assets/partners/agmk.png'),
+    ('ptUng', 'O‘zbekneftgaz AJ', 'ptRoleInd', 'Strategik hamkor', 'https://www.ung.uz/', 'assets/partners/ung.png'),
+    ('ptUran', 'Navoiyuran DK', 'ptRoleInd', 'Strategik hamkor', 'https://navoiyuran.uz/', 'assets/partners/navoiyuran.jpg'),
 ]
 
 
 def partners():
     return '\n      '.join(
         f'<a href="{e(href)}" target="_blank" rel="noopener noreferrer" '
-        f'class="group flex items-center gap-3 rounded-lg border border-line bg-surface-2 px-4 py-3 grayscale opacity-80 transition-all duration-150 hover:border-brand hover:bg-surface hover:opacity-100 hover:grayscale-0">'
-        f'<span class="grid h-9 w-9 shrink-0 place-items-center rounded-md bg-brand-soft text-xs font-bold tracking-tight text-brand transition-colors group-hover:bg-brand group-hover:text-brand-on" aria-hidden="true">{e(abbr)}</span>'
-        f'<span class="text-xs font-medium leading-snug text-fg-2 group-hover:text-fg" data-i18n="{k}">{e(name)}</span>'
+        f'class="group flex items-center gap-3.5 rounded-xl border border-line bg-surface p-4 transition-all duration-150 hover:-translate-y-0.5 hover:border-brand hover:shadow-md">'
+        f'<span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-lg bg-white p-1.5 ring-1 ring-line/80">'
+        f'<img src="{e(logo)}" alt="" width="40" height="40" loading="lazy" decoding="async" class="h-full w-full object-contain grayscale-[35%] transition-all duration-150 group-hover:grayscale-0">'
+        f'</span>'
+        f'<span class="min-w-0 flex-1">'
+        f'<span class="block text-sm font-semibold leading-snug text-fg group-hover:text-brand" data-i18n="{k}">{e(name)}</span>'
+        f'<span class="mt-0.5 block text-xs text-fg-3" data-i18n="{rk}">{e(role)}</span>'
+        f'</span>'
+        f'<span class="shrink-0 text-fg-3 transition-transform duration-150 group-hover:translate-x-0.5 group-hover:text-brand">{icon("ext", "h-4 w-4", "1.75")}</span>'
         f'</a>'
-        for k, name, href, abbr in PARTNERS
+        for k, name, rk, role, href, logo in PARTNERS
     )
 
 

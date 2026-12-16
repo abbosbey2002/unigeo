@@ -40,6 +40,9 @@
 
     item.addEventListener('pointerenter', (e) => {
       if (e.pointerType === 'touch') return;
+      if (document.activeElement && document.activeElement.closest('#desktopNav') && !item.contains(document.activeElement)) {
+        document.activeElement.blur();
+      }
       clearTimeout(closeTimers.get(item));
       closeAllNav(item);
       setItemOpen(item, true);
@@ -467,6 +470,8 @@
       statIntl: 'Зарубежных вузов-партнёров',
 
       partnersTitle: 'Министерства и стратегические партнёры',
+      ptRoleMin: 'Государственное ведомство',
+      ptRoleInd: 'Стратегический партнёр',
       ptMinGeo: 'Министерство горнодобывающей промышленности и геологии',
       ptMinEdu: 'Министерство высшего образования, науки и инноваций',
       ptNgmk: 'Навоийский горно-металлургический комбинат',
@@ -709,6 +714,8 @@
       statIntl: 'International partner universities',
 
       partnersTitle: 'Ministries & Strategic Industry Partners',
+      ptRoleMin: 'Government Ministry',
+      ptRoleInd: 'Strategic Partner',
       ptMinGeo: 'Ministry of Mining Industry and Geology',
       ptMinEdu: 'Ministry of Higher Education, Science and Innovations',
       ptNgmk: 'Navoi Mining and Metallurgical Combine',
