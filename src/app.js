@@ -1,4 +1,4 @@
-// Progressive enhancement: JS'siz ham sahifa to'liq o'qiladi (barcha dasturlar va xizmatlar ko'rinadi).
+// Progressive enhancement: page works cleanly even without JS.
 (function () {
   'use strict';
 
@@ -10,182 +10,98 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
-  // ================= 1. Hero slayder (WAI-ARIA carousel: pauza, hover/fokusda to'xtaydi, reduced-motion'da avtomatik emas) =================
-  (function heroSlider() {
-    const hero = $('#hero');
-    if (!hero) return;
-    const slides = $$('.slide', hero), btns = $$('[data-go]', hero), wrap = $('#slides');
-    const pauseBtn = $('#slidePause');
-    const SLIDE_MS = 7000;
-    hero.style.setProperty('--slide-ms', SLIDE_MS + 'ms');
-    let cur = 0, userPaused = reduceMotion || storage.get('unigeo.slides') === 'off', hovered = false, focused = false, onScreen = true;
-
-    // Rasmlar: 1-slayd darhol; qolganlari sahifa yuklangach (birinchi ekran tezligiga ta'sir qilmaydi)
-    const loadImg = (i) => {
-      const img = $('img', slides[i]);
-      if (!img || !img.dataset.src) return;
-      img.srcset = img.dataset.srcset; img.src = img.dataset.src;
-      delete img.dataset.src; delete img.dataset.srcset;
-    };
-    const loadAll = () => slides.forEach((_, i) => loadImg(i));
-    if (document.readyState === 'complete') setTimeout(loadAll, 300);
-    else window.addEventListener('load', () => setTimeout(loadAll, 300));
-
-    function syncState() {
-      const held = hovered || focused || !onScreen || document.hidden;
-      hero.classList.toggle('is-paused', userPaused);
-      hero.classList.toggle('is-held', held);
-      hero.classList.toggle('is-offscreen', !onScreen || document.hidden);
-      wrap.setAttribute('aria-live', userPaused || focused ? 'polite' : 'off');
-      pauseBtn.setAttribute('aria-pressed', String(userPaused));
-      $('use', pauseBtn).setAttribute('href', userPaused ? '#i-play' : '#i-pause');
-    }
-
-    function go(n) {
-      n = (n + slides.length) % slides.length;
-      if (n === cur) return;
-      loadImg(n); loadImg((n + 1) % slides.length);
-      slides.forEach((sl, i) => {
-        const on = i === n;
-        sl.classList.toggle('is-active', on);
-        if (on) sl.removeAttribute('aria-hidden'); else sl.setAttribute('aria-hidden', 'true');
-      });
-      btns.forEach((b, i) => { if (i === n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
-      cur = n;
-    }
-
-    // Vaqt — faol plashkadagi CSS chiziq animatsiyasi; tugaganda keyingi slayd. Pauza = animation-play-state.
-    hero.addEventListener('animationend', (e) => {
-      if (e.animationName === 'slide-progress' && !userPaused) go(cur + 1);
-    });
-
-    btns.forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.go))));
-    $('#slidePrev').addEventListener('click', () => go(cur - 1));
-    $('#slideNext').addEventListener('click', () => go(cur + 1));
-    pauseBtn.addEventListener('click', () => {
-      userPaused = !userPaused;
-      storage.set('unigeo.slides', userPaused ? 'off' : 'on');
-      syncState();
-    });
-    if (reduceMotion) pauseBtn.hidden = true;
-
-    hero.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovered = true; syncState(); } });
-    hero.addEventListener('pointerleave', () => { hovered = false; syncState(); });
-    // Faqat klaviatura fokusi ushlab turadi (sichqoncha/teginish bilan bosish avtomatik almashishni jim to'xtatmasin)
-    hero.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) { focused = true; syncState(); } });
-    hero.addEventListener('focusout', (e) => { if (!hero.contains(e.relatedTarget)) { focused = false; syncState(); } });
-    hero.addEventListener('keydown', (e) => {
-      if (!e.target.closest('#legend')) return;
-      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); btns[cur].focus(); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); btns[cur].focus(); }
-      if (e.key === 'Home') { e.preventDefault(); go(0); btns[cur].focus(); }
-      if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); btns[cur].focus(); }
-    });
-
-    // Sensorli ekranda surish
-    let x0 = null, y0 = 0;
-    wrap.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { x0 = e.clientX; y0 = e.clientY; } });
-    wrap.addEventListener('pointerup', (e) => {
-      if (x0 === null) return;
-      const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
-      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
-    });
-    wrap.addEventListener('pointercancel', () => { x0 = null; });
-
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; syncState(); }).observe(hero);
-    }
-    document.addEventListener('visibilitychange', syncState);
-    syncState();
-  })();
-
-  // ================= 1b. Dala: dron videosi (build_html.py → DRONE_VIDEO). Ko'ringanda yuklanadi va o'ynaydi =================
-  (function droneVideo() {
-    const box = $('[data-drone]');
-    if (!box) return;
-    const video = $('video', box), btn = $('[data-drone-toggle]', box);
-    const saveData = navigator.connection && navigator.connection.saveData;
-    let loaded = false, userPaused = reduceMotion || saveData;
-    const load = () => {
-      if (loaded) return; loaded = true;
-      $$('source', video).forEach((s) => { s.src = s.dataset.src; });
-      video.load();
-    };
-    const sync = () => {
-      btn.setAttribute('aria-pressed', String(userPaused));
-      $('use', btn).setAttribute('href', userPaused ? '#i-play' : '#i-pause');
-    };
-    const play = () => { load(); const pr = video.play(); if (pr) pr.catch(() => { userPaused = true; sync(); }); };
-    video.addEventListener('play', sync);
-    video.addEventListener('pause', sync);
-    btn.addEventListener('click', () => { userPaused = !userPaused; if (userPaused) video.pause(); else play(); sync(); });
-    if ('IntersectionObserver' in window) {
-      new IntersectionObserver(([en]) => {
-        if (!en.isIntersecting) video.pause(); else if (en.intersectionRatio >= 0.4 && !userPaused && video.paused) play();
-      }, { threshold: 0.4 }).observe(box);
-    }
-    sync();
-  })();
-
-  // ================= 2. Mega-menyu =================
+  // ================= 1. Navigation Mega-Menu (smooth hover + click + keyboard) =================
   const navItems = $$('#desktopNav .nav-item');
+  const closeTimers = new WeakMap();
+
+  function setItemOpen(item, open) {
+    const t = $('.nav-trigger', item);
+    item.dataset.open = String(open);
+    t.setAttribute('aria-expanded', String(open));
+    $('svg', t).classList.toggle('rotate-180', open);
+  }
+
   function closeAllNav(except) {
     navItems.forEach((item) => {
       if (item === except) return;
-      item.dataset.open = 'false';
-      const t = $('.nav-trigger', item);
-      t.setAttribute('aria-expanded', 'false');
-      $('svg', t).classList.remove('rotate-180');
+      clearTimeout(closeTimers.get(item));
+      setItemOpen(item, false);
     });
   }
+
   navItems.forEach((item) => {
     const trigger = $('.nav-trigger', item);
+
     trigger.addEventListener('click', () => {
       const open = item.dataset.open !== 'true';
       closeAllNav(item);
-      item.dataset.open = String(open);
-      trigger.setAttribute('aria-expanded', String(open));
-      $('svg', trigger).classList.toggle('rotate-180', open);
+      setItemOpen(item, open);
     });
-    item.addEventListener('focusout', (e) => { if (!item.contains(e.relatedTarget)) closeAllNav(); });
+
+    item.addEventListener('pointerenter', (e) => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(closeTimers.get(item));
+      closeAllNav(item);
+      setItemOpen(item, true);
+    });
+
+    item.addEventListener('pointerleave', (e) => {
+      if (e.pointerType === 'touch') return;
+      clearTimeout(closeTimers.get(item));
+      closeTimers.set(item, setTimeout(() => setItemOpen(item, false), 140));
+    });
+
+    item.addEventListener('focusout', (e) => {
+      if (!item.contains(e.relatedTarget)) setItemOpen(item, false);
+    });
   });
-  document.addEventListener('click', (e) => { if (!e.target.closest('#desktopNav')) closeAllNav(); });
+
+  document.addEventListener('click', (e) => {
+    if (!e.target.closest('#desktopNav')) closeAllNav();
+  });
   document.addEventListener('keydown', (e) => {
     if (e.key !== 'Escape') return;
     const open = $('#desktopNav .nav-item[data-open="true"]');
-    if (open) { closeAllNav(); $('.nav-trigger', open).focus(); }
+    if (open) {
+      closeAllNav();
+      $('.nav-trigger', open).focus();
+    }
   });
 
-  // ================= 3. Mobil drawer (focus trap + Esc) =================
+  // ================= 2. Mobile Drawer (focus trap + Esc) =================
   const drawer = $('#mobileMenu');
   const openBtn = $('#menuOpen');
-  const focusables = () => $$('a[href], button, summary', drawer).filter((el) => el.offsetParent !== null);
-  function openDrawer() {
-    drawer.classList.remove('hidden');
-    document.body.style.overflow = 'hidden';
-    openBtn.setAttribute('aria-expanded', 'true');
-    focusables()[0].focus();
+  if (drawer && openBtn) {
+    const focusables = () => $$('a[href], button, summary', drawer).filter((el) => el.offsetParent !== null);
+    function openDrawer() {
+      drawer.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+      openBtn.setAttribute('aria-expanded', 'true');
+      const f = focusables();
+      if (f[0]) f[0].focus();
+    }
+    function closeDrawer() {
+      drawer.classList.add('hidden');
+      document.body.style.overflow = '';
+      openBtn.setAttribute('aria-expanded', 'false');
+      openBtn.focus();
+    }
+    openBtn.addEventListener('click', openDrawer);
+    $$('[data-close]', drawer).forEach((el) => el.addEventListener('click', closeDrawer));
+    drawer.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') return closeDrawer();
+      if (e.key !== 'Tab') return;
+      const f = focusables(), first = f[0], last = f[f.length - 1];
+      if (!first) return;
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
+    window.matchMedia('(min-width: 1280px)').addEventListener('change', (e) => {
+      if (e.matches && !drawer.classList.contains('hidden')) closeDrawer();
+    });
   }
-  function closeDrawer() {
-    drawer.classList.add('hidden');
-    document.body.style.overflow = '';
-    openBtn.setAttribute('aria-expanded', 'false');
-    openBtn.focus();
-  }
-  openBtn.addEventListener('click', openDrawer);
-  $$('[data-close]', drawer).forEach((el) => el.addEventListener('click', closeDrawer));
-  drawer.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape') return closeDrawer();
-    if (e.key !== 'Tab') return;
-    const f = focusables(), first = f[0], last = f[f.length - 1];
-    if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
-    else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
-  });
-  window.matchMedia('(min-width: 1280px)').addEventListener('change', (e) => {
-    if (e.matches && !drawer.classList.contains('hidden')) closeDrawer();
-  });
 
-  // ================= 4. WAI-ARIA tablar =================
+  // ================= 3. Showcase Tabs (Education vs Research Labs) & Header Search =================
   function setupTabs(list, onSelect, keys) {
     const tabs = $$('[role="tab"]', list);
     function select(tab, focus) {
@@ -206,232 +122,661 @@
     return select;
   }
   const H = { next: ['ArrowRight'], prev: ['ArrowLeft'] };
-  const V = { next: ['ArrowDown', 'ArrowRight'], prev: ['ArrowUp', 'ArrowLeft'] };
 
-  const whoTabs = $('#whoTabs');
-  if (whoTabs) { // faqat bosh sahifa (news.html da bu bo'limlar yo'q)
-  const selectWho = setupTabs(whoTabs, (tab) => {
-    $$('[role="tab"]', whoTabs).forEach((t) => {
-      document.getElementById(t.getAttribute('aria-controls')).toggleAttribute('data-js-hidden', t !== tab);
-    });
-    storage.set('unigeo.audience', tab.id);
-  }, H);
-  const savedWho = document.getElementById(storage.get('unigeo.audience') || '');
-  if (savedWho && whoTabs.contains(savedWho)) selectWho(savedWho, false);
-  // Yordamchi qatordagi "Kimlar uchun" havolalari tegishli tabni ochadi
-  $$('[data-who]').forEach((a) => a.addEventListener('click', () => {
-    const tab = document.getElementById(a.dataset.who);
-    if (tab) selectWho(tab, false);
-  }));
-  }
+  const showcaseTabs = $('#showcaseTabs');
+  if (showcaseTabs) {
+    const eduPanel = $('#sc-panel-edu');
+    const sciPanel = $('#sc-panel-sci');
+    const selectShowcase = setupTabs(showcaseTabs, (tab) => {
+      const isSci = tab.dataset.scTab === 'sci';
+      eduPanel.toggleAttribute('data-js-hidden', isSci);
+      sciPanel.toggleAttribute('data-js-hidden', !isSci);
+    }, H);
 
-  const progTabs = $('#progTabs');
-  if (progTabs) {
-  progTabs.setAttribute('aria-orientation', 'vertical');
-  const progPanel = $('#progPanel');
-  const progItems = $$('li[data-level]', progPanel);
-  let currentTab = $('#lv-1');
-  const selectProg = setupTabs(progTabs, (tab) => {
-    currentTab = tab;
-    progPanel.setAttribute('aria-labelledby', tab.id);
-    progItems.forEach((li) => li.toggleAttribute('data-js-hidden', li.dataset.level !== tab.dataset.filter));
-    showStatus(false);
-  }, V);
-  // Yo'nalish plitalari tegishli darajani ochadi (keyin brauzer #dasturlar ga o'tadi)
-  $$('[data-level-link]').forEach((a) => a.addEventListener('click', () => { $('#q').value = ''; selectProg($(`#lv-${a.dataset.levelLink}`), false); }));
-
-  // ================= 4a. Yo'nalish qidiruvi: sahifadagi 22 dastur bo'yicha (JS'siz — /search?q=) =================
-  const norm = (s) => s.toLowerCase().replace(/[‘’'ʻʼ`]/g, '').replace(/\s+/g, ' ').trim();
-  const searchStatus = $('#searchStatus'), searchMsg = $('#searchMsg');
-  let lastSearch = null; // [so'rov, topilganlar soni] — til almashganda xabar qayta yoziladi
-  const searchMsgs = {
-    uz: (q, n) => (n ? `«${q}» bo‘yicha ${n} ta dastur topildi` : `«${q}» bo‘yicha dastur topilmadi — boshqa so‘z bilan urinib ko‘ring.`),
-    ru: (q, n) => (n ? `По запросу «${q}» найдено программ: ${n}` : `По запросу «${q}» ничего не найдено — попробуйте другое слово.`),
-    en: (q, n) => (n ? `${n} programme${n === 1 ? '' : 's'} found for “${q}”` : `Nothing found for “${q}” — try another word.`),
-  };
-  function renderSearchMsg() {
-    if (lastSearch) searchMsg.textContent = (searchMsgs[document.documentElement.lang] || searchMsgs.uz)(...lastSearch);
-  }
-  window.unigeoSearchLang = renderSearchMsg;
-  function showStatus(on) {
-    searchStatus.classList.toggle('hidden', !on);
-    searchStatus.classList.toggle('flex', on);
-    if (!on) lastSearch = null;
-  }
-  $('#progSearch').addEventListener('submit', (e) => {
-    e.preventDefault();
-    const raw = $('#q').value.trim();
-    const q = norm(raw);
-    if (!q) { selectProg(currentTab, false); return; }
-    const hits = progItems.filter((li) => norm(li.dataset.name).includes(q));
-    if (hits.length) {
-      progItems.forEach((li) => li.toggleAttribute('data-js-hidden', !hits.includes(li)));
-      $$('[role="tab"]', progTabs).forEach((t) => t.setAttribute('aria-selected', 'false'));
-      progPanel.setAttribute('aria-labelledby', 'searchMsg');
-    } else { // topilmasa — joriy daraja ro'yxati qaytadi, xabar qoladi
-      progItems.forEach((li) => li.toggleAttribute('data-js-hidden', li.dataset.level !== currentTab.dataset.filter));
-      currentTab.setAttribute('aria-selected', 'true');
+    // Links targeting #ilm-fan automatically switch to the Science & Labs tab
+    $$('a[href$="#ilm-fan"]').forEach((a) => a.addEventListener('click', () => {
+      const sciTab = $('#sc-tab-sci');
+      if (sciTab) selectShowcase(sciTab, false);
+    }));
+    $$('a[href$="#dasturlar"]').forEach((a) => a.addEventListener('click', () => {
+      const eduTab = $('#sc-tab-edu');
+      if (eduTab) selectShowcase(eduTab, false);
+    }));
+    if (location.hash === '#ilm-fan' && $('#sc-tab-sci')) {
+      selectShowcase($('#sc-tab-sci'), false);
     }
-    lastSearch = [raw, hits.length];
-    renderSearchMsg();
-    showStatus(true);
-    $('#dasturlar').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
-    searchMsg.focus({ preventScroll: true });
-  });
-  $('#searchClear').addEventListener('click', () => { $('#q').value = ''; selectProg(currentTab, true); });
   }
 
-  // ================= 5. Konlar xaritasi =================
-  (function depositMap() {
-    const route = $('#mapRoute');
-    const items = $$('.dep-item');
-    function activate(btn) {
-      items.forEach((b) => b.setAttribute('aria-pressed', String(b === btn)));
-      route.setAttribute('d', btn.dataset.route);
-      $$('.dep-dot').forEach((g) => {
-        const on = g.dataset.dep === btn.dataset.dep;
-        $('.dep-halo', g).setAttribute('opacity', on ? '.25' : '0');
-        $('.dep-core', g).setAttribute('r', on ? '11' : '8');
+  // ================= 3a. Expandable Header Search =================
+  const hdrSearchBtn = $('#headerSearchToggle');
+  const hdrSearchBar = $('#headerSearchBar');
+  const hdrSearchInput = $('#headerSearchInput');
+  const hdrSearchClose = $('#headerSearchClose');
+  const hdrSearchForm = $('#headerSearchForm');
+  if (hdrSearchBtn && hdrSearchBar) {
+    function setSearchOpen(open) {
+      hdrSearchBar.classList.toggle('hidden', !open);
+      hdrSearchBtn.setAttribute('aria-expanded', String(open));
+      if (open) {
+        closeAllNav();
+        if (hdrSearchInput) hdrSearchInput.focus();
+      }
+    }
+    hdrSearchBtn.addEventListener('click', () => setSearchOpen(hdrSearchBar.classList.contains('hidden')));
+    if (hdrSearchClose) hdrSearchClose.addEventListener('click', () => { setSearchOpen(false); hdrSearchBtn.focus(); });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !hdrSearchBar.classList.contains('hidden')) {
+        setSearchOpen(false);
+        hdrSearchBtn.focus();
+      }
+    });
+    if (hdrSearchForm) {
+      hdrSearchForm.addEventListener('submit', (e) => {
+        const val = (hdrSearchInput?.value || '').trim();
+        if (!val) { e.preventDefault(); return; }
+        e.preventDefault();
+        location.href = `/search?q=${encodeURIComponent(val)}`;
       });
     }
-    items.forEach((b) => {
-      b.addEventListener('click', () => activate(b));
-      b.addEventListener('focus', () => activate(b));
-    });
-    $$('.dep-dot').forEach((g) => {
-      g.style.cursor = 'pointer';
-      const btn = items.find((b) => b.dataset.dep === g.dataset.dep);
-      g.addEventListener('click', () => activate(btn));
-    });
-    if (items[0]) activate(items[0]);
-  })();
+  }
 
-  // ================= 6. Maxsus imkoniyatlar =================
+  // ================= 4. Accessibility Mode (Font Size & High Contrast) =================
   const a11yBtn = $('#a11yToggle');
-  function applyA11y(on) {
-    document.documentElement.classList.toggle('a11y-large', on);
-    document.documentElement.classList.toggle('a11y-contrast', on);
-    a11yBtn.setAttribute('aria-pressed', String(on));
+  const a11yPanel = $('#a11yPanel');
+  const a11yFontBtn = $('#a11yFontBtn');
+  const a11yContrastBtn = $('#a11yContrastBtn');
+  const a11yResetBtn = $('#a11yResetBtn');
+  if (a11yBtn && a11yPanel) {
+    function syncA11y() {
+      const large = storage.get('unigeo.a11y.font') === '1';
+      const contrast = storage.get('unigeo.a11y.contrast') === '1';
+      document.documentElement.classList.toggle('a11y-large', large);
+      document.documentElement.classList.toggle('a11y-contrast', contrast);
+      if (a11yFontBtn) a11yFontBtn.setAttribute('aria-pressed', String(large));
+      if (a11yContrastBtn) a11yContrastBtn.setAttribute('aria-pressed', String(contrast));
+    }
+    function setA11yOpen(open) {
+      a11yPanel.classList.toggle('hidden', !open);
+      a11yBtn.setAttribute('aria-expanded', String(open));
+    }
+    syncA11y();
+    a11yBtn.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setA11yOpen(a11yPanel.classList.contains('hidden'));
+    });
+    if (a11yFontBtn) a11yFontBtn.addEventListener('click', () => {
+      storage.set('unigeo.a11y.font', storage.get('unigeo.a11y.font') === '1' ? '0' : '1');
+      syncA11y();
+    });
+    if (a11yContrastBtn) a11yContrastBtn.addEventListener('click', () => {
+      storage.set('unigeo.a11y.contrast', storage.get('unigeo.a11y.contrast') === '1' ? '0' : '1');
+      syncA11y();
+    });
+    if (a11yResetBtn) a11yResetBtn.addEventListener('click', () => {
+      storage.set('unigeo.a11y.font', '0');
+      storage.set('unigeo.a11y.contrast', '0');
+      syncA11y();
+    });
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('#a11yPanel') && !e.target.closest('#a11yToggle')) setA11yOpen(false);
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && !a11yPanel.classList.contains('hidden')) {
+        setA11yOpen(false);
+        a11yBtn.focus();
+      }
+    });
   }
-  applyA11y(storage.get('unigeo.a11y') === '1');
-  a11yBtn.addEventListener('click', () => {
-    const on = a11yBtn.getAttribute('aria-pressed') !== 'true';
-    applyA11y(on);
-    storage.set('unigeo.a11y', on ? '1' : '0');
-  });
 
-  // ================= 7. Yorug' / qorong'i rejim =================
-  const themeBtn = $('#themeToggle');
-  const themeLabels = { uz: 'Qorong‘i rejim', ru: 'Тёмная тема', en: 'Dark mode' };
-  function applyTheme(theme) {
-    const dark = theme === 'dark';
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light';
-    themeBtn.setAttribute('aria-pressed', String(dark));
-    $('#themeIcon').setAttribute('href', dark ? '#i-sun' : '#i-moon');
-    // Toggle: nom o'zgarmaydi, holat aria-pressed orqali
-    themeBtn.setAttribute('aria-label', themeLabels[document.documentElement.lang] || themeLabels.uz);
-    $('#themeColor').setAttribute('content', '#082B1E');
-  }
-  applyTheme(document.documentElement.dataset.theme);
-  themeBtn.addEventListener('click', () => {
-    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
-    applyTheme(next);
-    storage.set('unigeo.theme', next);
-  });
-
-  // ================= 8. i18n (interfeys qatorlari; kontent CMS'dan har tilda keladi) =================
-  const dict = {
+  // ================= 5. Full Multilingual Support (UZ / RU / EN) =================
+  const pageMeta = {
+    uz: {
+      title: 'Geologiya fanlari universiteti — Toshkent',
+      desc: 'Geologiya fanlari universiteti (GFU), Toshkent. Fundamental ilm-fan, 5 ta ilmiy-tadqiqot instituti va tog‘ ekspeditsiyalarini birlashtiruvchi oliy ta’lim va tadqiqot markazi.',
+    },
     ru: {
-      logoLabel: 'Университет геологических наук — главная', skip: 'Перейти к основному содержанию',
-      uniName: 'Университет геологических наук', mainNav: 'Главное меню', forNav: 'Для кого', forLabel: 'Для кого:',
-      navUni: 'Университет', navAdm: 'Приём', navStud: 'Студентам', navSci: 'Наука', navIntl: 'Международное', navNews: 'Новости',
-      a11y: 'Специальные возможности', search: 'Поиск направления', ctaApply: 'Приём 2026', menuOpen: 'Открыть меню',
-      heroTag: 'Единственный геологический университет Узбекистана',
-      heroL1: 'Читаем Землю.', heroL2: 'Строим будущее.',
-      heroLead: '22 программы по геологии, горному делу, нефти и газу, гидрогеологии и искусственному интеллекту. Практика — в горах, исследования — в лабораториях, партнёры — в 12 странах.',
-      heroCta1: 'Выбрать направление', heroCta2: 'Как проходит приём',
-      slidesLabel: 'Из жизни университета', slidesNav: 'Слайды', slPrev: 'Предыдущий слайд', slNext: 'Следующий слайд', slPause: 'Остановить слайды', slMore: 'Подробнее', slFieldCta: 'О полевой практике', slLegField: 'Практика', vidPause: 'Остановить видео', droneTag: 'С камеры дрона', droneLabel: 'Студенты на учебном полигоне Аксаката — видео с дрона',
-      statsTitle: 'Университет в цифрах', statStud: 'студентов', statProf: 'профессоров и доцентов', statProg: 'образовательных программ', statIntl: 'стран-партнёров',
-      newsTitle: 'Новости', newsAll: 'Все новости', newsTabsLabel: 'Разделы новостей', newsPageTitle: 'Новости и объявления',
-      crumbHome: 'Главная', crumbLabel: 'Навигационная цепочка', galTitle: 'Фотогалерея', relTitle: 'Другие новости',
-      progTag: 'Обучение', progTitle: 'Науки о Земле — в одном кампусе', progLead: 'Рядом с каждым направлением — его «керн»: цвета горных пород, которые изучает эта область.',
-      progTabs: 'Уровень обучения', lvBach: 'Бакалавриат', lvMast: 'Магистратура', lvJoint: 'Совместные программы', progAll: 'Квоты приёма и стоимость',
-      fieldTag: 'Полевая практика', fieldTitle: 'У нашей аудитории нет стен', fieldCap: 'Учебный полигон Аксаката, Ташкентская область.',
-      fieldLead: 'Каждый год студенты на полигоне Аксаката составляют карты, отбирают образцы и строят разрезы. Производственная практика — на ведущих предприятиях отрасли.',
-      mapTitle: 'Места практики и работы', mapLead: 'Алмалыкский и Навоийский ГМК, «Навоийуран», «Узбекнефтегаз», «Узбекуголь».', mapCap: 'Расположение приблизительное. Граница: Natural Earth.',
-      sciTag: 'Наука', sciTitle: 'От образца до открытия', sciLead: 'Пять научно-исследовательских институтов и более 500 научных сотрудников изучают минерально-сырьевую базу страны — вместе со студентами.',
-      sciL1: 'Научная деятельность', sciL2: 'Лаборатории', sciL3: 'Конференции', deptTitle: 'Кафедры', deptAll: 'Структура и институты',
-      admTag: 'Приём 2026', admTitle: 'Четыре шага — и вы студент', admLead: 'Заявки в бакалавриат подаются через my.uzbmb.uz, в магистратуру — через magistr.edu.uz.',
-      admQ: 'Есть вопрос?', admQ2: 'Ответит контакт-центр для абитуриентов.', admC1: 'Контакт-центр',
-      whoTitle: 'Нужный сервис — в один клик', whoLead: 'Выберите, кто вы — выбор запомнится до следующего визита.',
-      whoAbt: 'Абитуриентам', whoStu: 'Студентам', whoStf: 'Сотрудникам', whoPrt: 'Выпускникам и партнёрам',
-      faqTitle: 'Частые вопросы', faqAll: 'Все вопросы',
-      spotTag: 'В центре внимания', findTag: 'Обучение', findTitle: 'Найдите профессию будущего', findLabel: 'Направление или предмет',
-      findPh: 'Например: neft, geodeziya (названия на узбекском)', findBtn: 'Найти', findClear: 'Сбросить поиск',
-      pathBach: 'Бакалавриат', pathBachT: '11 направлений, 4 года: от геологии до искусственного интеллекта.',
-      pathMast: 'Магистратура', pathMastT: '6 программ, 2 года. Документы 5–25 июня через magistr.edu.uz.',
-      pathJoint: 'Совместные программы', pathJointT: 'С университетами России, Германии, Австрии, Беларуси и Китая.',
-      pathIntl: 'Иностранным абитуриентам', pathIntlT: 'Языковой сертификат (IELTS 5.5+) или собеседование, затем интервью по специальности.',
-      qk1: 'Квоты приёма', qk2: 'Стоимость контракта', qk3: 'Стипендии', qk4: 'Видеоинструкция',
-      newsLead: 'Исследования, сотрудничество и студенческая жизнь — из первых рук.',
+      title: 'Университет геологических наук — Ташкент',
+      desc: 'Университет геологических наук (Ташкент). Ведущий вуз и научный центр, объединяющий 5 исследовательских институтов, фундаментальную науку и горные экспедиции.',
     },
     en: {
-      logoLabel: 'University of Geological Sciences — home', skip: 'Skip to main content',
-      uniName: 'University of Geological Sciences', mainNav: 'Main menu', forNav: 'Information for', forLabel: 'Information for:',
-      navUni: 'University', navAdm: 'Admissions', navStud: 'Students', navSci: 'Research', navIntl: 'International', navNews: 'News',
-      a11y: 'Accessibility', search: 'Find a programme', ctaApply: 'Apply 2026', menuOpen: 'Open menu',
-      heroTag: 'Uzbekistan’s only geoscience university',
-      heroL1: 'We read the Earth.', heroL2: 'We build the future.',
-      heroLead: '22 programmes in geology, mining, oil and gas, hydrogeology and artificial intelligence. Fieldwork in the mountains, research in the lab, partners in 12 countries.',
-      heroCta1: 'Choose a programme', heroCta2: 'How admission works',
-      slidesLabel: 'University life', slidesNav: 'Slides', slPrev: 'Previous slide', slNext: 'Next slide', slPause: 'Pause slides', slMore: 'Read more', slFieldCta: 'About field practice', slLegField: 'Field work', vidPause: 'Pause video', droneTag: 'Drone footage', droneLabel: 'Students at the Oqsoqota field training ground — drone video',
-      statsTitle: 'The university in numbers', statStud: 'students', statProf: 'professors and associate professors', statProg: 'degree programmes', statIntl: 'partner countries',
-      newsTitle: 'News', newsAll: 'All news', newsTabsLabel: 'News sections', newsPageTitle: 'News and announcements',
-      crumbHome: 'Home', crumbLabel: 'Breadcrumb', galTitle: 'Photo gallery', relTitle: 'More news',
-      progTag: 'Study', progTitle: 'The Earth sciences on one campus', progLead: 'Next to each programme is its “core”: the colours of the rocks that field studies.',
-      progTabs: 'Level of study', lvBach: 'Bachelor’s', lvMast: 'Master’s', lvJoint: 'Joint programmes', progAll: 'Admission quotas and fees',
-      fieldTag: 'Fieldwork', fieldTitle: 'Our classroom has no walls', fieldCap: 'Oqsoqota field training range, Tashkent region.',
-      fieldLead: 'Every year students map, sample and draw cross-sections at the Oqsoqota range. Industrial placements take place at the sector’s leading companies.',
-      mapTitle: 'Where students train and work', mapLead: 'Almalyk and Navoi mining and metallurgical combines, Navoiyuran, Uzbekneftegaz, Uzbekugol.', mapCap: 'Locations are approximate. Border: Natural Earth.',
-      sciTag: 'Research', sciTitle: 'From sample to discovery', sciLead: 'Five research institutes and more than 500 researchers study the country’s mineral resource base — together with students.',
-      sciL1: 'Research activity', sciL2: 'Laboratories', sciL3: 'Conferences', deptTitle: 'Departments', deptAll: 'Structure and institutes',
-      admTag: 'Admission 2026', admTitle: 'Four steps to becoming a student', admLead: 'Apply for bachelor’s programmes at my.uzbmb.uz and for master’s at magistr.edu.uz.',
-      admQ: 'Have a question?', admQ2: 'The applicant contact centre will answer.', admC1: 'Contact centre',
-      whoTitle: 'The service you need, one click away', whoLead: 'Tell us who you are — we’ll remember it next time.',
-      whoAbt: 'Applicants', whoStu: 'Students', whoStf: 'Staff', whoPrt: 'Alumni and partners',
-      faqTitle: 'Frequently asked questions', faqAll: 'All questions',
-      spotTag: 'Spotlight', findTag: 'Study', findTitle: 'Find your future profession', findLabel: 'Programme or subject',
-      findPh: 'E.g. neft, geodeziya (names are in Uzbek)', findBtn: 'Search', findClear: 'Clear search',
-      pathBach: 'Bachelor’s', pathBachT: '11 programmes, 4 years: from geology to artificial intelligence.',
-      pathMast: 'Master’s', pathMastT: '6 programmes, 2 years. Apply 5–25 June at magistr.edu.uz.',
-      pathJoint: 'Joint programmes', pathJointT: 'With universities in Russia, Germany, Austria, Belarus and China.',
-      pathIntl: 'International applicants', pathIntlT: 'Language certificate (IELTS 5.5+) or an interview, then a subject interview.',
-      qk1: 'Admission quotas', qk2: 'Tuition fees', qk3: 'Scholarships', qk4: 'Video guide',
-      newsLead: 'Research, partnerships and student life — first-hand.',
+      title: 'University of Geological Sciences — Tashkent',
+      desc: 'University of Geological Sciences, Tashkent. Uzbekistan’s premier higher education and research hub uniting five national institutes, laboratories, and mountain fieldwork.',
     },
   };
+
+  const dict = {
+    ru: {
+      skip: 'Перейти к основному содержанию',
+      utilNav: 'Внутренние системы',
+      uHemis: 'HEMIS',
+      uLib: 'Э-Библиотека',
+      uReception: 'Виртуальная приёмная',
+      a11y: 'Специальные возможности',
+      a11yShort: 'Спец. возможности',
+      a11yFont: 'Крупный шрифт',
+      a11yContrast: 'Высокий контраст',
+      a11yReset: 'Сбросить настройки',
+      logoLabel: 'Университет геологических наук — главная',
+      uniName: 'Университет геологических наук',
+      mainNav: 'Главное меню',
+      search: 'Поиск по сайту',
+      searchClose: 'Закрыть поиск',
+      headerSearchPh: 'Поиск по направлению или ключевому слову…',
+      ctaApply: 'Приём 2026',
+      menuOpen: 'Открыть меню',
+      menuTitle: 'Меню',
+      menuClose: 'Закрыть меню',
+      mobileNav: 'Мобильное меню',
+
+      navAdm: 'Абитуриентам',
+      navEdu: 'Образование',
+      navSci: 'Наука',
+      navUni: 'Университет',
+      navIntl: 'Международные связи',
+      navNews: 'Новости',
+
+      nEduBach: 'Бакалавриат',
+      nEduBachD: '11 специализированных инженерно-геологических программ',
+      nEduMast: 'Магистратура',
+      nEduMastD: '6 углублённых научно-практических специальностей',
+      nEduJoint: 'Совместные программы',
+      nEduJointD: '5 программ двойного диплома с зарубежными вузами',
+
+      nUniAbout: 'Об университете',
+      nUniAboutD: 'История, миссия и стратегические приоритеты',
+      nUniLeadership: 'Руководство',
+      nUniLeadershipD: 'Ректорат и график приёмных дней',
+      nUniStruct: 'Организационная структура',
+      nUniStructD: 'Факультеты, отделы и научные институты',
+      nUniCouncil: 'Учёный совет',
+      nUniCouncilD: 'Решения совета и защиты диссертаций',
+      nUniDocs: 'Нормативные документы',
+      nUniDocsD: 'Положения, приказы и внутренний порядок',
+      nUniFinance: 'Финансовые отчёты',
+      nUniFinanceD: 'Открытый бюджет и финансовая прозрачность',
+      nUniField: 'Полигон Аксаката',
+      nUniFieldD: 'Горная учебно-полевая и экспедиционная база',
+      nUniFaq: 'Вопросы и ответы',
+      nUniFaqD: 'Ответы по поступлению, общежитию и обучению',
+
+      nAdmProgs: 'Направления обучения',
+      nAdmProgsD: 'Специальности бакалавриата и магистратуры',
+      nAdmQuotas: 'Квоты приёма',
+      nAdmQuotasD: 'Государственные гранты и контрактные места',
+      nAdmFees: 'Стоимость контракта',
+      nAdmFeesD: 'Размеры оплаты обучения за учебный год',
+      nAdmGuide: 'Памятка абитуриенту',
+      nAdmGuideD: 'Этапы и сроки подачи документов',
+      nAdmTests: 'Результаты тестов',
+      nAdmTestsD: 'Вступительные экзамены и проходные баллы',
+      nAdmIntl: 'Иностранным абитуриентам',
+      nAdmIntlD: 'Правила приёма для зарубежных граждан',
+
+      nSciActivity: 'Научная деятельность',
+      nSciActivityD: 'Фундаментальные проекты, гранты и публикации',
+      nSciInstitutes: 'Научные институты',
+      nSciInstitutesD: '5 профильных научно-исследовательских институтов',
+      nSciLabs: 'Лаборатории',
+      nSciLabsD: 'Центры геохимии, петрологии и анализа',
+      nSciDepts: 'Кафедры',
+      nSciDeptsD: 'Деятельность 6 профильных академических кафедр',
+      nSciConf: 'Конференции',
+      nSciConfD: 'Международные форумы и научные сборники',
+      nSciSdg: 'Устойчивое развитие',
+      nSciSdgD: 'Экологическая геология и «зелёные» инициативы',
+
+      nStuSchedule: 'Расписание занятий',
+      nStuScheduleD: 'Еженедельный график факультетов и групп',
+      nStuExams: 'График экзаменов',
+      nStuExamsD: 'Даты промежуточного и итогового контроля',
+      nStuLms: 'Платформа LMS',
+      nStuLmsD: 'Электронные курсы и учебные материалы',
+      nStuGrants: 'Стипендии',
+      nStuGrantsD: 'Конкурсы государственных и именных стипендий',
+      nStuDocs: 'Необходимые документы',
+      nStuDocsD: 'Образцы заявлений и справок для студентов',
+      nStuVacancy: 'Вакансии',
+      nStuVacancyD: 'Открытые позиции для преподавателей и учёных',
+
+      nIntlPartners: 'Университеты-партнёры',
+      nIntlPartnersD: 'Сотрудничество с 20 ведущими зарубежными вузами',
+      nIntlExchange: 'Академический обмен',
+      nIntlExchangeD: 'Программы стажировок для студентов и учёных',
+      nIntlActivity: 'Международные проекты',
+      nIntlActivityD: 'Глобальные гранты и совместные экспедиции',
+      nIntlFaculty: 'Зарубежные профессора',
+      nIntlFacultyD: 'Лекции приглашённых международных экспертов',
+      nIntlSummer: 'Летние школы',
+      nIntlSummerD: 'Международные геологические полевые школы',
+      nIntlLocal: 'Отраслевое партнёрство',
+      nIntlLocalD: 'Кооперация с горными и нефтегазовыми компаниями',
+
+      heroTag: 'Университет геологических наук',
+      heroL1: 'От тайн недр Земли —',
+      heroL2: 'к технологиям будущего',
+      heroLead: 'Объединяем фундаментальную науку, 5 ведущих исследовательских институтов и горные экспедиции для подготовки геологов нового поколения.',
+      heroCta1: 'Абитуриентам — Приём',
+      heroCta2: 'Научные центры',
+      heroCta3: 'Учебные программы',
+      heroImgAlt: 'Кампус и учебные корпуса Университета геологических наук',
+
+      audEyebrow: 'Навигация по порталу',
+      audTitle: 'Выберите нужное направление работы',
+      audAdmTag: 'Абитуриентам',
+      audAdmDesc: 'Обучайтесь в современных лабораториях, участвуйте в горных экспедициях и постройте востребованную карьеру инженера-геолога.',
+      audAdmCta: 'Порядок подачи документов',
+      nEduTracks: 'Бакалавриат и магистратура',
+      nAdmComm: 'Квоты приёма и сроки',
+      nAdmScores: 'Проходные баллы и результаты',
+      nAdmGrants: 'Гранты и стоимость обучения',
+
+      audSciTag: 'Наука и исследования',
+      audSciDesc: 'Прогнозирование минеральных ресурсов, геологическое картирование, международные гранты и научные публикации ведущих институтов.',
+      audSciCta: 'Изучить научные проекты',
+      nSciGeoLabs: 'Геологические лаборатории',
+      nSciExpeditions: 'Экспедиции и полевой полигон',
+      nSciJournals: 'Научные журналы и конференции',
+
+      audStuTag: 'Студентам и преподавателям',
+      audStuDesc: 'Мгновенный доступ к системе HEMIS, электронной библиотеке, расписанию занятий и программам академической мобильности.',
+      audStuCta: 'Войти в портал HEMIS',
+      nStuHemisSys: 'Информационная система HEMIS',
+      nStuLib: 'Электронная библиотека',
+
+      audIntlTag: 'Международное сотрудничество',
+      audIntlDesc: 'Совместные программы с зарубежными вузами, международные геологические форумы и проекты академического обмена.',
+      audIntlCta: 'Смотреть международные программы',
+      nIntlProjects: 'Международные проекты',
+      nUniFaculties: 'Факультеты и кафедры',
+
+      scEyebrow: 'Образование и наука',
+      scTitle: 'Образовательные программы и научные центры',
+      scLead: 'Подготовка специалистов на стыке фундаментальной науки, горных экспедиций и высокоточных лабораторных исследований.',
+      scTabsAria: 'Направления и лаборатории',
+      scTabEdu: 'Направления обучения',
+      scTabSci: 'Научные лаборатории и центры',
+      scNote: '11 программ бакалавриата, 6 магистратуры, 5 совместных программ и 5 научно-исследовательских институтов.',
+      scAllBtn: 'Смотреть все программы',
+
+      scEdu1Tag: 'Бакалавриат · 4 года',
+      scEdu1Title: 'Геология и полезные ископаемые',
+      scEdu1Desc: 'Строение земной коры, поиск рудных залежей и оценка запасов.',
+      scEdu1Cta: 'Изучить программу',
+      scEdu2Tag: 'Бакалавриат / Магистратура',
+      scEdu2Title: 'Геология нефти и газа',
+      scEdu2Desc: '3D-моделирование пластов нефти и газа и проектирование добычи.',
+      scEdu2Cta: 'Смотреть нефтегазовый трек',
+      scEdu3Tag: 'Бакалавриат · 4 года',
+      scEdu3Title: 'Гидрогеология и экология',
+      scEdu3Desc: 'Охрана подземных вод, инженерная геология и экологический контроль.',
+      scEdu3Cta: 'Изучить гидрогеологию',
+      scEdu4Tag: 'Бакалавриат / Магистратура',
+      scEdu4Title: 'Цифровая геология и ГИС',
+      scEdu4Desc: 'Спутниковый мониторинг, ГИС-карты и ИИ-анализ геологических данных.',
+      scEdu4Cta: 'Смотреть ГИС-программы',
+
+      scSci1Tag: 'Научная лаборатория',
+      scSci1Title: 'Минеральные ресурсы и петрология',
+      scSci1Desc: 'Рентгеноспектральный и микроскопический анализ руд и горных пород.',
+      scSci1Cta: 'Познакомиться с лабораториями',
+      scSci2Tag: 'Научный кластер',
+      scSci2Title: 'Пять научно-исследовательских институтов',
+      scSci2Desc: 'Стратегические исследования в геологии, гидрогеологии и нефтегазе.',
+      scSci2Cta: 'Открыть структуру институтов',
+      scSci3Tag: 'Полевая экспедиция',
+      scSci3Title: 'Полевой полигон Аксаката',
+      scSci3Desc: 'Горная база в Ташкентской области для полевого картирования.',
+      scSci3Cta: 'Изучить полевой полигон',
+      scSci4Tag: 'Исследовательский центр',
+      scSci4Title: 'Цифровая геология и научный фонд',
+      scSci4Desc: 'Электронный геологический фонд, коллекция минералов и форумы.',
+      scSci4Cta: 'Читать исследования',
+
+      findLabel: 'Направление или предмет',
+      findBtn: 'Найти',
+
+      newsEyebrow: 'Пресс-служба',
+      newsTitle: 'Новости и события университета',
+      newsLead: 'Научные открытия, международные экспедиции и главные события жизни кампуса из первых рук.',
+      newsAll: 'Читать все новости',
+      newsTabsLabel: 'Разделы новостей',
+      crumbLabel: 'Навигационная цепочка',
+      crumbHome: 'Главная',
+      newsPageTitle: 'Новости и объявления',
+      galTitle: 'Фотогалерея',
+      relTitle: 'Другие новости',
+
+      ns1Tag: 'Международное сотрудничество',
+      ns1Title: 'С делегацией Алжира достигнуты договорённости о совместных исследованиях и обмене кадрами',
+      ns1Exc: 'Делегация во главе с министром горнодобывающей промышленности Алжира Мурадом Ханифи ознакомилась с лабораториями вуза и обсудила запуск совместных проектов.',
+      ns2Tag: 'Студенческая жизнь',
+      ns2Title: 'Студенческая дружина «Калкон» расширила программы инициатив и безопасности кампуса',
+      ns3Tag: 'Наука',
+      ns3Title: 'Открыт приём заявок на республиканский конкурс инновационных стартапов среди молодых геологов',
+      ns4Tag: 'Наука',
+      ns4Title: 'В Геологическом музее прошла выставка редких минералов и открытая лекция для молодёжи',
+      ns5Tag: 'Студенческая жизнь',
+      ns5Title: 'Факультетские команды выступили в пяти дисциплинах на университетской спартакиаде',
+
+      statsEyebrow: 'Ключевые показатели',
+      statsTitle: 'Масштаб образования и науки',
+      statsNote: 'Включая 5 научно-исследовательских институтов и 6 профильных кафедр',
+      statStud: 'Обучающихся студентов',
+      statProf: 'Профессоров и преподавателей',
+      statProg: 'Образовательных программ',
+      statIntl: 'Зарубежных вузов-партнёров',
+
+      partnersTitle: 'Министерства и стратегические партнёры',
+      ptMinGeo: 'Министерство горнодобывающей промышленности и геологии',
+      ptMinEdu: 'Министерство высшего образования, науки и инноваций',
+      ptNgmk: 'Навоийский горно-металлургический комбинат',
+      ptAgmk: 'Алмалыкский горно-металлургический комбинат',
+      ptUng: 'АО «Узбекнефтегаз»',
+      ptUran: 'ГП «Навоийуран»',
+
+      footDesc: 'Ведущий образовательный и исследовательский центр в области геологии, горного дела и наук о Земле при Министерстве горнодобывающей промышленности и геологии Республики Узбекистан.',
+      footAddr: 'г. Ташкент, Мирзо-Улугбекский район, ул. Олимлар, 64',
+      footDocs: 'Документы',
+      footEduSci: 'Образование и наука',
+      footBach: 'Бакалавриат',
+      footMast: 'Магистратура',
+      footPhd: 'Докторантура',
+      footCouncils: 'Учёные советы',
+      footQuick: 'Быстрые ссылки',
+      footCopy: '© 2020–2026 Университет геологических наук. Все права защищены.',
+      footSitemap: 'Карта сайта',
+      footAnticorr: 'Противодействие коррупции',
+    },
+    en: {
+      skip: 'Skip to main content',
+      utilNav: 'Internal portals',
+      uHemis: 'HEMIS',
+      uLib: 'E-Library',
+      uReception: 'Virtual Reception',
+      a11y: 'Accessibility options',
+      a11yShort: 'Accessibility',
+      a11yFont: 'Large text',
+      a11yContrast: 'High contrast',
+      a11yReset: 'Reset defaults',
+      logoLabel: 'University of Geological Sciences — home',
+      uniName: 'University of Geological Sciences',
+      mainNav: 'Main navigation',
+      search: 'Search site',
+      searchClose: 'Close search',
+      headerSearchPh: 'Search degree programmes or keywords…',
+      ctaApply: 'Admissions 2026',
+      menuOpen: 'Open menu',
+      menuTitle: 'Menu',
+      menuClose: 'Close menu',
+      mobileNav: 'Mobile navigation',
+
+      navAdm: 'Applicants',
+      navEdu: 'Education',
+      navSci: 'Research',
+      navUni: 'University',
+      navIntl: 'International',
+      navNews: 'News',
+
+      nEduBach: 'Bachelor’s',
+      nEduBachD: '11 specialised geology and engineering tracks',
+      nEduMast: 'Master’s',
+      nEduMastD: '6 advanced scientific and applied specialisations',
+      nEduJoint: 'Joint programmes',
+      nEduJointD: '5 dual-degree tracks with foreign universities',
+
+      nUniAbout: 'About the University',
+      nUniAboutD: 'History, mission, and strategic priorities',
+      nUniLeadership: 'Leadership',
+      nUniLeadershipD: 'Rectorate and public reception hours',
+      nUniStruct: 'Structure',
+      nUniStructD: 'Faculties, offices, and research institutes',
+      nUniCouncil: 'Academic Council',
+      nUniCouncilD: 'Council decisions and dissertation defences',
+      nUniDocs: 'Regulations',
+      nUniDocsD: 'Charters, decrees, and academic policies',
+      nUniFinance: 'Financial Reports',
+      nUniFinanceD: 'Open budget and financial transparency',
+      nUniField: 'Oqsoqota Field Range',
+      nUniFieldD: 'Mountain field training and research base',
+      nUniFaq: 'FAQs',
+      nUniFaqD: 'Answers on admissions, housing, and study',
+
+      nAdmProgs: 'Degree Programmes',
+      nAdmProgsD: 'Bachelor’s and Master’s specialisations',
+      nAdmQuotas: 'Admission Quotas',
+      nAdmQuotasD: 'State grant and tuition-funded seats',
+      nAdmFees: 'Tuition Fees',
+      nAdmFeesD: 'Annual tuition schedules and benefits',
+      nAdmGuide: 'Applicant Guide',
+      nAdmGuideD: 'Application steps and submission deadlines',
+      nAdmTests: 'Exam Results',
+      nAdmTestsD: 'Entrance exams and passing score tables',
+      nAdmIntl: 'International Applicants',
+      nAdmIntlD: 'Admission rules for foreign citizens',
+
+      nSciActivity: 'Research Activity',
+      nSciActivityD: 'Fundamental projects, grants, and publications',
+      nSciInstitutes: 'Research Institutes',
+      nSciInstitutesD: '5 national geoscience research institutes',
+      nSciLabs: 'Laboratories',
+      nSciLabsD: 'Geochemistry, petrology, and analysis centres',
+      nSciDepts: 'Departments',
+      nSciDeptsD: '6 specialised academic teaching departments',
+      nSciConf: 'Conferences',
+      nSciConfD: 'International symposia and proceedings',
+      nSciSdg: 'Sustainability',
+      nSciSdgD: 'Environmental geology and green initiatives',
+
+      nStuSchedule: 'Class Schedule',
+      nStuScheduleD: 'Weekly timetable by faculty and group',
+      nStuExams: 'Exam Schedule',
+      nStuExamsD: 'Midterm and final assessment calendar',
+      nStuLms: 'LMS Platform',
+      nStuLmsD: 'Online courses and study materials',
+      nStuGrants: 'Scholarships',
+      nStuGrantsD: 'State and named scholarship competitions',
+      nStuDocs: 'Required Documents',
+      nStuDocsD: 'Official forms and student templates',
+      nStuVacancy: 'Vacancies',
+      nStuVacancyD: 'Open academic and research staff roles',
+
+      nIntlPartners: 'Partner Universities',
+      nIntlPartnersD: 'Cooperation with 20 leading foreign universities',
+      nIntlExchange: 'Academic Exchange',
+      nIntlExchangeD: 'Student and researcher mobility programmes',
+      nIntlActivity: 'International Projects',
+      nIntlActivityD: 'Global grants and joint field expeditions',
+      nIntlFaculty: 'Visiting Faculty',
+      nIntlFacultyD: 'Guest lectures by international experts',
+      nIntlSummer: 'Summer Schools',
+      nIntlSummerD: 'International geological field schools',
+      nIntlLocal: 'Industry Ties',
+      nIntlLocalD: 'Partnerships with mining and energy enterprises',
+
+      heroTag: 'University of Geological Sciences',
+      heroL1: 'From Earth’s deep strata',
+      heroL2: 'to future technologies',
+      heroLead: 'Uniting fundamental science, five national research institutes, and mountain field expeditions to train the next generation of geologists.',
+      heroCta1: 'Admissions & Entry',
+      heroCta2: 'Research Centres',
+      heroCta3: 'Degree Programmes',
+      heroImgAlt: 'University of Geological Sciences campus and academic buildings',
+
+      audEyebrow: 'Dedicated Pathways',
+      audTitle: 'Find your pathway at the University',
+      audAdmTag: 'Prospective Students',
+      audAdmDesc: 'Train in modern laboratories, join mountain field expeditions, and launch an in-demand geological engineering career.',
+      audAdmCta: 'Explore admission steps',
+      nEduTracks: 'Bachelor’s & Master’s tracks',
+      nAdmComm: 'Admission quotas & deadlines',
+      nAdmScores: 'Passing scores & results',
+      nAdmGrants: 'Grants & tuition fees',
+
+      audSciTag: 'Science & Research',
+      audSciDesc: 'Advancing mineral exploration, geological mapping, international research grants, and peer-reviewed earth science publications.',
+      audSciCta: 'Explore research institutes',
+      nSciGeoLabs: 'Geological laboratories',
+      nSciExpeditions: 'Expeditions & field range',
+      nSciJournals: 'Journals & conferences',
+
+      audStuTag: 'Students & Faculty',
+      audStuDesc: 'Instant access to the HEMIS portal, digital library, class schedules, and academic mobility resources.',
+      audStuCta: 'Access HEMIS portal',
+      nStuHemisSys: 'HEMIS information system',
+      nStuLib: 'Electronic Library',
+
+      audIntlTag: 'International Cooperation',
+      audIntlDesc: 'Global joint-degree programmes, international geological forums, and collaborative research with foreign partner universities.',
+      audIntlCta: 'View global partnerships',
+      nIntlProjects: 'International projects',
+      nUniFaculties: 'Faculties & departments',
+
+      scEyebrow: 'Programmes & Research',
+      scTitle: 'Academic programmes and research centres',
+      scLead: 'Training specialists at the intersection of earth science theory, mountain fieldwork, and precision laboratory analysis.',
+      scTabsAria: 'Programmes and laboratories',
+      scTabEdu: 'Degree Programmes',
+      scTabSci: 'Research Labs & Centres',
+      scNote: '11 Bachelor’s, 6 Master’s, 5 joint dual-degree tracks, and 5 national research institutes.',
+      scAllBtn: 'View all programmes',
+
+      scEdu1Tag: 'Bachelor’s · 4 years',
+      scEdu1Title: 'Geology & Mineral Resources',
+      scEdu1Desc: 'Study Earth’s crust structure, ore prospecting, and reserve evaluation.',
+      scEdu1Cta: 'Explore geology track',
+      scEdu2Tag: 'Bachelor’s / Master’s',
+      scEdu2Title: 'Oil & Gas Geology',
+      scEdu2Desc: 'Model hydrocarbon reservoirs in 3D and master modern extraction.',
+      scEdu2Cta: 'View oil & gas track',
+      scEdu3Tag: 'Bachelor’s · 4 years',
+      scEdu3Title: 'Hydrogeology & Ecology',
+      scEdu3Desc: 'Manage groundwater resources and safeguard mining ecosystems.',
+      scEdu3Cta: 'Explore hydrogeology',
+      scEdu4Tag: 'Bachelor’s / Master’s',
+      scEdu4Title: 'Digital Geology & GIS',
+      scEdu4Desc: 'Apply satellite remote sensing, GIS mapping, and AI to earth data.',
+      scEdu4Cta: 'Explore digital geology',
+
+      scSci1Tag: 'Research Laboratory',
+      scSci1Title: 'Mineral Resources & Petrology',
+      scSci1Desc: 'Precision X-ray spectral and microscopic analysis of ores and rocks.',
+      scSci1Cta: 'Tour the laboratories',
+      scSci2Tag: 'Research Cluster',
+      scSci2Title: 'Five Research Institutes',
+      scSci2Desc: 'National research across geology, hydrogeology, oil, gas, and minerals.',
+      scSci2Cta: 'View research institutes',
+      scSci3Tag: 'Field Expedition',
+      scSci3Title: 'Oqsoqota Field Training Range',
+      scSci3Desc: 'Mountain field campus for hands-on geological mapping and surveys.',
+      scSci3Cta: 'Explore field range',
+      scSci4Tag: 'Research Centre',
+      scSci4Title: 'Digital Geology & Archive Fund',
+      scSci4Desc: 'Digital geological archives, rare minerals, and scientific symposia.',
+      scSci4Cta: 'Read about research',
+
+      findLabel: 'Programme or subject',
+      findBtn: 'Search',
+
+      newsEyebrow: 'Newsroom',
+      newsTitle: 'University news and events',
+      newsLead: 'Scientific discoveries, international expeditions, and campus highlights directly from the University.',
+      newsAll: 'Read all news',
+      newsTabsLabel: 'News categories',
+      crumbLabel: 'Breadcrumb',
+      crumbHome: 'Home',
+      newsPageTitle: 'News and announcements',
+      galTitle: 'Photo gallery',
+      relTitle: 'Related news',
+
+      ns1Tag: 'International',
+      ns1Title: 'Algerian delegation agrees on joint geological research and academic exchange',
+      ns1Exc: 'Led by Algeria’s Mining Minister Mourad Hanifi, the delegation toured university laboratories to launch collaborative mineral exploration and training initiatives.',
+      ns2Tag: 'Campus Life',
+      ns2Title: 'Student safety and civic leadership team Qalqon expands campus initiatives',
+      ns3Tag: 'Research',
+      ns3Title: 'Applications open for national geological innovation and startup competition',
+      ns4Tag: 'Research',
+      ns4Title: 'Geological Museum hosts rare minerals exhibition and open lecture for young scholars',
+      ns5Tag: 'Campus Life',
+      ns5Title: 'Faculty teams compete across five sports at annual University Spartakiad',
+
+      statsEyebrow: 'By the Numbers',
+      statsTitle: 'Academic and research scale',
+      statsNote: 'Including 5 national research institutes and 6 specialised academic departments',
+      statStud: 'Enrolled students',
+      statProf: 'Academic faculty members',
+      statProg: 'Degree programmes',
+      statIntl: 'International partner universities',
+
+      partnersTitle: 'Ministries & Strategic Industry Partners',
+      ptMinGeo: 'Ministry of Mining Industry and Geology',
+      ptMinEdu: 'Ministry of Higher Education, Science and Innovations',
+      ptNgmk: 'Navoi Mining and Metallurgical Combine',
+      ptAgmk: 'Almalyk Mining and Metallurgical Combine',
+      ptUng: 'Uzbekneftegaz JSC',
+      ptUran: 'Navoiyuran State Enterprise',
+
+      footDesc: 'Uzbekistan’s premier higher education and research institution in geology, mining, and earth sciences under the Ministry of Mining Industry and Geology.',
+      footAddr: '64 Olimlar Street, Mirzo Ulugbek District, Tashkent',
+      footDocs: 'Documents',
+      footEduSci: 'Education & Research',
+      footBach: 'Bachelor’s',
+      footMast: 'Master’s',
+      footPhd: 'Doctoral Studies',
+      footCouncils: 'Academic Councils',
+      footQuick: 'Quick Links',
+      footCopy: '© 2020–2026 University of Geological Sciences. All rights reserved.',
+      footSitemap: 'Sitemap',
+      footAnticorr: 'Anti-Corruption',
+    },
+  };
+
   const nodes = $$('[data-i18n]');
   const ariaNodes = $$('[data-i18n-aria]');
   const phNodes = $$('[data-i18n-ph]');
+  const altNodes = $$('[data-i18n-alt]');
   dict.uz = {};
   nodes.forEach((n) => { dict.uz[n.dataset.i18n] = n.textContent.trim(); });
   ariaNodes.forEach((n) => { dict.uz[n.dataset.i18nAria] = n.getAttribute('aria-label'); });
   phNodes.forEach((n) => { dict.uz[n.dataset.i18nPh] = n.getAttribute('placeholder'); });
+  altNodes.forEach((n) => { dict.uz[n.dataset.i18nAlt] = n.getAttribute('alt'); });
 
   const langBtns = $$('.lang-btn');
-  // Tarjima qilingan tugun o'z lang'ini oladi; tarjimasiz konteynerlar lang="uz" bo'lib qoladi
+  const metaDesc = $('meta[name="description"]');
+  const isNewsPage = Boolean($('#viewList'));
   function setLang(lang) {
-    const d = dict[lang];
-    nodes.forEach((n) => { if (d[n.dataset.i18n]) { n.textContent = d[n.dataset.i18n]; n.lang = lang; } });
-    ariaNodes.forEach((n) => { if (d[n.dataset.i18nAria]) n.setAttribute('aria-label', d[n.dataset.i18nAria]); });
-    phNodes.forEach((n) => { if (d[n.dataset.i18nPh]) n.setAttribute('placeholder', d[n.dataset.i18nPh]); });
+    const d = dict[lang] || dict.uz;
+    nodes.forEach((n) => {
+      if (!n.isConnected) return;
+      const val = d[n.dataset.i18n];
+      if (val) { n.textContent = val; }
+    });
+    ariaNodes.forEach((n) => {
+      const val = d[n.dataset.i18nAria];
+      if (val) n.setAttribute('aria-label', val);
+    });
+    phNodes.forEach((n) => {
+      const val = d[n.dataset.i18nPh];
+      if (val) n.setAttribute('placeholder', val);
+    });
+    altNodes.forEach((n) => {
+      const val = d[n.dataset.i18nAlt];
+      if (val) n.setAttribute('alt', val);
+    });
+    if (!isNewsPage && pageMeta[lang]) {
+      document.title = pageMeta[lang].title;
+      if (metaDesc) metaDesc.setAttribute('content', pageMeta[lang].desc);
+    }
     document.documentElement.lang = lang;
-    applyTheme(document.documentElement.dataset.theme);
     if (window.unigeoSearchLang) window.unigeoSearchLang();
     langBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
-    document.dispatchEvent(new CustomEvent('unigeo:lang', { detail: lang })); // src/news.js qayta chizadi
+    document.dispatchEvent(new CustomEvent('unigeo:lang', { detail: lang }));
   }
-  langBtns.forEach((b) => b.addEventListener('click', () => { setLang(b.dataset.lang); storage.set('unigeo.lang', b.dataset.lang); }));
+
+  langBtns.forEach((b) => b.addEventListener('click', () => {
+    setLang(b.dataset.lang);
+    storage.set('unigeo.lang', b.dataset.lang);
+  }));
   const urlLang = new URLSearchParams(location.search).get('lang');
   const storedLang = storage.get('unigeo.lang');
   setLang(dict[urlLang] ? urlLang : (dict[storedLang] ? storedLang : 'uz'));

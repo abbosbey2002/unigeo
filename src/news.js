@@ -10,7 +10,8 @@
   const LIST = '/api/main/news/';
   const TIMEOUT_MS = 12000;
   const CAT_NEWS = 2, CAT_ANN = 1;          // news-categories: 2 = Yangilik, 1 = Elon
-  const HOME_PAGE = 6, HOME_MAX_PAGES = 3;  // 6 = 1 katta (2x2) + 2 + 3 → panjara to'la
+  const HOME_PAGE = 8, HOME_MAX_PAGES = 1;  // fetch 8 so filtering empty-title CMS items still yields 1 + 4 editorial cards
+  const HOME_SHOW = 5;
   const PAGE = 12, AUTO_PAGES = 5;          // news.html: 5 sahifa avtomatik, keyin tugma (footer'ga yetish uchun)
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -19,41 +20,41 @@
   // ---------------- i18n (lenta interfeysi; kontent API'dan har tilda keladi) ----------------
   const T = {
     uz: {
-      latest: 'So‘nggi', popular: 'Ommabop', cats: { [CAT_NEWS]: 'Yangiliklar', [CAT_ANN]: 'E’lonlar' },
-      one: { [CAT_NEWS]: 'Yangilik', [CAT_ANN]: 'E’lon' },
-      more: 'Ko‘proq yuklash', loading: 'Yuklanmoqda…', retry: 'Qayta urinish',
+      latest: 'Barchasi', popular: 'Ommabop', cats: { [CAT_NEWS]: 'Yangiliklar', [CAT_ANN]: 'Tadbirlar' },
+      one: { [CAT_NEWS]: 'Yangilik', [CAT_ANN]: 'Tadbir' },
+      more: 'Yana yangiliklarni yuklash', loading: 'Yuklanmoqda…', retry: 'Qayta urinish',
       error: 'Yangiliklarni yuklab bo‘lmadi. Internet aloqasini tekshirib, qayta urinib ko‘ring.',
-      empty: 'Bu bo‘limda hozircha material yo‘q.',
+      empty: 'Bu bo‘limda hozircha materiallar e’lon qilinmagan.',
       added: (n) => `${n} ta yangi material qo‘shildi`,
       count: (n, t) => `${t} tadan ${n} tasi ko‘rsatilmoqda`,
-      all: (t) => `Hammasi ko‘rsatildi — ${t} ta material`,
-      notFound: 'Bu yangilik topilmadi yoki o‘chirilgan.',
+      all: (t) => `Barchasi ko‘rsatildi — ${t} ta material`,
+      notFound: 'So‘ralgan yangilik topilmadi yoki o‘chirilgan.',
       listTitle: 'Yangiliklar va e’lonlar', site: 'Geologiya fanlari universiteti',
       openPhoto: (i, n) => `${i}-rasmni to‘liq o‘lchamda ochish (${n} tadan, yangi oynada)`,
     },
     ru: {
-      latest: 'Последние', popular: 'Популярное', cats: { [CAT_NEWS]: 'Новости', [CAT_ANN]: 'Объявления' },
-      one: { [CAT_NEWS]: 'Новость', [CAT_ANN]: 'Объявление' },
-      more: 'Показать ещё', loading: 'Загрузка…', retry: 'Повторить',
+      latest: 'Все', popular: 'Популярное', cats: { [CAT_NEWS]: 'Новости', [CAT_ANN]: 'События' },
+      one: { [CAT_NEWS]: 'Новость', [CAT_ANN]: 'Событие' },
+      more: 'Загрузить ещё новости', loading: 'Загрузка…', retry: 'Повторить',
       error: 'Не удалось загрузить новости. Проверьте подключение к интернету и повторите попытку.',
-      empty: 'В этом разделе пока нет материалов.',
+      empty: 'В этом разделе пока нет публикаций.',
       added: (n) => `Добавлено материалов: ${n}`,
       count: (n, t) => `Показано ${n} из ${t}`,
       all: (t) => `Показаны все материалы — ${t}`,
-      notFound: 'Новость не найдена или удалена.',
+      notFound: 'Запрашиваемая публикация не найдена или удалена.',
       listTitle: 'Новости и объявления', site: 'Университет геологических наук',
       openPhoto: (i, n) => `Открыть фото ${i} из ${n} в полном размере (в новом окне)`,
     },
     en: {
-      latest: 'Latest', popular: 'Popular', cats: { [CAT_NEWS]: 'News', [CAT_ANN]: 'Announcements' },
-      one: { [CAT_NEWS]: 'News', [CAT_ANN]: 'Announcement' },
-      more: 'Load more', loading: 'Loading…', retry: 'Try again',
+      latest: 'All', popular: 'Popular', cats: { [CAT_NEWS]: 'News', [CAT_ANN]: 'Events' },
+      one: { [CAT_NEWS]: 'News', [CAT_ANN]: 'Event' },
+      more: 'Load more news', loading: 'Loading…', retry: 'Try again',
       error: 'We couldn’t load the news. Check your internet connection and try again.',
-      empty: 'Nothing has been published in this section yet.',
+      empty: 'No stories have been published in this section yet.',
       added: (n) => `${n} more item${n === 1 ? '' : 's'} loaded`,
       count: (n, t) => `Showing ${n} of ${t}`,
       all: (t) => `All ${t} items shown`,
-      notFound: 'This story was not found or has been removed.',
+      notFound: 'The requested story was not found or has been removed.',
       listTitle: 'News and announcements', site: 'University of Geological Sciences',
       openPhoto: (i, n) => `Open photo ${i} of ${n} full size (new window)`,
     },
@@ -75,7 +76,8 @@
     } finally { clearTimeout(timer); }
   }
 
-  const isItem = (x) => x && Number.isInteger(x.id) && x.status !== false;
+  const isItem = (x) => x && Number.isInteger(x.id) && x.status !== false &&
+    ['title_uz', 'title_ru', 'title_en', 'title'].some((k) => typeof x[k] === 'string' && x[k].trim());
 
   // Faqat api.unigeo.uz dagi fayllar (begona hostdan rasm = kuzatuv/aralash kontent)
   function media(path) {
@@ -144,7 +146,7 @@
       } else if (name === 'img') {
         const src = media(n.getAttribute('src'));
         if (!src) continue;
-        el.src = src; el.alt = (n.getAttribute('alt') || '').slice(0, 300); el.loading = 'lazy'; el.decoding = 'async';
+        el.src = src; el.alt = (n.getAttribute('alt') || '').slice(0, 300); el.loading = 'lazy'; el.decoding = 'async'; el.referrerPolicy = 'no-referrer';
       } else if (name === 'td' || name === 'th') {
         ['colspan', 'rowspan'].forEach((a) => {
           const v = parseInt(n.getAttribute(a), 10);
@@ -166,7 +168,7 @@
     return frag;
   }
 
-  function excerpt(html, max = 200) {
+  function excerpt(html, max = 220) {
     const text = (parse(html).body.textContent || '').replace(/\s+/g, ' ').trim();
     if (text.length <= max) return text;
     const cut = text.slice(0, max);
@@ -200,6 +202,7 @@
     const img = $('[data-f="img"]', node), box = img.parentElement, src = media(item.image);
     const empty = () => { img.remove(); box.setAttribute('data-empty', ''); };
     if (src) {
+      img.referrerPolicy = 'no-referrer';
       img.addEventListener('error', empty, { once: true });
       img.src = src;
     } else empty();
@@ -224,11 +227,28 @@
     }
     return box;
   }
-  function skeletons(n) {
+  function skeletons(n, editorial) {
     const frag = document.createDocumentFragment();
+    if (editorial) {
+      const feat = document.createElement('div');
+      feat.className = 'news-skel news-card--feature';
+      feat.setAttribute('aria-hidden', 'true');
+      frag.appendChild(feat);
+      const col = document.createElement('div');
+      col.className = 'news-secondary-col gap-3 border-t-0';
+      col.setAttribute('aria-hidden', 'true');
+      for (let i = 1; i < n; i += 1) {
+        const s = document.createElement('div');
+        s.className = 'news-skel';
+        s.style.minHeight = '6.25rem';
+        col.appendChild(s);
+      }
+      frag.appendChild(col);
+      return frag;
+    }
     for (let i = 0; i < n; i += 1) {
       const s = document.createElement('div');
-      s.className = i === 0 ? 'news-skel news-card--feature' : 'news-skel';
+      s.className = 'news-skel';
       s.setAttribute('aria-hidden', 'true');
       frag.appendChild(s);
     }
@@ -334,11 +354,24 @@
     let current = null;
     const say = (msg) => { status.textContent = ''; setTimeout(() => { status.textContent = msg; }, 50); };
 
+    const editorial = panel.classList.contains('news-editorial');
     function render(feed) {
       panel.removeAttribute('aria-busy');
       panel.replaceChildren();
-      if (feed.items.length) feed.items.forEach((it, i) => panel.appendChild(makeCard(it, i === 0)));
-      else if (feed.error) panel.appendChild(stateBox('error', () => show(feed, true)));
+      if (feed.items.length) {
+        if (editorial) {
+          const shown = feed.items.slice(0, HOME_SHOW);
+          panel.appendChild(makeCard(shown[0], true));
+          if (shown.length > 1) {
+            const col = document.createElement('div');
+            col.className = 'news-secondary-col';
+            shown.slice(1).forEach((it) => col.appendChild(makeCard(it, false)));
+            panel.appendChild(col);
+          }
+        } else {
+          feed.items.forEach((it) => panel.appendChild(makeCard(it, false)));
+        }
+      } else if (feed.error) panel.appendChild(stateBox('error', () => show(feed, true)));
       else if (feed.done) panel.appendChild(stateBox('empty'));
       sync(feed);
     }
@@ -352,7 +385,7 @@
     function show(feed, retry) {
       current = feed;
       if (feed.page && !retry) { render(feed); return; }
-      panel.replaceChildren(skeletons(size));
+      panel.replaceChildren(skeletons(editorial ? HOME_SHOW : size, editorial));
       panel.setAttribute('aria-busy', 'true');
       loadNext(feed).catch(() => {}).then(() => { if (current === feed) render(feed); if (feed.page && onLoaded) onLoaded(feed); });
     }
@@ -488,6 +521,7 @@
     function photos() {
       const main = media(item.image);
       if (main) {
+        img.referrerPolicy = 'no-referrer';
         img.addEventListener('error', () => { hero.hidden = true; }, { once: true });
         img.src = main;
       } else hero.hidden = true;
@@ -500,7 +534,7 @@
       rest.forEach((u) => {
         const li = document.createElement('li'), a = document.createElement('a'), im = document.createElement('img');
         a.href = u; a.target = '_blank'; a.rel = 'noopener noreferrer'; a.dataset.f = 'photo';
-        im.src = u; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.width = 640; im.height = 480;
+        im.referrerPolicy = 'no-referrer'; im.src = u; im.alt = ''; im.loading = 'lazy'; im.decoding = 'async'; im.width = 640; im.height = 480;
         im.addEventListener('error', () => li.remove(), { once: true });
         a.appendChild(im); li.appendChild(a); gList.appendChild(li);
       });

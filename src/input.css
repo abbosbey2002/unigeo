@@ -3,255 +3,441 @@
 @tailwind utilities;
 
 @layer base {
-  /* Yorug' (standart): oq sahifa + sovuq "ohaktosh" kulrangi, brend — logotipdagi o'rmon yashili */
-  :root, [data-theme="light"] {
+  /* Light-mode minimalist academic palette paired with official unigeo.uz emblem forest green */
+  :root {
     color-scheme: light;
-    --surface: 255 255 255; --surface-2: 243 245 242; --surface-3: 230 235 230;
-    --line: 217 223 216; --line-strong: 160 172 164;
-    --fg: 18 26 22; --fg-2: 52 63 57; --fg-3: 84 96 90;
-    --brand: 14 74 51; --brand-2: 22 99 68; --on-brand: 255 255 255;
-    --ochre: 138 90 11; --focus: 14 74 51;
+    --surface: 255 255 255;       /* #FFFFFF */
+    --surface-2: 248 250 252;     /* #F8FAFC */
+    --surface-3: 241 245 249;     /* #F1F5F9 */
+    --line: 226 232 240;          /* #E2E8F0 */
+    --line-strong: 203 213 225;   /* #CBD5E1 */
+    --fg: 15 23 42;               /* #0F172A */
+    --fg-2: 51 65 85;             /* #334155 */
+    --fg-3: 71 85 105;            /* #475569 */
+    --brand: 14 74 51;            /* #0E4A33 — official logo forest green */
+    --brand-2: 22 99 68;          /* #166344 — hover forest green */
+    --brand-soft: 236 245 240;    /* #ECF5F0 — subtle brand tint */
+    --on-brand: 255 255 255;      /* #FFFFFF */
+    --garnet: 158 33 43;          /* #9E212B — official logo crimson accent */
+    --ochre: 138 90 11;           /* #8A5A0B — high-contrast warm academic accent */
+    --focus: 14 74 51;
   }
-  [data-theme="dark"] {
-    color-scheme: dark;
-    --surface: 12 18 15; --surface-2: 19 27 23; --surface-3: 28 38 33;
-    --line: 40 52 46; --line-strong: 84 100 91;
-    --fg: 240 244 241; --fg-2: 205 214 208; --fg-3: 164 178 170;
-    --brand: 128 204 164; --brand-2: 160 220 188; --on-brand: 12 18 15;
-    --ochre: 226 180 90; --focus: 226 180 90;
+
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
   }
-  html { -webkit-text-size-adjust: 100%; }
   html.a11y-large { font-size: 118.75%; }
   html.a11y-contrast { filter: contrast(1.15); }
   html.a11y-contrast img { filter: grayscale(1); }
-  body { @apply bg-surface font-sans text-fg-2 antialiased; font-size: 1.0625rem; line-height: 1.6; }
-  h1, h2, h3 { @apply text-fg; text-wrap: balance; }
-  :focus-visible { outline: 3px solid rgb(var(--focus)); outline-offset: 3px; border-radius: 4px; }
+
+  body {
+    @apply bg-surface font-sans text-fg-2 antialiased;
+    font-size: 1.0625rem;
+    line-height: 1.6;
+  }
+  h1, h2, h3 {
+    @apply text-fg;
+    text-wrap: balance;
+  }
+  :focus-visible {
+    outline: 3px solid rgb(var(--focus));
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
   .on-deep :focus-visible { outline-color: theme('colors.deep.acc'); }
   .js [data-js-hidden] { display: none; }
   .no-js [role="tablist"] { display: none; }
-  [id] { scroll-margin-top: 1.5rem; }
+  [id] { scroll-margin-top: 5.5rem; }
   summary { cursor: pointer; list-style: none; }
   summary::-webkit-details-marker { display: none; }
 }
 
 @layer components {
-  .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap px-6 font-semibold transition-colors duration-150; }
-  .btn-primary { @apply btn bg-brand text-brand-on hover:bg-brand-2; }
-  .btn-outline { @apply btn border border-fg text-fg hover:bg-fg hover:text-surface; }
-  .btn-light { @apply btn bg-deep-fg text-deep hover:bg-white; }
-  /* Matnli havola: chiziq ostida, strelka siljiydi */
-  .link-arrow { @apply inline-flex min-h-[44px] items-center gap-2 font-semibold text-brand underline decoration-brand/40 decoration-1 underline-offset-[6px] hover:decoration-brand; }
-  .link-arrow svg { @apply h-4 w-4 transition-transform duration-150; }
-  .link-arrow:hover svg { transform: translateX(3px); }
-  .eyebrow { @apply text-eyebrow text-ochre; }
-  .h-section { @apply font-serif text-h2 font-medium; overflow-wrap: break-word; }
-  .nav-panel { @apply absolute left-0 top-full z-50 hidden w-[min(34rem,90vw)] border border-line bg-surface p-4 shadow-xl; }
-  .nav-item[data-open="true"] .nav-panel { @apply block; }
-  .nav-link { @apply block px-3 py-2.5 text-fg-2 hover:bg-surface-2 hover:text-fg; }
-}
-
-/* ---------- Hero slayder ----------
-   Slaydlar bitta grid katakda ustma-ust: blok balandligi eng uzun matnli slaydga teng (matn hech qachon kesilmaydi).
-   Almashish — faqat opacity/transform (GPU). */
-.slides { display: grid; min-height: clamp(560px, 82vh, 760px); touch-action: pan-y; }
-.slide { grid-area: 1 / 1; position: relative; visibility: hidden; opacity: 0;
-  transition: opacity .7s ease, visibility 0s linear .7s; }
-.slide.is-active { visibility: visible; opacity: 1; transition: opacity .7s ease, visibility 0s; z-index: 1; }
-.slide-img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; background: theme('colors.deep.2');
-  transform: scale(1.001); transition: transform 9s linear; }
-.js .slide.is-active .slide-img { transform: scale(1.07); }   /* sekin "Ken Burns" kattalashuv */
-/* Matn o'qilishi uchun soya: mobilda pastdan, desktopda chapdan */
-.slide-shade { position: absolute; inset: 0;
-  background: linear-gradient(to top, rgb(8 43 30 / .97) 0%, rgb(8 43 30 / .9) 50%, rgb(8 43 30 / .72) 80%, rgb(8 43 30 / .55) 100%); }
-@media (min-width: 1024px) {
-  .slide-shade { background:
-    linear-gradient(to right, rgb(8 43 30 / .95) 0%, rgb(8 43 30 / .88) 40%, rgb(8 43 30 / .35) 70%, rgb(8 43 30 / .05) 100%),
-    linear-gradient(to top, rgb(8 43 30 / .7), rgb(8 43 30 / 0) 30%); }
-}
-/* Slayd yorlig'i — legenda plashkasi bilan bir xil til: to'q fon + chapda davr rangi (kontrast har qanday rasmda kafolatli) */
-.slide-tag { display: inline-flex; align-items: center; min-height: 1.875rem; padding: .25rem .875rem; background: theme('colors.deep.3');
-  box-shadow: inset 3px 0 0 var(--epoch); color: theme('colors.deep.acc'); font-size: .8125rem; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
-/* Matn: chiqayotgan slayd matni tez yo'qoladi (.2s), kirayotgani biroz kechikib, pog'onama-pog'ona chiqadi — ikki matn ustma-ust tushmaydi */
-.slide-copy > * { transition: opacity .5s ease .3s, transform .5s cubic-bezier(.2,.7,.2,1) .3s; }
-.js .slide:not(.is-active) .slide-copy > * { opacity: 0; transform: translateY(16px); transition-duration: .2s; transition-delay: 0s; }
-.js .slide.is-active .slide-copy > :nth-child(2) { transition-delay: .38s; }
-.js .slide.is-active .slide-copy > :nth-child(3) { transition-delay: .46s; }
-.js .slide.is-active .slide-copy > :nth-child(4) { transition-delay: .54s; }
-.no-js .slide:not(:first-child) { display: none; }
-.no-js .hero-controls { display: none; }
-
-/* Fon gorizontallari — faqat matn tomonida ko'rinadi */
-.hero-topo { z-index: 1; -webkit-mask-image: linear-gradient(to right, #000 0%, #000 30%, transparent 60%); mask-image: linear-gradient(to right, #000 0%, #000 30%, transparent 60%); }
-@media (max-width: 1023px) { .hero-topo { -webkit-mask-image: linear-gradient(to top, #000 0%, #000 35%, transparent 65%); mask-image: linear-gradient(to top, #000 0%, #000 35%, transparent 65%); } }
-
-/* Boshqaruv paneli: legenda (Q, N, Pg, K, J) + strelkalar + pauza */
-.hero-controls { position: absolute; z-index: 3; left: 0; right: 0; bottom: clamp(2.25rem, 4vw, 3.25rem); }
-.legend-btn { display: flex; align-items: center; min-height: 44px; min-width: 44px; color: theme('colors.deep.fg'); }
-.stratum-idx {
-  position: relative; z-index: 1; display: grid; place-items: center; flex: none;
-  width: 2.25rem; height: 2.25rem; border-radius: 999px; border: 3px solid theme('colors.deep.3');
-  background: var(--epoch); color: #121A16; opacity: .7; transition: opacity .15s, transform .15s;
-  font-family: theme('fontFamily.serif'); font-style: italic; font-weight: 600; font-size: .9375rem; line-height: 1;
-}
-.legend-btn:hover .stratum-idx, .legend-btn[aria-current="true"] .stratum-idx { opacity: 1; }
-.legend-btn[aria-current="true"] .stratum-idx { transform: scale(1.12); }
-/* Nom: xl'dan kichikda faqat vizual yashirin (sr-only) — tugmaning ekran o'quvchi uchun nomi saqlanadi */
-.legend-name { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
-/* xl+: nomlar ko'rinadi; 5 plashka teng kenglikda bo'lishadi (bir xil o'lcham, lekin joyga moslashadi) */
-@media (min-width: 1280px) {
-  #legend > li { flex: 1 1 0; min-width: 0; max-width: 12.5rem; }
-  .legend-btn { width: 100%; }
-  .legend-name {
-    position: relative; display: flex; align-items: center; flex: 1; min-width: 0; width: auto; height: 1.875rem;
-    margin: 0 0 0 -.75rem; padding: 0 1.25rem; clip: auto;
-    background: rgb(8 43 30 / .9); box-shadow: inset 3px 0 0 var(--epoch);
-    font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
-    clip-path: polygon(0 0, calc(100% - .625rem) 0, 100% 50%, calc(100% - .625rem) 100%, 0 100%);
+  .btn {
+    @apply inline-flex min-h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-md px-5 py-2.5 text-[0.9375rem] font-semibold transition-colors duration-150;
   }
-  .legend-name > span:first-child { overflow: hidden; text-overflow: ellipsis; }
-}
-.legend-btn:not([aria-current="true"]) .legend-name { color: theme('colors.deep.muted'); }
-/* Faol slayd vaqti — plashka ostidagi chiziq to'ladi (CSS animatsiya; tugagach JS keyingi slaydga o'tadi) */
-.legend-bar { position: absolute; left: 0; right: .625rem; bottom: 0; height: 2px; background: var(--epoch); transform: scaleX(0); transform-origin: left; }
-.js .legend-btn[aria-current="true"] .legend-bar { animation: slide-progress var(--slide-ms, 7000ms) linear forwards; }
-.hero.is-held .legend-bar, .hero.is-paused .legend-bar { animation-play-state: paused !important; }
-.hero.is-paused .legend-btn[aria-current="true"] .legend-bar { animation: none; transform: scaleX(1); }
-@keyframes slide-progress { to { transform: scaleX(1); } }
-.ctrl-btn { display: inline-flex; align-items: center; justify-content: center; width: 2.75rem; height: 2.75rem; border-radius: 999px;
-  border: 1px solid rgb(241 246 243 / .35); color: theme('colors.deep.fg'); background: rgb(8 43 30 / .55); }
-.ctrl-btn:hover { background: theme('colors.deep.3'); border-color: theme('colors.deep.muted'); }
-.hero-seam { position: absolute; z-index: 2; left: 0; bottom: -1px; display: block; width: 100%; height: 1.5rem; }
+  .btn-primary { @apply btn bg-brand text-brand-on hover:bg-brand-2; }
+  .btn-outline { @apply btn border border-line-strong bg-surface text-fg hover:border-brand hover:text-brand; }
+  .btn-soft { @apply btn bg-brand-soft text-brand hover:bg-brand hover:text-brand-on; }
 
-/* Fon: topografik gorizontallar. Faqat transform/opacity animatsiya qilinadi (GPU), ekrandan chiqqanda — pauza. */
-.topo-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; color: theme('colors.deep.acc'); }
-.topo { position: absolute; left: -6%; top: -6%; width: 112%; height: 112%; }
-.topo g { stroke-width: 1; stroke-opacity: .1; }
-.topo .c-index { stroke-width: 1.4; stroke-opacity: .2; }
-.topo-static .topo g { stroke-opacity: .09; }
-.topo-static .topo .c-index { stroke-opacity: .18; }
-.js .topo-live { animation: topo-drift 46s ease-in-out infinite alternate; will-change: transform; }
-.hero.is-paused .topo-live, .hero.is-offscreen .topo-live { animation-play-state: paused; }
-@keyframes topo-drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-3.5%, 2.5%, 0) scale(1.05); } }
+  .link-arrow {
+    @apply inline-flex min-h-[40px] items-center gap-2 font-semibold text-brand underline decoration-brand/35 decoration-1 underline-offset-[5px] transition-colors hover:text-brand-2 hover:decoration-brand;
+  }
+  .link-arrow svg { @apply h-4 w-4 shrink-0 transition-transform duration-150; }
+  .link-arrow:hover svg { transform: translateX(3px); }
 
-/* Dala: dron videosi */
-.drone-tag {
-  position: absolute; left: 1rem; top: 1rem; padding: .375rem .75rem; background: rgb(8 43 30 / .88); color: theme('colors.deep.fg');
-  font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; box-shadow: inset 3px 0 0 theme('colors.deep.acc');
-}
-.drone-btn {
-  position: absolute; right: 1rem; bottom: 1rem; display: inline-flex; align-items: center; justify-content: center;
-  width: 3rem; height: 3rem; border-radius: 999px; background: rgb(8 43 30 / .88); color: theme('colors.deep.fg');
-}
-.drone-btn:hover { background: theme('colors.deep.3'); }
+  .eyebrow {
+    @apply inline-flex items-center gap-2 text-eyebrow uppercase text-brand;
+  }
+  .eyebrow::before {
+    content: '';
+    display: inline-block;
+    width: 1.25rem;
+    height: 2px;
+    background: rgb(var(--garnet));
+  }
+  .h-section {
+    @apply font-serif text-h2 font-medium text-fg;
+    overflow-wrap: break-word;
+  }
 
-/* Header: 1280–1439px oralig'ida ru/en menyu so'zlari uzunroq — bandlar orasini qisqartiramiz (gorizontal scroll bo'lmasin) */
+  /* Header & smooth hover/click mega-menu dropdowns (no clipping, no sticking) */
+  .nav-item { position: relative; }
+  .nav-trigger {
+    @apply inline-flex min-h-[48px] items-center gap-1.5 whitespace-nowrap rounded-md px-3 py-2 text-[0.9375rem] font-medium text-fg transition-colors hover:bg-surface-2 hover:text-brand;
+  }
+  .nav-item[data-open="true"] .nav-trigger {
+    @apply bg-surface-2 text-brand;
+  }
+  .nav-panel {
+    position: absolute;
+    left: 0;
+    top: calc(100% + 0.25rem);
+    z-index: 60;
+    width: min(38rem, calc(100vw - 2rem));
+    border-radius: 0.75rem;
+    border: 1px solid rgb(var(--line));
+    background: rgb(var(--surface));
+    padding: 0.875rem;
+    box-shadow: 0 20px 40px -12px rgb(15 23 42 / 0.14), 0 4px 12px -2px rgb(15 23 42 / 0.06);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transform: translateY(6px);
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s linear 0.16s;
+  }
+  .nav-panel--right { left: auto; right: 0; }
+  /* Invisible bridge between trigger and panel so cursor movement never drops hover */
+  .nav-panel::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    right: 0;
+    top: -0.5rem;
+    height: 0.5rem;
+  }
+  .nav-item[data-open="true"] .nav-panel {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+    transform: translateY(0);
+    transition: opacity 0.16s ease, transform 0.16s ease, visibility 0s;
+  }
+  .nav-link {
+    @apply block rounded-md px-3 py-2.5 text-[0.9375rem] text-fg-2 transition-colors hover:bg-surface-2 hover:text-brand;
+  }
+  .a11y-panel {
+    position: absolute;
+    right: 0;
+    top: calc(100% + 0.35rem);
+    z-index: 70;
+    width: 15.5rem;
+    border-radius: 0.75rem;
+    border: 1px solid rgb(var(--line));
+    background: rgb(var(--surface));
+    padding: 0.875rem;
+    color: rgb(var(--fg));
+    box-shadow: 0 20px 40px -12px rgb(15 23 42 / 0.16);
+  }
+}
+
+/* Header spacing adjustment for longer RU/EN nav labels on 1280-1439px */
 @media (min-width: 1280px) and (max-width: 1439px) {
-  #desktopNav > li > a, #desktopNav .nav-trigger { padding-left: .5rem; padding-right: .5rem; }
+  #desktopNav > li > a, #desktopNav .nav-trigger { padding-left: 0.55rem; padding-right: 0.55rem; }
 }
 
-/* Dasturlar: litologiya namunasi (kichik kern) */
-.swatch { display: block; width: 3.5rem; height: .5rem; border-radius: 999px; background: var(--bands); }
-
-/* Xarita: ranglar mavzudan */
-.map-land { fill: rgb(var(--surface-3)); stroke: rgb(var(--fg-3)); }
-.map-gfu { fill: rgb(var(--brand)); stroke: rgb(var(--surface)); }
-.map-label { fill: rgb(var(--fg)); }
-.dep-dot circle { stroke: rgb(var(--surface)); }
-.route { stroke: rgb(var(--brand)); stroke-dasharray: 2 7; }
-
-/* ================= Yangiliklar lentasi (src/news.js; karta shabloni — build_html.py news_card) =================
-   Panjara: lg'da 3 ustun, birinchi karta 2x2 → 6 ta karta panjarani to'ldiradi (sahifa hajmi 6 / 12). */
-.news-grid { display: grid; gap: 1.25rem; grid-template-columns: minmax(0, 1fr); }
-@media (min-width: 640px) { .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+/* ================= Editorial Hero Banner (unimelb-inspired full-bleed + controlled left gradient) ================= */
+.hero-banner {
+  position: relative;
+  overflow: hidden;
+  background-color: #0B3A28;
+}
+.hero-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: 65% 48%;
+}
+.hero-scrim {
+  position: absolute;
+  inset: 0;
+  /* Mobile/tablet: uniform high-contrast forest green scrim for > 7:1 text contrast */
+  background: linear-gradient(
+    180deg,
+    rgb(7 40 28 / 0.86) 0%,
+    rgb(11 58 40 / 0.90) 60%,
+    rgb(7 40 28 / 0.95) 100%
+  );
+}
 @media (min-width: 1024px) {
-  .news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .news-grid > .news-card--feature { grid-column: span 2; grid-row: span 2; }
+  .hero-scrim {
+    /* Desktop: controlled brand gradient ONLY behind the left-aligned text area; right side stays bright & crisp */
+    background: linear-gradient(
+      95deg,
+      rgb(7 40 28 / 0.96) 0%,
+      rgb(11 58 40 / 0.92) 38%,
+      rgb(11 58 40 / 0.62) 60%,
+      rgb(11 58 40 / 0.14) 85%,
+      rgb(11 58 40 / 0.04) 100%
+    );
+  }
 }
-.news-card { position: relative; display: flex; flex-direction: column; border: 1px solid rgb(var(--line)); background: rgb(var(--surface)); transition: border-color .15s; }
-.news-card:hover { border-color: rgb(var(--brand)); }
-.news-media { position: relative; aspect-ratio: 16 / 10; overflow: hidden; background: theme('colors.deep.2'); }
-.news-media img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .4s cubic-bezier(.2,.7,.2,1); }
+.hero-pill-primary {
+  @apply inline-flex min-h-[46px] items-center gap-2 rounded-full bg-white px-6 py-2.5 text-[0.9375rem] font-semibold text-deep-3 shadow-sm transition-colors hover:bg-deep-acc hover:text-deep-3;
+}
+.hero-pill-secondary {
+  @apply inline-flex min-h-[46px] items-center gap-2 rounded-full border border-white/40 bg-deep-3/55 px-5 py-2.5 text-[0.9375rem] font-medium text-white backdrop-blur-[2px] transition-colors hover:border-white hover:bg-white/15;
+}
+
+/* Programs: subtle lithology core indicator */
+.swatch { display: block; width: 3.25rem; height: 0.375rem; border-radius: 999px; background: var(--bands); }
+
+/* ================= Editorial News & Events Grid =================
+   Homepage ([data-news="home"]): unimelb-inspired 12-col asymmetric grid:
+   7 cols featured card left + 5 cols stack of 4 compact secondary cards right.
+   Archive page (news.html): clean 3-column academic card grid. */
+.news-editorial {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 1024px) {
+  .news-editorial {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    gap: 2rem;
+    align-items: stretch;
+  }
+  .news-editorial > .news-card--feature {
+    grid-column: span 7 / span 7;
+  }
+  .news-editorial > .news-secondary-col {
+    grid-column: span 5 / span 5;
+  }
+}
+.news-secondary-col {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-width: 0;
+  border-top: 1px solid rgb(var(--line));
+}
+
+.news-grid {
+  display: grid;
+  gap: 1.5rem;
+  grid-template-columns: minmax(0, 1fr);
+}
+@media (min-width: 640px) { .news-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (min-width: 1024px) { .news-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+
+.news-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid rgb(var(--line));
+  border-radius: 0.75rem;
+  overflow: hidden;
+  background: rgb(var(--surface));
+  transition: border-color 0.16s ease, box-shadow 0.16s ease;
+}
+.news-card:hover {
+  border-color: rgb(var(--brand));
+  box-shadow: 0 10px 24px -10px rgb(15 23 42 / 0.1);
+}
+
+.news-media {
+  position: relative;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: rgb(var(--surface-3));
+}
+.news-media img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.35s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
 .news-card:hover .news-media img { transform: scale(1.03); }
-/* Rasmsiz post (ko'p e'lonlar) yoki rasm yuklanmasa: kesim qatlamlari + gerb */
 .news-media[data-empty] {
   background:
-    url('../assets/logo.png') center / 3.25rem auto no-repeat,
-    linear-gradient(176deg, #0F4A33 0 38%, #2C5A46 38% 41%, #0B3A28 41% 63%, #6B5C47 63% 65%, #082B1E 65%);
+    url('../assets/logo.png') center / 3rem auto no-repeat,
+    linear-gradient(135deg, #ECF5F0 0%, #F1F5F9 100%);
 }
-.news-body { display: flex; flex: 1; flex-direction: column; gap: .75rem; padding: 1.25rem; }
-.news-tag { align-self: flex-start; padding: .25rem .625rem; font-size: .75rem; font-weight: 600; line-height: 1.4; background: theme('colors.deep.DEFAULT'); color: theme('colors.deep.fg'); }
-.news-title { font-family: theme('fontFamily.serif'); font-size: 1.125rem; font-weight: 500; line-height: 1.35;
-  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 4; overflow: hidden; }
+
+.news-body {
+  display: flex;
+  flex: 1;
+  min-width: 0;
+  flex-direction: column;
+  gap: 0.625rem;
+  padding: 1.25rem;
+}
+.news-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.375rem 0.75rem;
+}
+.news-tag {
+  display: inline-flex;
+  border-radius: 999px;
+  padding: 0.1875rem 0.625rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.4;
+  background: rgb(var(--brand-soft));
+  color: rgb(var(--brand));
+}
+.news-title {
+  font-family: theme('fontFamily.serif');
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.38;
+  overflow-wrap: anywhere;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+}
 .news-title a { color: rgb(var(--fg)); text-decoration: none; }
-.news-title a::after { content: ''; position: absolute; inset: 0; }   /* butun karta bosiladi */
-.news-card:hover .news-title a { color: rgb(var(--brand)); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 5px; }
+.news-title a::after { content: ''; position: absolute; inset: 0; }
+.news-card:hover .news-title a {
+  color: rgb(var(--brand));
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 4px;
+}
 @supports selector(:has(a)) {
   .news-title a:focus-visible { outline: none; }
-  .news-card:has(a:focus-visible) { outline: 3px solid rgb(var(--focus)); outline-offset: 3px; }
+  .news-card:has(a:focus-visible) { outline: 3px solid rgb(var(--focus)); outline-offset: 2px; }
 }
-.news-excerpt { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 3; overflow: hidden; color: rgb(var(--fg-2)); }
+.news-excerpt {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 3;
+  overflow: hidden;
+  font-size: 0.9375rem;
+  line-height: 1.6;
+  color: rgb(var(--fg-2));
+}
 .news-excerpt[hidden] { display: none; }
-.news-date { margin-top: auto; padding-top: .25rem; font-size: .875rem; color: rgb(var(--fg-3)); font-variant-numeric: tabular-nums; }
-/* Asosiy material (lg): rasm butun kartani egallaydi, matn pastda qoraytirilgan qatlam ustida.
-   Gradient 50% gacha ≥ .88 — oq rasm ustida ham sarlavha ~8:1, qisqa matn ~5.6:1 */
-@media (min-width: 1024px) {
-  .news-card--feature { min-height: 30rem; border-color: transparent; background: theme('colors.deep.3'); }
-  .news-card--feature .news-media { position: absolute; inset: 0; aspect-ratio: auto; }
-  .news-card--feature .news-media::after { content: ''; position: absolute; inset: 0;
-    background: linear-gradient(to top, rgb(8 43 30 / .96) 0%, rgb(8 43 30 / .88) 50%, rgb(8 43 30 / 0) 82%); }
-  .news-card--feature .news-media[data-empty]::after { background: rgb(8 43 30 / .35); }
-  .news-card--feature .news-body { position: relative; z-index: 1; flex: 0 0 auto; margin-top: auto; padding: 2rem 2.25rem; }
-  .news-card--feature .news-tag { background: theme('colors.deep.acc'); color: theme('colors.deep.3'); }
-  .news-card--feature .news-title { font-size: clamp(1.5rem, 1rem + 1vw, 2rem); line-height: 1.2; }
-  .news-card--feature .news-title a, .news-card--feature:hover .news-title a { color: theme('colors.deep.fg'); }
-  .news-card--feature .news-excerpt { max-width: 46rem; color: theme('colors.deep.muted'); }
-  .news-card--feature .news-date { color: theme('colors.deep.muted'); }
+.news-date {
+  font-size: 0.8125rem;
+  color: rgb(var(--fg-3));
+  font-variant-numeric: tabular-nums;
 }
-/* Yuklanish (faqat tab birinchi marta ochilganda; 12 s'da xato + qayta urinish) */
-.news-skel { min-height: 21rem; background: rgb(var(--surface-3)); animation: news-pulse 1.2s ease-in-out infinite alternate; }
-@keyframes news-pulse { to { opacity: .55; } }
-.news-grid[aria-busy="true"] { pointer-events: none; }
-.news-state { grid-column: 1 / -1; display: flex; flex-direction: column; align-items: center; gap: 1.25rem; padding: 3rem 1rem;
-  border: 1px dashed rgb(var(--line-strong)); text-align: center; color: rgb(var(--fg-2)); }
+
+/* Featured left card in editorial layout: crisp image on top, clean editorial body below (zero overlapping text) */
+.news-card--feature { height: 100%; }
+.news-card--feature .news-media { aspect-ratio: 16 / 9; }
+.news-card--feature .news-body { padding: 1.5rem; gap: 0.75rem; }
+@media (min-width: 640px) { .news-card--feature .news-body { padding: 1.75rem; } }
+.news-card--feature .news-title {
+  font-size: clamp(1.3125rem, 1.05rem + 0.8vw, 1.6875rem);
+  font-weight: 600;
+  line-height: 1.25;
+  -webkit-line-clamp: 3;
+}
+
+/* Compact secondary cards on the right column of homepage editorial layout */
+.news-secondary-col .news-card {
+  flex: 1 1 0%;
+  min-width: 0;
+  flex-direction: row;
+  align-items: center;
+  gap: 1rem;
+  border: 0;
+  border-bottom: 1px solid rgb(var(--line));
+  border-radius: 0;
+  background: transparent;
+  padding: 0.9375rem 0.5rem;
+  box-shadow: none;
+}
+.news-secondary-col .news-card:hover {
+  background: rgb(var(--surface));
+  border-color: rgb(var(--line));
+  box-shadow: none;
+}
+.news-secondary-col .news-media {
+  width: 6.75rem;
+  flex-shrink: 0;
+  aspect-ratio: 4 / 3;
+  border-radius: 0.5rem;
+}
+@media (min-width: 640px) {
+  .news-secondary-col .news-media { width: 7.75rem; }
+}
+.news-secondary-col .news-body {
+  padding: 0;
+  gap: 0.35rem;
+}
+.news-secondary-col .news-title {
+  font-size: 1rem;
+  line-height: 1.35;
+  -webkit-line-clamp: 2;
+}
+.news-secondary-col .news-excerpt { display: none; }
+
+/* Loading skeletons & states */
+.news-skel {
+  min-height: 18rem;
+  border-radius: 0.75rem;
+  background: rgb(var(--surface-3));
+  animation: news-pulse 1.2s ease-in-out infinite alternate;
+}
+@keyframes news-pulse { to { opacity: 0.55; } }
+.news-grid[aria-busy="true"], .news-editorial[aria-busy="true"] { pointer-events: none; }
+.news-state {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 1.25rem;
+  border-radius: 0.75rem;
+  padding: 3rem 1rem;
+  border: 1px dashed rgb(var(--line-strong));
+  text-align: center;
+  color: rgb(var(--fg-2));
+}
 .news-loading { padding: 4rem 0; color: rgb(var(--fg-3)); }
 
-/* Navigatsiya yo'li: Bosh sahifa › Yangiliklar › … */
-.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .5rem; font-size: .9375rem; color: rgb(var(--fg-3)); }
-.crumbs li { display: flex; align-items: center; gap: .5rem; min-width: 0; }
+/* Breadcrumbs */
+.crumbs { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.5rem; font-size: 0.9375rem; color: rgb(var(--fg-3)); }
+.crumbs li { display: flex; align-items: center; gap: 0.5rem; min-width: 0; }
 .crumbs li + li::before { content: '/'; color: rgb(var(--line-strong)); }
-.crumbs a { display: inline-flex; min-height: 44px; align-items: center; color: rgb(var(--brand)); text-decoration: underline; text-decoration-color: rgb(var(--brand) / .4); text-underline-offset: 4px; }
+.crumbs a { display: inline-flex; min-height: 44px; align-items: center; color: rgb(var(--brand)); text-decoration: underline; text-decoration-color: rgb(var(--brand) / 0.4); text-underline-offset: 4px; }
 .crumbs [aria-current] { max-width: 40ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-/* Maqola matni: CMS'ning inline uslublari tozalanadi, tipografiya — saytniki */
-.prose-news { max-width: 68ch; font-size: 1.125rem; line-height: 1.75; color: rgb(var(--fg-2)); overflow-wrap: break-word; }
+/* Article prose */
+.prose-news { max-width: 68ch; font-size: 1.0625rem; line-height: 1.75; color: rgb(var(--fg-2)); overflow-wrap: break-word; }
 .prose-news > * + * { margin-top: 1.1em; }
 .prose-news h2, .prose-news h3, .prose-news h4 { margin-top: 1.8em; font-family: theme('fontFamily.serif'); font-weight: 500; line-height: 1.25; color: rgb(var(--fg)); }
 .prose-news h2 { font-size: 1.625rem; } .prose-news h3 { font-size: 1.375rem; } .prose-news h4 { font-size: 1.1875rem; }
 .prose-news a { color: rgb(var(--brand)); text-decoration: underline; text-underline-offset: 4px; }
 .prose-news strong { font-weight: 600; color: rgb(var(--fg)); }
 .prose-news ul, .prose-news ol { padding-left: 1.4em; } .prose-news ul { list-style: disc; } .prose-news ol { list-style: decimal; }
-.prose-news li + li { margin-top: .4em; }
+.prose-news li + li { margin-top: 0.4em; }
 .prose-news blockquote { border-left: 3px solid rgb(var(--ochre)); padding-left: 1.25rem; font-style: italic; }
-.prose-news img { max-width: 100%; height: auto; }
+.prose-news img { max-width: 100%; height: auto; border-radius: 0.5rem; }
 .prose-news table { display: block; max-width: 100%; overflow-x: auto; border-collapse: collapse; font-size: 1rem; }
-.prose-news th, .prose-news td { border: 1px solid rgb(var(--line)); padding: .5rem .75rem; text-align: left; vertical-align: top; }
+.prose-news th, .prose-news td { border: 1px solid rgb(var(--line)); padding: 0.5rem 0.75rem; text-align: left; vertical-align: top; }
 .prose-news hr { border: 0; border-top: 1px solid rgb(var(--line)); }
-.gallery { display: grid; gap: .75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.gallery { display: grid; gap: 0.75rem; grid-template-columns: repeat(2, minmax(0, 1fr)); }
 @media (min-width: 768px) { .gallery { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-.gallery a { display: block; overflow: hidden; background: rgb(var(--surface-3)); }
-.gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform .3s; }
+.gallery a { display: block; overflow: hidden; border-radius: 0.5rem; background: rgb(var(--surface-3)); }
+.gallery img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; transition: transform 0.3s; }
 .gallery a:hover img { transform: scale(1.03); }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
-  .js .slide.is-active .slide-img { transform: none; }
-  .js .slide:not(.is-active) .slide-copy > * { transform: none; }
 }
 
 @media print {
   .no-print, nav, footer { display: none !important; }
   body { background: #fff; color: #000; }
-  .hero-controls, .slide-img, .slide-shade { display: none; }
-  .slide:not(:first-child) { display: none; }
 }

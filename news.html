@@ -4,14 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Yangiliklar va e’lonlar — Geologiya fanlari universiteti</title>
-  <meta name="description" content="Geologiya fanlari universiteti yangiliklari va e’lonlari: tadbirlar, tanlovlar, xalqaro hamkorlik va talabalar hayoti.">
-  <meta name="theme-color" content="#082B1E" id="themeColor">
+  <meta name="description" content="Geologiya fanlari universiteti yangiliklari: ilmiy kashfiyotlar, xalqaro ekspeditsiyalar, qabul e’lonlari va talabalar hayoti.">
+  <meta name="theme-color" content="#0B3A28" id="themeColor">
   <link rel="icon" type="image/png" href="assets/logo.png">
   <script>
-    // Mavzu birinchi kadrdan oldin qo'llanadi (miltillash bo'lmasin). Standart — yorug'.
-    (function () { var d = document.documentElement, t = 'light'; d.classList.replace('no-js', 'js');
-      try { t = localStorage.getItem('unigeo.theme') || 'light'; } catch (e) {}
-      d.setAttribute('data-theme', t === 'dark' ? 'dark' : 'light'); })();
+    (function () { document.documentElement.classList.replace('no-js', 'js'); })();
   </script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -30,109 +27,136 @@
   <symbol id="i-ext" viewBox="0 0 24 24"><path d="M15 3h6v6M10 14 21 3M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/></symbol>
   <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0z"/><circle cx="12" cy="10" r="3"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
   <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></symbol>
-  <symbol id="i-moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></symbol>
-  <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
-  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
-  <symbol id="i-pause" viewBox="0 0 24 24"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></symbol>
-  <symbol id="i-play" viewBox="0 0 24 24"><path d="M7 4.5v15a1 1 0 0 0 1.5.9l12-7.5a1 1 0 0 0 0-1.7l-12-7.5A1 1 0 0 0 7 4.5z"/></symbol>
+  <symbol id="i-grad" viewBox="0 0 24 24"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></symbol>
+  <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
+  <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
 </svg>
 
-<a href="#main" class="sr-only z-[60] bg-brand px-5 py-3 font-semibold text-brand-on focus:not-sr-only focus:fixed focus:left-4 focus:top-4" data-i18n="skip">Asosiy kontentga o‘tish</a>
+<a href="#main" class="sr-only z-[70] bg-brand px-5 py-3 font-semibold text-brand-on focus:not-sr-only focus:fixed focus:left-4 focus:top-4" data-i18n="skip">Asosiy kontentga o‘tish</a>
 
-<!-- ======== YORDAMCHI QATOR: auditoriya, tizimlar, til, rejim ======== -->
-<div class="on-deep no-print bg-deep-3 text-sm text-deep-muted">
-  <div class="container flex min-h-[44px] items-center justify-between gap-4">
-    <nav aria-label="Kimlar uchun" data-i18n-aria="forNav" class="hidden items-center gap-5 lg:flex">
-      <span aria-hidden="true" data-i18n="forLabel">Kimlar uchun:</span>
-      <ul class="flex items-center gap-5">
-        <li><a href="index.html#siz-uchun" data-who="t-abt" class="font-medium text-deep-fg hover:underline" data-i18n="whoAbt">Abituriyentlarga</a></li>
-        <li><a href="index.html#siz-uchun" data-who="t-stu" class="font-medium text-deep-fg hover:underline" data-i18n="whoStu">Talabalarga</a></li>
-        <li><a href="index.html#siz-uchun" data-who="t-stf" class="font-medium text-deep-fg hover:underline" data-i18n="whoStf">Xodimlarga</a></li>
-        <li><a href="index.html#siz-uchun" data-who="t-prt" class="font-medium text-deep-fg hover:underline" data-i18n="whoPrt">Bitiruvchi va hamkorlarga</a></li>
-      </ul>
+<!-- ======== TOP UTILITY BAR (Slim) ======== -->
+<div class="on-deep no-print relative z-50 bg-deep text-xs text-deep-muted sm:text-sm">
+  <div class="container flex min-h-[40px] items-center justify-between gap-3">
+    <nav aria-label="Ichki tizimlar" data-i18n-aria="utilNav" class="flex items-center gap-3 sm:gap-5">
+      <a href="/hemis" class="inline-flex min-h-[38px] items-center font-medium text-deep-fg/95 transition-colors hover:text-deep-acc" data-i18n="uHemis">HEMIS</a>
+      <a href="/elektron-kutubxona" class="inline-flex min-h-[38px] items-center font-medium text-deep-fg/95 transition-colors hover:text-deep-acc" data-i18n="uLib">E-Kutubxona</a>
+      <a href="https://murojaat.unigeo.uz/" target="_blank" rel="noopener noreferrer" class="hidden min-h-[38px] items-center font-medium text-deep-fg/95 transition-colors hover:text-deep-acc sm:inline-flex" data-i18n="uReception">Virtual qabulxona</a>
     </nav>
-    <div class="ml-auto flex items-center gap-1 sm:gap-3">
-      <a href="https://student.uzgeouniver.uz/dashboard/login" class="hidden min-h-[44px] items-center px-1 font-medium hover:text-deep-fg md:inline-flex">HEMIS</a>
-      <a href="https://lms.unigeo.uz/" class="hidden min-h-[44px] items-center px-1 font-medium hover:text-deep-fg md:inline-flex">LMS</a>
-      <span class="hidden h-4 w-px bg-deep-line md:block" aria-hidden="true"></span>
-      <div role="group" aria-label="Til / Язык / Language" class="flex">
-        <button type="button" data-lang="uz" lang="uz" class="lang-btn min-h-[44px] min-w-[40px] px-1.5 font-semibold hover:text-deep-fg aria-pressed:text-deep-fg aria-pressed:underline aria-pressed:decoration-deep-acc aria-pressed:decoration-2 aria-pressed:underline-offset-[6px]" aria-pressed="true">O‘z</button>
-        <button type="button" data-lang="ru" lang="ru" class="lang-btn min-h-[44px] min-w-[40px] px-1.5 font-semibold hover:text-deep-fg aria-pressed:text-deep-fg aria-pressed:underline aria-pressed:decoration-deep-acc aria-pressed:decoration-2 aria-pressed:underline-offset-[6px]" aria-pressed="false">Ру</button>
-        <button type="button" data-lang="en" lang="en" class="lang-btn min-h-[44px] min-w-[40px] px-1.5 font-semibold hover:text-deep-fg aria-pressed:text-deep-fg aria-pressed:underline aria-pressed:decoration-deep-acc aria-pressed:decoration-2 aria-pressed:underline-offset-[6px]" aria-pressed="false">En</button>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <div class="relative">
+        <button type="button" id="a11yToggle" aria-expanded="false" aria-controls="a11yPanel" aria-label="Maxsus imkoniyatlar" data-i18n-aria="a11y" class="inline-flex min-h-[38px] items-center gap-1.5 rounded px-2 text-deep-fg/95 transition-colors hover:bg-deep-2 hover:text-deep-fg">
+          <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-eye"/></svg>
+          <span class="hidden md:inline" data-i18n="a11yShort">Maxsus imkoniyatlar</span>
+        </button>
+        <div id="a11yPanel" class="a11y-panel hidden" role="region" aria-label="Maxsus imkoniyatlar" data-i18n-aria="a11y">
+          <p class="text-xs font-semibold uppercase tracking-wider text-fg-3" data-i18n="a11y">Maxsus imkoniyatlar</p>
+          <div class="mt-2.5 space-y-2">
+            <button type="button" id="a11yFontBtn" aria-pressed="false" class="flex w-full items-center justify-between rounded-md border border-line px-3 py-2 text-left text-sm font-medium text-fg transition-colors hover:bg-surface-2 aria-pressed:border-brand aria-pressed:bg-brand-soft aria-pressed:text-brand">
+              <span data-i18n="a11yFont">Katta shrift</span>
+              <span class="text-xs font-semibold">A+</span>
+            </button>
+            <button type="button" id="a11yContrastBtn" aria-pressed="false" class="flex w-full items-center justify-between rounded-md border border-line px-3 py-2 text-left text-sm font-medium text-fg transition-colors hover:bg-surface-2 aria-pressed:border-brand aria-pressed:bg-brand-soft aria-pressed:text-brand">
+              <span data-i18n="a11yContrast">Yuqori kontrast</span>
+              <span class="h-3.5 w-3.5 rounded-full border border-fg bg-fg"></span>
+            </button>
+            <button type="button" id="a11yResetBtn" class="w-full rounded-md px-3 py-1.5 text-center text-xs font-medium text-fg-3 transition-colors hover:bg-surface-2 hover:text-fg" data-i18n="a11yReset">Standart holatga qaytarish</button>
+          </div>
+        </div>
       </div>
-      <button type="button" id="themeToggle" aria-pressed="false" aria-label="Qorong‘i rejim" class="inline-flex h-11 w-11 items-center justify-center hover:text-deep-fg">
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-moon" id="themeIcon"/></svg>
-      </button>
-      <button type="button" id="a11yToggle" aria-pressed="false" aria-label="Maxsus imkoniyatlar" data-i18n-aria="a11y" class="inline-flex h-11 w-11 items-center justify-center hover:text-deep-fg">
-        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-eye"/></svg>
-      </button>
+
+      <span class="h-4 w-px bg-deep-line" aria-hidden="true"></span>
+
+      <div role="group" aria-label="Til / Язык / Language" class="flex items-center gap-0.5">
+        <button type="button" data-lang="uz" lang="uz" class="lang-btn min-h-[38px] min-w-[32px] px-1.5 font-semibold hover:text-deep-fg aria-pressed:text-deep-fg aria-pressed:underline aria-pressed:decoration-deep-acc aria-pressed:decoration-2 aria-pressed:underline-offset-[5px]" aria-pressed="true">O‘z</button>
+        <span class="text-deep-line" aria-hidden="true">|</span>
+        <button type="button" data-lang="ru" lang="ru" class="lang-btn min-h-[38px] min-w-[32px] px-1.5 font-semibold hover:text-deep-fg aria-pressed:text-deep-fg aria-pressed:underline aria-pressed:decoration-deep-acc aria-pressed:decoration-2 aria-pressed:underline-offset-[5px]" aria-pressed="false">Ру</button>
+        <span class="text-deep-line" aria-hidden="true">|</span>
+        <button type="button" data-lang="en" lang="en" class="lang-btn min-h-[38px] min-w-[32px] px-1.5 font-semibold hover:text-deep-fg aria-pressed:text-deep-fg aria-pressed:underline aria-pressed:decoration-deep-acc aria-pressed:decoration-2 aria-pressed:underline-offset-[5px]" aria-pressed="false">En</button>
+      </div>
     </div>
   </div>
 </div>
 
-<!-- ======== HEADER (chuqur yashil) ======== -->
-<header class="on-deep border-b border-deep-line bg-deep" id="siteHeader">
-  <div class="container flex min-h-[84px] items-center justify-between gap-3 sm:gap-6">
-    <a href="/" class="flex shrink-0 items-center gap-3" aria-label="Geologiya fanlari universiteti — bosh sahifa" data-i18n-aria="logoLabel">
-      <img src="assets/logo.png" alt="" width="48" height="51" class="h-12 w-auto shrink-0">
-      <span class="block max-w-[11rem] font-serif text-lg font-medium leading-tight text-deep-fg sm:max-w-[14rem] sm:text-xl" data-i18n="uniName">Geologiya fanlari universiteti</span>
+<!-- ======== MAIN HEADER (white, sticky with backdrop blur, crisp border) ======== -->
+<header class="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur" id="siteHeader">
+  <div class="container flex min-h-[76px] items-center justify-between gap-3 sm:gap-5">
+    <a href="index.html" class="flex shrink-0 items-center gap-3" aria-label="Geologiya fanlari universiteti — bosh sahifa" data-i18n-aria="logoLabel">
+      <img src="assets/logo.png" alt="" width="48" height="51" class="h-11 w-auto shrink-0 sm:h-12">
+      <span class="block max-w-[12rem] font-serif text-[1.0625rem] font-medium leading-tight text-fg sm:max-w-[14.5rem] sm:text-lg" data-i18n="uniName">Geologiya fanlari universiteti</span>
     </a>
 
     <nav aria-label="Asosiy menyu" data-i18n-aria="mainNav" class="hidden xl:block">
-      <ul class="flex items-center" id="desktopNav">
-        <li class="nav-item relative"><button type="button" class="nav-trigger inline-flex min-h-[48px] items-center gap-1 whitespace-nowrap px-3 font-medium text-deep-fg hover:text-deep-acc" aria-expanded="false" aria-controls="nav-uni"><span data-i18n="navUni">Universitet</span><svg class="h-4 w-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></button><div lang="uz" class="nav-panel" id="nav-uni"><div class="grid grid-cols-2 gap-x-2"><a class="nav-link" href="/universitet_haqida">Universitet haqida</a><a class="nav-link" href="/rektorat">Rahbariyat</a><a class="nav-link" href="/structure">Tashkiliy tuzilma</a><a class="nav-link" href="/Kengash">Kengash</a><a class="nav-link" href="/meyoriyhujjatlar">Me’yoriy hujjatlar</a><a class="nav-link" href="/universitet_ustavi">Universitet ustavi</a><a class="nav-link" href="/moliyahisoboti">Moliyaviy hisobotlar</a><a class="nav-link" href="/rekvizitlar">Rekvizitlar</a></div></div></li>
-        <li class="nav-item relative"><button type="button" class="nav-trigger inline-flex min-h-[48px] items-center gap-1 whitespace-nowrap px-3 font-medium text-deep-fg hover:text-deep-acc" aria-expanded="false" aria-controls="nav-qabul"><span data-i18n="navAdm">Qabul</span><svg class="h-4 w-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></button><div lang="uz" class="nav-panel" id="nav-qabul"><div class="grid grid-cols-2 gap-x-2"><a class="nav-link" href="index.html#dasturlar">Ta’lim yo‘nalishlari</a><a class="nav-link" href="/talim_yonalishlari">Qabul kvotalari</a><a class="nav-link" href="/to&#x27;lov_kontrakt_narxlari">To‘lov-kontrakt narxlari</a><a class="nav-link" href="/test_natijalari">Test natijalari</a><a class="nav-link" href="/abituriyentlar_uchun_yoriqnoma">Abituriyent yo‘riqnomasi</a><a class="nav-link" href="/xalqaro_abituriyentlarga">Xorijiy fuqarolar qabuli</a></div></div></li>
-        <li class="nav-item relative"><button type="button" class="nav-trigger inline-flex min-h-[48px] items-center gap-1 whitespace-nowrap px-3 font-medium text-deep-fg hover:text-deep-acc" aria-expanded="false" aria-controls="nav-talaba"><span data-i18n="navStud">Talabalar</span><svg class="h-4 w-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></button><div lang="uz" class="nav-panel" id="nav-talaba"><div class="grid grid-cols-2 gap-x-2"><a class="nav-link" href="/dars_jadvallari">Dars jadvali</a><a class="nav-link" href="/nazorat_jadvali">Nazorat jadvali</a><a class="nav-link" href="/stipendiyalar">Stipendiyalar</a><a class="nav-link" href="/kerakli_hujjatlar">Kerakli hujjatlar</a><a class="nav-link" href="/talabalar_hayoti">Talabalar hayoti</a><a class="nav-link" href="/iqtidorli_talabalar">Iqtidorli talabalar</a></div></div></li>
-        <li class="nav-item relative"><button type="button" class="nav-trigger inline-flex min-h-[48px] items-center gap-1 whitespace-nowrap px-3 font-medium text-deep-fg hover:text-deep-acc" aria-expanded="false" aria-controls="nav-ilm"><span data-i18n="navSci">Ilm-fan</span><svg class="h-4 w-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></button><div lang="uz" class="nav-panel" id="nav-ilm"><div class="grid grid-cols-2 gap-x-2"><a class="nav-link" href="/ilmiyfaoliyat">Ilmiy faoliyat</a><a class="nav-link" href="/ilmiy_konferensiyalar">Konferensiyalar</a><a class="nav-link" href="/labaratoriya_xonalari">Laboratoriyalar</a><a class="nav-link" href="index.html#ilm">Kafedralar</a><a class="nav-link" href="/yashil_universitet">Yashil universitet</a><a class="nav-link" href="/brb">Barqaror rivojlanish</a></div></div></li>
-        <li class="nav-item relative"><button type="button" class="nav-trigger inline-flex min-h-[48px] items-center gap-1 whitespace-nowrap px-3 font-medium text-deep-fg hover:text-deep-acc" aria-expanded="false" aria-controls="nav-xalqaro"><span data-i18n="navIntl">Xalqaro</span><svg class="h-4 w-4 transition-transform" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></button><div lang="uz" class="nav-panel right-0 left-auto" id="nav-xalqaro"><div class="grid grid-cols-2 gap-x-2"><a class="nav-link" href="/hamkor_universitetlar">Hamkor universitetlar</a><a class="nav-link" href="/akademik_almashinuv">Akademik almashinuv</a><a class="nav-link" href="/xalqaro_faoliyat">Xalqaro faoliyat</a><a class="nav-link" href="/xalqaro_oqituvchilar">Xorijiy o‘qituvchilar</a><a class="nav-link" href="/yozgi_maktablar">Yozgi maktablar</a><a class="nav-link" href="/mahalliy_hamkorlik">Mahalliy hamkorlik</a></div></div></li>
-        <li><a href="news.html" class="inline-flex min-h-[48px] items-center whitespace-nowrap px-3 font-medium text-deep-fg hover:text-deep-acc" data-i18n="navNews">Yangiliklar</a></li>
+      <ul class="flex items-center gap-0.5" id="desktopNav">
+        <li class="nav-item" data-open="false"><button type="button" class="nav-trigger" aria-expanded="false" aria-controls="nav-abituriyent"><span data-i18n="navAdm">Abituriyentlarga</span><svg class="h-4 w-4 transition-transform duration-150" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></button><div class="nav-panel" id="nav-abituriyent"><div class="grid grid-cols-2 gap-1.5"><a class="nav-link" href="index.html#dasturlar"><span class="block font-semibold text-fg" data-i18n="nAdmProgs">Ta’lim yo‘nalishlari</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nAdmProgsD">Bakalavriat va magistratura mutaxassisliklari</span></a><a class="nav-link" href="/talim_yonalishlari"><span class="block font-semibold text-fg" data-i18n="nAdmQuotas">Qabul kvotalari</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nAdmQuotasD">Davlat granti va kontrakt o‘rinlari</span></a><a class="nav-link" href="/to&#x27;lov_kontrakt_narxlari"><span class="block font-semibold text-fg" data-i18n="nAdmFees">Kontrakt narxlari</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nAdmFeesD">O‘quv yili uchun to‘lov-kontrakt miqdorlari</span></a><a class="nav-link" href="/abituriyentlar_uchun_yoriqnoma"><span class="block font-semibold text-fg" data-i18n="nAdmGuide">Qabul yo‘riqnomasi</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nAdmGuideD">Hujjat topshirish bosqichlari va muddatlari</span></a><a class="nav-link" href="/test_natijalari"><span class="block font-semibold text-fg" data-i18n="nAdmTests">Test natijalari</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nAdmTestsD">Kirish imtihonlari va o‘tish ballari</span></a><a class="nav-link" href="/xalqaro_abituriyentlarga"><span class="block font-semibold text-fg" data-i18n="nAdmIntl">Xorijiy abituriyentlar</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nAdmIntlD">Chet el fuqarolari uchun qabul tartibi</span></a></div></div></li>
+        <li class="nav-item" data-open="false"><button type="button" class="nav-trigger" aria-expanded="false" aria-controls="nav-talim"><span data-i18n="navEdu">Ta’lim</span><svg class="h-4 w-4 transition-transform duration-150" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></button><div class="nav-panel" id="nav-talim"><div class="grid grid-cols-2 gap-1.5"><a class="nav-link" href="index.html#dasturlar"><span class="block font-semibold text-fg" data-i18n="nEduBach">Bakalavriat</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nEduBachD">11 ta ixtisoslashtirilgan bakalavriat dasturi</span></a><a class="nav-link" href="index.html#dasturlar"><span class="block font-semibold text-fg" data-i18n="nEduMast">Magistratura</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nEduMastD">6 ta chuqurlashtirilgan ilmiy mutaxassislik</span></a><a class="nav-link" href="index.html#dasturlar"><span class="block font-semibold text-fg" data-i18n="nEduJoint">Qo‘shma dasturlar</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nEduJointD">Xorijiy hamkor oliygohlar bilan 5 ta dastur</span></a><a class="nav-link" href="/dars_jadvallari"><span class="block font-semibold text-fg" data-i18n="nStuSchedule">Dars jadvali</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nStuScheduleD">Fakultet va guruhlar haftalik jadvali</span></a><a class="nav-link" href="/nazorat_jadvali"><span class="block font-semibold text-fg" data-i18n="nStuExams">Nazorat jadvali</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nStuExamsD">Oraliq va yakuniy attestatsiya sanalari</span></a><a class="nav-link" href="https://lms.unigeo.uz/"><span class="block font-semibold text-fg" data-i18n="nStuLms">LMS platformasi</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nStuLmsD">Elektron kurslar va o‘quv materiallari</span></a><a class="nav-link" href="/stipendiyalar"><span class="block font-semibold text-fg" data-i18n="nStuGrants">Stipendiyalar</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nStuGrantsD">Davlat va nomdor stipendiyalar tanlovlari</span></a><a class="nav-link" href="/kerakli_hujjatlar"><span class="block font-semibold text-fg" data-i18n="nStuDocs">Kerakli hujjatlar</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nStuDocsD">Talabalar uchun arizalar va namunalar</span></a></div></div></li>
+        <li class="nav-item" data-open="false"><button type="button" class="nav-trigger" aria-expanded="false" aria-controls="nav-ilm"><span data-i18n="navSci">Ilm-fan</span><svg class="h-4 w-4 transition-transform duration-150" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></button><div class="nav-panel" id="nav-ilm"><div class="grid grid-cols-2 gap-1.5"><a class="nav-link" href="/ilmiyfaoliyat"><span class="block font-semibold text-fg" data-i18n="nSciActivity">Ilmiy faoliyat</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nSciActivityD">Fundamental loyihalar, grantlar va doktorantura</span></a><a class="nav-link" href="/structure"><span class="block font-semibold text-fg" data-i18n="nSciInstitutes">Tadqiqot institutlari</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nSciInstitutesD">5 ta ixtisoslashgan ilmiy-tadqiqot instituti</span></a><a class="nav-link" href="/labaratoriya_xonalari"><span class="block font-semibold text-fg" data-i18n="nSciLabs">Laboratoriyalar</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nSciLabsD">Geokimyo, petrologiya va tahlil markazlari</span></a><a class="nav-link" href="index.html#ilm-fan"><span class="block font-semibold text-fg" data-i18n="nSciDepts">Kafedralar</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nSciDeptsD">6 ta mutaxassislik kafedrasi faoliyati</span></a><a class="nav-link" href="/ilmiy_konferensiyalar"><span class="block font-semibold text-fg" data-i18n="nSciConf">Konferensiyalar</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nSciConfD">Xalqaro anjumanlar va ilmiy to‘plamlar</span></a><a class="nav-link" href="/dala_poligoni"><span class="block font-semibold text-fg" data-i18n="nUniField">Oqsoqota poligoni</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nUniFieldD">Tog‘ hududidagi dala-o‘quv va tadqiqot bazasi</span></a><a class="nav-link" href="/brb"><span class="block font-semibold text-fg" data-i18n="nSciSdg">Barqaror rivojlanish</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nSciSdgD">Ekologik geologiya va yashil tashabbuslar</span></a></div></div></li>
+        <li class="nav-item" data-open="false"><button type="button" class="nav-trigger" aria-expanded="false" aria-controls="nav-uni"><span data-i18n="navUni">Universitet</span><svg class="h-4 w-4 transition-transform duration-150" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></button><div class="nav-panel nav-panel--right" id="nav-uni"><div class="grid grid-cols-2 gap-1.5"><a class="nav-link" href="/universitet_haqida"><span class="block font-semibold text-fg" data-i18n="nUniAbout">Universitet haqida</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nUniAboutD">Tarix, missiya va strategik maqsadlar</span></a><a class="nav-link" href="/rektorat"><span class="block font-semibold text-fg" data-i18n="nUniLeadership">Rahbariyat</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nUniLeadershipD">Rektorat va prorektorlar qabul kunlari</span></a><a class="nav-link" href="/structure"><span class="block font-semibold text-fg" data-i18n="nUniStruct">Tashkiliy tuzilma</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nUniStructD">Fakultetlar, bo‘limlar va institutlar</span></a><a class="nav-link" href="/Kengash"><span class="block font-semibold text-fg" data-i18n="nUniCouncil">Ilmiy kengash</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nUniCouncilD">Kengash qarorlari va dissertatsiya himoyalari</span></a><a class="nav-link" href="/meyoriyhujjatlar"><span class="block font-semibold text-fg" data-i18n="nUniDocs">Me’yoriy hujjatlar</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nUniDocsD">Nizomlar, qarorlar va ichki tartib</span></a><a class="nav-link" href="/moliyahisoboti"><span class="block font-semibold text-fg" data-i18n="nUniFinance">Moliyaviy hisobotlar</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nUniFinanceD">Ochiq budjet va moliyaviy shaffoflik</span></a><a class="nav-link" href="https://vacancy.unigeo.uz/"><span class="block font-semibold text-fg" data-i18n="nStuVacancy">Vakansiyalar</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nStuVacancyD">Professor-o‘qituvchi va xodimlar uchun o‘rinlar</span></a><a class="nav-link" href="/savollar"><span class="block font-semibold text-fg" data-i18n="nUniFaq">Savol-javoblar</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nUniFaqD">Qabul, yotoqxona va o‘qish bo‘yicha javoblar</span></a></div></div></li>
+        <li class="nav-item" data-open="false"><button type="button" class="nav-trigger" aria-expanded="false" aria-controls="nav-xalqaro"><span data-i18n="navIntl">Xalqaro aloqalar</span><svg class="h-4 w-4 transition-transform duration-150" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></button><div class="nav-panel nav-panel--right" id="nav-xalqaro"><div class="grid grid-cols-2 gap-1.5"><a class="nav-link" href="/hamkor_universitetlar"><span class="block font-semibold text-fg" data-i18n="nIntlPartners">Hamkor universitetlar</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nIntlPartnersD">20 ta yetakchi xorijiy oliygoh bilan hamkorlik</span></a><a class="nav-link" href="/akademik_almashinuv"><span class="block font-semibold text-fg" data-i18n="nIntlExchange">Akademik almashinuv</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nIntlExchangeD">Talaba va tadqiqotchilar stajirovka dasturlari</span></a><a class="nav-link" href="/xalqaro_faoliyat"><span class="block font-semibold text-fg" data-i18n="nIntlActivity">Xalqaro loyihalar</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nIntlActivityD">Global grantlar va qo‘shma ekspeditsiyalar</span></a><a class="nav-link" href="/xalqaro_oqituvchilar"><span class="block font-semibold text-fg" data-i18n="nIntlFaculty">Xorijiy professorlar</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nIntlFacultyD">Taklif etilgan xalqaro ekspertlar ma’ruzalari</span></a><a class="nav-link" href="/yozgi_maktablar"><span class="block font-semibold text-fg" data-i18n="nIntlSummer">Yozgi maktablar</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nIntlSummerD">Xalqaro geologik dala maktablari</span></a><a class="nav-link" href="/mahalliy_hamkorlik"><span class="block font-semibold text-fg" data-i18n="nIntlLocal">Sanoat hamkorligi</span><span class="mt-0.5 block text-xs leading-snug text-fg-3" data-i18n="nIntlLocalD">Kon-metallurgiya va neft-gaz korxonalari bilan aloqa</span></a></div></div></li>
+        <li><a href="news.html" class="inline-flex min-h-[48px] items-center whitespace-nowrap rounded-md px-3 py-2 text-[0.9375rem] font-medium text-fg transition-colors hover:bg-surface-2 hover:text-brand" data-i18n="navNews">Yangiliklar</a></li>
       </ul>
     </nav>
 
-    <div class="flex shrink-0 items-center gap-1">
-      <a href="index.html#topish" class="hidden h-12 w-12 items-center justify-center text-deep-fg hover:text-deep-acc sm:inline-flex" aria-label="Yo‘nalish qidirish" data-i18n-aria="search">
+    <div class="flex shrink-0 items-center gap-1.5">
+      <button type="button" id="headerSearchToggle" aria-expanded="false" aria-controls="headerSearchBar" aria-label="Qidiruvni ochish" data-i18n-aria="search" class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-transparent text-fg-2 transition-colors hover:border-line hover:bg-surface-2 hover:text-brand">
         <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-search"/></svg>
-      </a>
-      <a href="index.html#qabul" class="btn-light ml-2 hidden md:inline-flex" data-i18n="ctaApply">Qabul 2026</a>
-      <noscript><a href="/sayt_xaritasi" class="btn border border-deep-muted text-deep-fg">Sayt xaritasi</a></noscript>
-      <button type="button" id="menuOpen" class="inline-flex h-12 w-12 items-center justify-center text-deep-fg hover:bg-deep-2 xl:hidden" aria-label="Menyuni ochish" data-i18n-aria="menuOpen" aria-controls="mobileMenu" aria-expanded="false">
+      </button>
+      <noscript><a href="/sayt_xaritasi" class="btn-outline text-sm">Sayt xaritasi</a></noscript>
+      <button type="button" id="menuOpen" class="inline-flex h-11 w-11 items-center justify-center rounded-md text-fg hover:bg-surface-2 xl:hidden" aria-label="Menyuni ochish" data-i18n-aria="menuOpen" aria-controls="mobileMenu" aria-expanded="false">
         <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><use href="#i-menu"/></svg>
       </button>
     </div>
   </div>
+
+  <!-- Expandable Header Search Bar -->
+  <div id="headerSearchBar" class="hidden border-t border-line bg-surface-2/95">
+    <div class="container py-3">
+      <form id="headerSearchForm" action="index.html#dasturlar" method="get" role="search" class="mx-auto flex max-w-3xl items-center gap-2">
+        <label for="headerSearchInput" class="sr-only" data-i18n="findLabel">Yo‘nalish yoki fan nomi</label>
+        <input id="headerSearchInput" name="q" type="search" autocomplete="off" placeholder="Ta’lim yo‘nalishi yoki so‘z bo‘yicha qidirish…" data-i18n-ph="headerSearchPh" class="min-h-[46px] min-w-0 flex-1 rounded-md border border-line-strong bg-surface px-4 text-base text-fg placeholder:text-fg-3 focus:border-brand focus:outline-none">
+        <button type="submit" class="btn-primary min-h-[46px]" data-i18n="findBtn">Qidirish</button>
+        <button type="button" id="headerSearchClose" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-md text-fg-3 hover:bg-surface-3 hover:text-fg" aria-label="Qidiruvni yopish" data-i18n-aria="searchClose">
+          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </form>
+    </div>
+  </div>
 </header>
 
-<!-- Mobil menyu -->
-<div id="mobileMenu" lang="uz" class="fixed inset-0 z-50 hidden xl:hidden" role="dialog" aria-modal="true" aria-label="Menyu">
-  <div class="absolute inset-0 bg-black/50" data-close></div>
-  <div class="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col border-l border-line bg-surface">
-    <div class="flex min-h-[72px] items-center justify-between px-4">
-      <span class="font-serif text-lg text-fg">Menyu</span>
-      <button type="button" class="inline-flex h-12 w-12 items-center justify-center text-fg hover:bg-surface-2" aria-label="Menyuni yopish" data-close>
+<!-- Mobile Navigation Drawer -->
+<div id="mobileMenu" class="fixed inset-0 z-50 hidden xl:hidden" role="dialog" aria-modal="true" aria-label="Menyu" data-i18n-aria="menuTitle">
+  <div class="absolute inset-0 bg-slate-900/40 backdrop-blur-[1px]" data-close></div>
+  <div class="absolute inset-y-0 right-0 flex w-full max-w-sm flex-col border-l border-line bg-surface shadow-2xl">
+    <div class="flex min-h-[72px] items-center justify-between border-b border-line px-4">
+      <span class="font-serif text-lg font-medium text-fg" data-i18n="menuTitle">Menyu</span>
+      <button type="button" class="inline-flex h-11 w-11 items-center justify-center rounded-md text-fg hover:bg-surface-2" aria-label="Menyuni yopish" data-i18n-aria="menuClose" data-close>
         <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><use href="#i-x"/></svg>
       </button>
     </div>
-    <nav aria-label="Mobil menyu" class="flex-1 overflow-y-auto px-2 pb-4 text-fg">
-      <a href="index.html#qabul" class="btn-primary mx-2 mb-4 flex" data-close>Qabul 2026</a>
-      <details class="group border-b border-line"><summary class="flex min-h-[52px] items-center justify-between px-3 font-semibold">Universitet<svg class="h-5 w-5 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="pb-2 pl-2"><a class="nav-link" href="/universitet_haqida">Universitet haqida</a><a class="nav-link" href="/rektorat">Rahbariyat</a><a class="nav-link" href="/structure">Tashkiliy tuzilma</a><a class="nav-link" href="/Kengash">Kengash</a><a class="nav-link" href="/meyoriyhujjatlar">Me’yoriy hujjatlar</a><a class="nav-link" href="/universitet_ustavi">Universitet ustavi</a><a class="nav-link" href="/moliyahisoboti">Moliyaviy hisobotlar</a><a class="nav-link" href="/rekvizitlar">Rekvizitlar</a></div></details>
-      <details class="group border-b border-line"><summary class="flex min-h-[52px] items-center justify-between px-3 font-semibold">Qabul<svg class="h-5 w-5 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="pb-2 pl-2"><a class="nav-link" href="index.html#dasturlar" data-close>Ta’lim yo‘nalishlari</a><a class="nav-link" href="/talim_yonalishlari">Qabul kvotalari</a><a class="nav-link" href="/to&#x27;lov_kontrakt_narxlari">To‘lov-kontrakt narxlari</a><a class="nav-link" href="/test_natijalari">Test natijalari</a><a class="nav-link" href="/abituriyentlar_uchun_yoriqnoma">Abituriyent yo‘riqnomasi</a><a class="nav-link" href="/xalqaro_abituriyentlarga">Xorijiy fuqarolar qabuli</a></div></details>
-      <details class="group border-b border-line"><summary class="flex min-h-[52px] items-center justify-between px-3 font-semibold">Talabalar<svg class="h-5 w-5 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="pb-2 pl-2"><a class="nav-link" href="/dars_jadvallari">Dars jadvali</a><a class="nav-link" href="/nazorat_jadvali">Nazorat jadvali</a><a class="nav-link" href="/stipendiyalar">Stipendiyalar</a><a class="nav-link" href="/kerakli_hujjatlar">Kerakli hujjatlar</a><a class="nav-link" href="/talabalar_hayoti">Talabalar hayoti</a><a class="nav-link" href="/iqtidorli_talabalar">Iqtidorli talabalar</a></div></details>
-      <details class="group border-b border-line"><summary class="flex min-h-[52px] items-center justify-between px-3 font-semibold">Ilm-fan<svg class="h-5 w-5 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="pb-2 pl-2"><a class="nav-link" href="/ilmiyfaoliyat">Ilmiy faoliyat</a><a class="nav-link" href="/ilmiy_konferensiyalar">Konferensiyalar</a><a class="nav-link" href="/labaratoriya_xonalari">Laboratoriyalar</a><a class="nav-link" href="index.html#ilm" data-close>Kafedralar</a><a class="nav-link" href="/yashil_universitet">Yashil universitet</a><a class="nav-link" href="/brb">Barqaror rivojlanish</a></div></details>
-      <details class="group border-b border-line"><summary class="flex min-h-[52px] items-center justify-between px-3 font-semibold">Xalqaro<svg class="h-5 w-5 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="pb-2 pl-2"><a class="nav-link" href="/hamkor_universitetlar">Hamkor universitetlar</a><a class="nav-link" href="/akademik_almashinuv">Akademik almashinuv</a><a class="nav-link" href="/xalqaro_faoliyat">Xalqaro faoliyat</a><a class="nav-link" href="/xalqaro_oqituvchilar">Xorijiy o‘qituvchilar</a><a class="nav-link" href="/yozgi_maktablar">Yozgi maktablar</a><a class="nav-link" href="/mahalliy_hamkorlik">Mahalliy hamkorlik</a></div></details>
-      <a href="news.html" class="flex min-h-[52px] items-center px-3 font-semibold" data-close>Yangiliklar</a>
-      <a href="news.html?cat=1" class="flex min-h-[52px] items-center px-3 font-semibold">E’lonlar</a>
-      <a href="https://student.uzgeouniver.uz/dashboard/login" class="flex min-h-[52px] items-center px-3 font-semibold">HEMIS</a>
-      <a href="https://lms.unigeo.uz/" class="flex min-h-[52px] items-center px-3 font-semibold">LMS</a>
-      <a href="/search" class="flex min-h-[52px] items-center px-3 font-semibold">Saytdan qidirish</a>
+    <nav aria-label="Mobil menyu" data-i18n-aria="mobileNav" class="flex-1 overflow-y-auto px-2 py-4 text-fg">
+      <a href="/talim_yonalishlari" class="btn-primary mx-2 mb-4 flex" data-i18n="ctaApply" data-close>Qabul 2026</a>
+      <details class="group border-b border-line"><summary class="flex min-h-[52px] items-center justify-between px-3 font-semibold text-fg"><span data-i18n="navAdm">Abituriyentlarga</span><svg class="h-5 w-5 text-fg-3 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="pb-2 pl-2"><a class="nav-link" href="index.html#dasturlar" data-i18n="nAdmProgs" data-close>Ta’lim yo‘nalishlari</a><a class="nav-link" href="/talim_yonalishlari" data-i18n="nAdmQuotas">Qabul kvotalari</a><a class="nav-link" href="/to&#x27;lov_kontrakt_narxlari" data-i18n="nAdmFees">Kontrakt narxlari</a><a class="nav-link" href="/abituriyentlar_uchun_yoriqnoma" data-i18n="nAdmGuide">Qabul yo‘riqnomasi</a><a class="nav-link" href="/test_natijalari" data-i18n="nAdmTests">Test natijalari</a><a class="nav-link" href="/xalqaro_abituriyentlarga" data-i18n="nAdmIntl">Xorijiy abituriyentlar</a></div></details>
+      <details class="group border-b border-line"><summary class="flex min-h-[52px] items-center justify-between px-3 font-semibold text-fg"><span data-i18n="navEdu">Ta’lim</span><svg class="h-5 w-5 text-fg-3 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="pb-2 pl-2"><a class="nav-link" href="index.html#dasturlar" data-i18n="nEduBach" data-close>Bakalavriat</a><a class="nav-link" href="index.html#dasturlar" data-i18n="nEduMast" data-close>Magistratura</a><a class="nav-link" href="index.html#dasturlar" data-i18n="nEduJoint" data-close>Qo‘shma dasturlar</a><a class="nav-link" href="/dars_jadvallari" data-i18n="nStuSchedule">Dars jadvali</a><a class="nav-link" href="/nazorat_jadvali" data-i18n="nStuExams">Nazorat jadvali</a><a class="nav-link" href="https://lms.unigeo.uz/" data-i18n="nStuLms">LMS platformasi</a><a class="nav-link" href="/stipendiyalar" data-i18n="nStuGrants">Stipendiyalar</a><a class="nav-link" href="/kerakli_hujjatlar" data-i18n="nStuDocs">Kerakli hujjatlar</a></div></details>
+      <details class="group border-b border-line"><summary class="flex min-h-[52px] items-center justify-between px-3 font-semibold text-fg"><span data-i18n="navSci">Ilm-fan</span><svg class="h-5 w-5 text-fg-3 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="pb-2 pl-2"><a class="nav-link" href="/ilmiyfaoliyat" data-i18n="nSciActivity">Ilmiy faoliyat</a><a class="nav-link" href="/structure" data-i18n="nSciInstitutes">Tadqiqot institutlari</a><a class="nav-link" href="/labaratoriya_xonalari" data-i18n="nSciLabs">Laboratoriyalar</a><a class="nav-link" href="index.html#ilm-fan" data-i18n="nSciDepts" data-close>Kafedralar</a><a class="nav-link" href="/ilmiy_konferensiyalar" data-i18n="nSciConf">Konferensiyalar</a><a class="nav-link" href="/dala_poligoni" data-i18n="nUniField">Oqsoqota poligoni</a><a class="nav-link" href="/brb" data-i18n="nSciSdg">Barqaror rivojlanish</a></div></details>
+      <details class="group border-b border-line"><summary class="flex min-h-[52px] items-center justify-between px-3 font-semibold text-fg"><span data-i18n="navUni">Universitet</span><svg class="h-5 w-5 text-fg-3 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="pb-2 pl-2"><a class="nav-link" href="/universitet_haqida" data-i18n="nUniAbout">Universitet haqida</a><a class="nav-link" href="/rektorat" data-i18n="nUniLeadership">Rahbariyat</a><a class="nav-link" href="/structure" data-i18n="nUniStruct">Tashkiliy tuzilma</a><a class="nav-link" href="/Kengash" data-i18n="nUniCouncil">Ilmiy kengash</a><a class="nav-link" href="/meyoriyhujjatlar" data-i18n="nUniDocs">Me’yoriy hujjatlar</a><a class="nav-link" href="/moliyahisoboti" data-i18n="nUniFinance">Moliyaviy hisobotlar</a><a class="nav-link" href="https://vacancy.unigeo.uz/" data-i18n="nStuVacancy">Vakansiyalar</a><a class="nav-link" href="/savollar" data-i18n="nUniFaq">Savol-javoblar</a></div></details>
+      <details class="group border-b border-line"><summary class="flex min-h-[52px] items-center justify-between px-3 font-semibold text-fg"><span data-i18n="navIntl">Xalqaro aloqalar</span><svg class="h-5 w-5 text-fg-3 transition-transform group-open:rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-chev"/></svg></summary><div class="pb-2 pl-2"><a class="nav-link" href="/hamkor_universitetlar" data-i18n="nIntlPartners">Hamkor universitetlar</a><a class="nav-link" href="/akademik_almashinuv" data-i18n="nIntlExchange">Akademik almashinuv</a><a class="nav-link" href="/xalqaro_faoliyat" data-i18n="nIntlActivity">Xalqaro loyihalar</a><a class="nav-link" href="/xalqaro_oqituvchilar" data-i18n="nIntlFaculty">Xorijiy professorlar</a><a class="nav-link" href="/yozgi_maktablar" data-i18n="nIntlSummer">Yozgi maktablar</a><a class="nav-link" href="/mahalliy_hamkorlik" data-i18n="nIntlLocal">Sanoat hamkorligi</a></div></details>
+      <a href="news.html" class="flex min-h-[52px] items-center px-3 font-semibold text-fg hover:text-brand" data-i18n="navNews">Yangiliklar</a>
+      <div class="mt-4 border-t border-line pt-3">
+        <a href="/hemis" class="flex min-h-[46px] items-center px-3 text-sm font-medium text-fg-2 hover:text-brand" data-i18n="uHemis">HEMIS</a>
+        <a href="/elektron-kutubxona" class="flex min-h-[46px] items-center px-3 text-sm font-medium text-fg-2 hover:text-brand" data-i18n="uLib">E-Kutubxona</a>
+        <a href="https://murojaat.unigeo.uz/" target="_blank" rel="noopener noreferrer" class="flex min-h-[46px] items-center px-3 text-sm font-medium text-fg-2 hover:text-brand" data-i18n="uReception">Virtual qabulxona</a>
+      </div>
     </nav>
     <a href="tel:+998712090860" class="flex min-h-[56px] items-center gap-2 border-t border-line px-5 font-semibold text-brand">
       <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><use href="#i-phone"/></svg>+998 71 209 08 60</a>
   </div>
 </div>
 
-<main id="main" lang="uz">
+<main id="main">
 <!-- news.html: header/footer — index.template.html dan (build_html.py build_news_page). Kontent — src/news.js ← api.unigeo.uz -->
 
 <!-- ================= RO'YXAT: tablar + cheksiz scroll ================= -->
@@ -145,12 +169,12 @@
           <li><span aria-current="page" data-i18n="newsPageTitle">Yangiliklar va e’lonlar</span></li>
         </ol>
       </nav>
-      <h1 class="mt-6 font-serif text-h2 font-medium" data-i18n="newsPageTitle">Yangiliklar va e’lonlar</h1>
-      <p class="mt-4 max-w-2xl text-fg-2" data-i18n="newsLead">Tadqiqotlar, hamkorlik va talabalar hayoti — universitetdan birinchi qo‘l.</p>
-      <div role="tablist" id="newsTabs" aria-label="Yangiliklar bo‘limlari" data-i18n-aria="newsTabsLabel" class="mt-10 flex gap-6 overflow-x-auto sm:gap-8">
-        <button type="button" role="tab" id="nt-latest" data-feed="latest" aria-controls="newsPanel" aria-selected="true" class="-mb-px min-h-[52px] whitespace-nowrap border-b-[3px] border-transparent px-1 font-semibold text-fg-3 hover:text-fg aria-selected:border-brand aria-selected:text-fg">So‘nggi</button>
-        <button type="button" role="tab" id="nt-2" data-feed="2" aria-controls="newsPanel" aria-selected="false" tabindex="-1" class="-mb-px min-h-[52px] whitespace-nowrap border-b-[3px] border-transparent px-1 font-semibold text-fg-3 hover:text-fg aria-selected:border-brand aria-selected:text-fg">Yangiliklar</button>
-        <button type="button" role="tab" id="nt-1" data-feed="1" aria-controls="newsPanel" aria-selected="false" tabindex="-1" class="-mb-px min-h-[52px] whitespace-nowrap border-b-[3px] border-transparent px-1 font-semibold text-fg-3 hover:text-fg aria-selected:border-brand aria-selected:text-fg">E’lonlar</button>
+      <h1 class="mt-5 font-serif text-h2 font-medium" data-i18n="newsPageTitle">Yangiliklar va e’lonlar</h1>
+      <p class="mt-3 max-w-2xl text-fg-2" data-i18n="newsLead">Ilmiy kashfiyotlar, xalqaro geologik ekspeditsiyalar va kampus hayotidan tezkor xabarlar.</p>
+      <div role="tablist" id="newsTabs" aria-label="Yangiliklar bo‘limlari" data-i18n-aria="newsTabsLabel" class="mt-8 flex gap-6 overflow-x-auto overflow-y-hidden sm:gap-8">
+        <button type="button" role="tab" id="nt-latest" data-feed="latest" aria-controls="newsPanel" aria-selected="true" class="min-h-[38px] whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium text-fg-2 transition-colors hover:text-fg aria-selected:bg-brand aria-selected:text-brand-on">Barchasi</button>
+        <button type="button" role="tab" id="nt-2" data-feed="2" aria-controls="newsPanel" aria-selected="false" tabindex="-1" class="min-h-[38px] whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium text-fg-2 transition-colors hover:text-fg aria-selected:bg-brand aria-selected:text-brand-on">Yangiliklar</button>
+        <button type="button" role="tab" id="nt-1" data-feed="1" aria-controls="newsPanel" aria-selected="false" tabindex="-1" class="min-h-[38px] whitespace-nowrap rounded-full px-3.5 py-1.5 text-sm font-medium text-fg-2 transition-colors hover:text-fg aria-selected:bg-brand aria-selected:text-brand-on">Tadbirlar</button>
       </div>
     </div>
   </section>
@@ -161,7 +185,7 @@
       <div id="newsSentinel" aria-hidden="true"></div>
       <div class="mt-12 flex flex-col items-center gap-4">
         <p id="newsCount" class="text-sm text-fg-3"></p>
-        <button type="button" id="newsMore" class="btn-outline" hidden>Ko‘proq yuklash</button>
+        <button type="button" id="newsMore" class="btn-outline" hidden>Yana yangiliklarni yuklash</button>
       </div>
       <p id="newsStatus" class="sr-only" aria-live="polite"></p>
     </div>
@@ -186,7 +210,7 @@
       </div>
       <h1 id="artTitle" class="mt-5 font-serif text-[clamp(1.875rem,1.3rem+2.3vw,3rem)] font-medium leading-[1.12]"></h1>
       <figure id="artHero" class="mt-8 lg:mt-10">
-        <img id="artImg" alt="" width="1280" height="720" decoding="async" class="aspect-[16/9] w-full bg-surface-3 object-cover">
+        <img id="artImg" alt="" width="1280" height="720" decoding="async" class="aspect-[16/9] w-full rounded-xl bg-surface-3 object-cover">
       </figure>
       <div id="artBody" class="prose-news mt-10"></div>
       <section id="artGallery" class="mt-14" aria-labelledby="galTitle" hidden>
@@ -194,11 +218,11 @@
         <ul class="gallery mt-6"></ul>
       </section>
       <p class="mt-12 border-t border-line pt-6">
-        <a href="news.html" id="artBack" class="link-arrow"><svg class="rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg><span data-i18n="newsAll">Barcha yangiliklar</span></a>
+        <a href="news.html" id="artBack" class="link-arrow"><svg class="rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg><span data-i18n="newsAll">Barcha yangiliklarni o‘qish</span></a>
       </p>
     </article>
   </div>
-  <section id="artRelated" class="bg-surface-2 py-16 lg:py-20" aria-labelledby="relTitle" hidden>
+  <section id="artRelated" class="border-t border-line bg-surface-2 py-16 lg:py-20" aria-labelledby="relTitle" hidden>
     <div class="container">
       <h2 id="relTitle" class="font-serif text-h3 font-medium" data-i18n="relTitle">Boshqa yangiliklar</h2>
       <div class="news-grid mt-8"></div>
@@ -206,56 +230,69 @@
   </section>
 </div>
 
-<template id="newsCardTpl"><article class="news-card"><div class="news-media"><img data-f="img" alt="" loading="lazy" decoding="async"></div><div class="news-body"><span class="news-tag" data-f="tag"></span><h2 class="news-title"><a data-f="link" href="news.html"></a></h2><p class="news-excerpt" data-f="excerpt" hidden></p><time class="news-date" data-f="date"></time></div></article></template>
+<template id="newsCardTpl"><article class="news-card"><div class="news-media"><img data-f="img" alt="" loading="lazy" decoding="async"></div><div class="news-body"><div class="news-meta"><span class="news-tag" data-f="tag"></span><time class="news-date" data-f="date"></time></div><h2 class="news-title"><a data-f="link" href="news.html"></a></h2><p class="news-excerpt" data-f="excerpt" hidden></p></div></article></template>
 </main>
 </main>
 
-<!-- ================= FOOTER ================= -->
-<footer lang="uz" class="on-deep bg-deep text-deep-muted">
-  <!-- Kesim chizig'i: hero'dagi qatlamlar chegarasining aks-sadosi -->
-  <svg class="block h-6 w-full text-surface-2" viewBox="0 0 100 6" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H100V2.2L80 3.4L60 5.2L40 4.1L20 2.8L0 3.9Z" fill="currentColor"/></svg>
-  <div class="container grid gap-12 pb-14 pt-12 sm:grid-cols-2 lg:grid-cols-12">
+<!-- ================= GLOBAL FOOTER ================= -->
+<footer class="on-deep bg-deep text-deep-muted">
+  <div class="container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
     <div class="lg:col-span-4">
       <div class="flex items-center gap-3">
-        <img src="assets/logo.png" alt="" width="48" height="51" class="h-12 w-auto" loading="lazy">
-        <span class="max-w-[14rem] font-serif text-xl font-medium leading-tight text-deep-fg">Geologiya fanlari universiteti</span>
+        <img src="assets/logo.png" alt="" width="48" height="51" class="h-12 w-auto rounded-full bg-white p-0.5" loading="lazy">
+        <span class="max-w-[14rem] font-serif text-lg font-medium leading-tight text-deep-fg" data-i18n="uniName">Geologiya fanlari universiteti</span>
       </div>
-      <address class="mt-8 space-y-3 not-italic">
-        <a href="https://maps.google.com/?q=Olimlar+ko'chasi+64,+Toshkent" target="_blank" rel="noopener" class="flex gap-3 hover:text-deep-fg"><svg class="mt-1 h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><use href="#i-pin"/></svg><span>Toshkent sh., Mirzo Ulug‘bek tumani, Olimlar ko‘chasi, 64</span></a>
-        <a href="tel:+998712090860" class="flex gap-3 hover:text-deep-fg"><svg class="mt-1 h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><use href="#i-phone"/></svg><span>+998 71 209 08 60</span></a>
+      <p class="mt-4 max-w-sm text-sm leading-relaxed text-deep-muted" data-i18n="footDesc">O‘zbekiston Respublikasi Tog‘-kon sanoati va geologiya vazirligi huzuridagi geologiya, konchilik va yer fanlari bo‘yicha yetakchi oliy ta’lim va tadqiqot markazi.</p>
+      <address class="mt-6 space-y-3 text-sm not-italic">
+        <a href="https://maps.google.com/?q=Olimlar+ko'chasi+64,+Toshkent" target="_blank" rel="noopener noreferrer" class="flex gap-3 transition-colors hover:text-deep-fg"><svg class="mt-0.5 h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="footAddr">Toshkent sh., Mirzo Ulug‘bek tumani, Olimlar ko‘chasi, 64</span></a>
+        <a href="tel:+998712090860" class="flex gap-3 transition-colors hover:text-deep-fg"><svg class="mt-0.5 h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><use href="#i-phone"/></svg><span>+998 71 209 08 60</span></a>
+        <a href="mailto:info@unigeo.uz" class="flex gap-3 transition-colors hover:text-deep-fg"><svg class="mt-0.5 h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><use href="#i-mail"/></svg><span>info@unigeo.uz</span></a>
       </address>
     </div>
-    <nav aria-label="Universitet" class="lg:col-span-2 lg:col-start-6">
-      <h2 class="font-semibold text-deep-fg">Universitet</h2>
-      <ul class="mt-3">
-        <li><a class="inline-flex min-h-[40px] items-center hover:text-deep-fg hover:underline" href="/universitet_haqida">Universitet haqida</a></li>
-        <li><a class="inline-flex min-h-[40px] items-center hover:text-deep-fg hover:underline" href="/rektorat">Rahbariyat</a></li>
-        <li><a class="inline-flex min-h-[40px] items-center hover:text-deep-fg hover:underline" href="/structure">Tuzilma</a></li>
-        <li><a class="inline-flex min-h-[40px] items-center hover:text-deep-fg hover:underline" href="https://vacancy.unigeo.uz/">Vakansiyalar</a></li>
+
+    <nav aria-label="Universitet" data-i18n-aria="navUni" class="lg:col-span-2">
+      <h2 class="font-semibold text-deep-fg" data-i18n="navUni">Universitet</h2>
+      <ul class="mt-3 space-y-1 text-sm">
+        <li><a class="inline-flex min-h-[36px] items-center hover:text-deep-fg hover:underline" href="/rektorat" data-i18n="nUniLeadership">Rahbariyat</a></li>
+        <li><a class="inline-flex min-h-[36px] items-center hover:text-deep-fg hover:underline" href="/structure" data-i18n="nUniStruct">Tuzilma</a></li>
+        <li><a class="inline-flex min-h-[36px] items-center hover:text-deep-fg hover:underline" href="/meyoriyhujjatlar" data-i18n="footDocs">Hujjatlar</a></li>
+        <li><a class="inline-flex min-h-[36px] items-center hover:text-deep-fg hover:underline" href="/korrupsiyaga_qarshi_kurashish_" data-i18n="footAnticorr">Korrupsiyaga qarshi kurash</a></li>
       </ul>
     </nav>
-    <nav aria-label="Tizimlar" class="lg:col-span-2">
-      <h2 class="font-semibold text-deep-fg">Tizimlar</h2>
-      <ul class="mt-3">
-        <li><a class="inline-flex min-h-[40px] items-center hover:text-deep-fg hover:underline" href="https://student.uzgeouniver.uz/dashboard/login">HEMIS Talaba</a></li>
-        <li><a class="inline-flex min-h-[40px] items-center hover:text-deep-fg hover:underline" href="https://lms.unigeo.uz/">LMS</a></li>
-        <li><a class="inline-flex min-h-[40px] items-center hover:text-deep-fg hover:underline" href="http://lib.uzgeouniver.uz/">Elektron kutubxona</a></li>
-        <li><a class="inline-flex min-h-[40px] items-center hover:text-deep-fg hover:underline" href="https://murojaat.unigeo.uz/">Onlayn murojaat</a></li>
+
+    <nav aria-label="Ta’lim va Ilm-fan" data-i18n-aria="footEduSci" class="lg:col-span-3">
+      <h2 class="font-semibold text-deep-fg" data-i18n="footEduSci">Ta’lim va Ilm-fan</h2>
+      <ul class="mt-3 space-y-1 text-sm">
+        <li><a class="inline-flex min-h-[36px] items-center hover:text-deep-fg hover:underline" href="index.html#dasturlar" data-i18n="footBach">Bakalavriat</a></li>
+        <li><a class="inline-flex min-h-[36px] items-center hover:text-deep-fg hover:underline" href="index.html#dasturlar" data-i18n="footMast">Magistratura</a></li>
+        <li><a class="inline-flex min-h-[36px] items-center hover:text-deep-fg hover:underline" href="/ilmiyfaoliyat" data-i18n="footPhd">Doktorantura</a></li>
+        <li><a class="inline-flex min-h-[36px] items-center hover:text-deep-fg hover:underline" href="/Kengash" data-i18n="footCouncils">Ilmiy kengashlar</a></li>
       </ul>
     </nav>
-    <nav aria-label="Foydali havolalar" class="lg:col-span-3">
-      <h2 class="font-semibold text-deep-fg">Foydali havolalar</h2>
-      <ul class="mt-3">
-        <li><a class="inline-flex min-h-[40px] items-center hover:text-deep-fg hover:underline" href="https://gov.uz/oz/edu">Oliy ta’lim, fan va innovatsiyalar vazirligi</a></li>
-        <li><a class="inline-flex min-h-[40px] items-center hover:text-deep-fg hover:underline" href="https://gov.uz/oz/mingeo">Tog‘-kon sanoati va geologiya vazirligi</a></li>
-        <li><a class="inline-flex min-h-[40px] items-center hover:text-deep-fg hover:underline" href="https://my.gov.uz/uz">Yagona interaktiv davlat xizmatlari portali</a></li>
+
+    <nav aria-label="Tezkor havolalar" data-i18n-aria="footQuick" class="lg:col-span-3">
+      <h2 class="font-semibold text-deep-fg" data-i18n="footQuick">Tezkor havolalar</h2>
+      <ul class="mt-3 space-y-1 text-sm">
+        <li><a class="inline-flex min-h-[36px] items-center hover:text-deep-fg hover:underline" href="/hemis" data-i18n="uHemis">HEMIS</a></li>
+        <li><a class="inline-flex min-h-[36px] items-center hover:text-deep-fg hover:underline" href="/elektron-kutubxona" data-i18n="uLib">E-Kutubxona</a></li>
+        <li><a class="inline-flex min-h-[36px] items-center hover:text-deep-fg hover:underline" href="https://murojaat.unigeo.uz/" target="_blank" rel="noopener noreferrer" data-i18n="uReception">Virtual qabulxona</a></li>
+        <li><a class="inline-flex min-h-[36px] items-center hover:text-deep-fg hover:underline" href="news.html" data-i18n="newsEyebrow">Matbuot xizmati</a></li>
       </ul>
+      <div class="mt-4 flex flex-wrap gap-2">
+        <a href="https://lms.unigeo.uz/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full border border-deep-line px-3 py-1 text-xs font-medium text-deep-fg/90 transition-colors hover:border-deep-acc hover:text-deep-acc">LMS</a>
+        <a href="https://my.gov.uz/uz" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full border border-deep-line px-3 py-1 text-xs font-medium text-deep-fg/90 transition-colors hover:border-deep-acc hover:text-deep-acc">my.gov.uz</a>
+        <a href="https://uz.wikipedia.org/wiki/Geologiya_fanlari_universiteti" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full border border-deep-line px-3 py-1 text-xs font-medium text-deep-fg/90 transition-colors hover:border-deep-acc hover:text-deep-acc">Wikipedia</a>
+      </div>
     </nav>
   </div>
+
   <div class="border-t border-deep-line">
-    <div class="container flex flex-col gap-2 py-6 text-sm sm:flex-row sm:justify-between">
-      <p>© 2020–2026 Geologiya fanlari universiteti</p>
-      <p><a href="/sayt_xaritasi" class="hover:text-deep-fg hover:underline">Sayt xaritasi</a> · <a href="/korrupsiyaga_qarshi_kurashish_" class="hover:text-deep-fg hover:underline">Korrupsiyaga qarshi kurashish</a></p>
+    <div class="container flex flex-col gap-2 py-5 text-sm sm:flex-row sm:justify-between">
+      <p data-i18n="footCopy">© 2020–2026 Geologiya fanlari universiteti. Barcha huquqlar himoyalangan.</p>
+      <p class="flex flex-wrap gap-x-4 gap-y-1">
+        <a href="/sayt_xaritasi" class="hover:text-deep-fg hover:underline" data-i18n="footSitemap">Sayt xaritasi</a>
+        <a href="/korrupsiyaga_qarshi_kurashish_" class="hover:text-deep-fg hover:underline" data-i18n="footAnticorr">Korrupsiyaga qarshi kurash</a>
+      </p>
     </div>
   </div>
 </footer>
