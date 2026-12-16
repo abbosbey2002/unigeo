@@ -1,0 +1,145 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  /* Yorug' (standart): oq sahifa + sovuq "ohaktosh" kulrangi, brend — logotipdagi o'rmon yashili */
+  :root, [data-theme="light"] {
+    color-scheme: light;
+    --surface: 255 255 255; --surface-2: 243 245 242; --surface-3: 230 235 230;
+    --line: 217 223 216; --line-strong: 160 172 164;
+    --fg: 18 26 22; --fg-2: 52 63 57; --fg-3: 84 96 90;
+    --brand: 14 74 51; --brand-2: 22 99 68; --on-brand: 255 255 255;
+    --ochre: 138 90 11; --focus: 14 74 51;
+  }
+  [data-theme="dark"] {
+    color-scheme: dark;
+    --surface: 12 18 15; --surface-2: 19 27 23; --surface-3: 28 38 33;
+    --line: 40 52 46; --line-strong: 84 100 91;
+    --fg: 240 244 241; --fg-2: 205 214 208; --fg-3: 164 178 170;
+    --brand: 128 204 164; --brand-2: 160 220 188; --on-brand: 12 18 15;
+    --ochre: 226 180 90; --focus: 226 180 90;
+  }
+  html { -webkit-text-size-adjust: 100%; }
+  html.a11y-large { font-size: 118.75%; }
+  html.a11y-contrast { filter: contrast(1.15); }
+  html.a11y-contrast img { filter: grayscale(1); }
+  body { @apply bg-surface font-sans text-fg-2 antialiased; font-size: 1.0625rem; line-height: 1.6; }
+  h1, h2, h3 { @apply text-fg; text-wrap: balance; }
+  :focus-visible { outline: 3px solid rgb(var(--focus)); outline-offset: 3px; border-radius: 4px; }
+  .on-deep :focus-visible { outline-color: theme('colors.deep.acc'); }
+  .js [data-js-hidden] { display: none; }
+  .no-js [role="tablist"] { display: none; }
+  [id] { scroll-margin-top: 1.5rem; }
+  summary { cursor: pointer; list-style: none; }
+  summary::-webkit-details-marker { display: none; }
+}
+
+@layer components {
+  .btn { @apply inline-flex min-h-[48px] items-center justify-center gap-2 whitespace-nowrap px-6 font-semibold transition-colors duration-150; }
+  .btn-primary { @apply btn bg-brand text-brand-on hover:bg-brand-2; }
+  .btn-outline { @apply btn border border-fg text-fg hover:bg-fg hover:text-surface; }
+  .btn-light { @apply btn bg-deep-fg text-deep hover:bg-white; }
+  /* Matnli havola: chiziq ostida, strelka siljiydi */
+  .link-arrow { @apply inline-flex min-h-[44px] items-center gap-2 font-semibold text-brand underline decoration-brand/40 decoration-1 underline-offset-[6px] hover:decoration-brand; }
+  .link-arrow svg { @apply h-4 w-4 transition-transform duration-150; }
+  .link-arrow:hover svg { transform: translateX(3px); }
+  .eyebrow { @apply text-eyebrow text-ochre; }
+  .h-section { @apply font-serif text-h2 font-medium; overflow-wrap: break-word; }
+  .nav-panel { @apply absolute left-0 top-full z-50 hidden w-[min(34rem,90vw)] border border-line bg-surface p-4 shadow-xl; }
+  .nav-item[data-open="true"] .nav-panel { @apply block; }
+  .nav-link { @apply block px-3 py-2.5 text-fg-2 hover:bg-surface-2 hover:text-fg; }
+}
+
+/* ---------- Imzo: "Kesim" — fotosuratlar geologik qatlamlar kabi ----------
+   Har bir qatlam konteynerni to'liq egallaydi va clip-path bilan o'z polosasiga kesiladi,
+   shuning uchun qo'shni qatlamlar chegarasi aniq mos tushadi. */
+.strata { position: relative; isolation: isolate; overflow: hidden; --rule: 2.5rem; }
+.stratum { position: absolute; inset: 0; margin: 0; clip-path: var(--clip); }
+.stratum img { width: 100%; height: 100%; object-fit: cover; object-position: var(--pos, 50% 50%); background: rgb(var(--surface-3)); }
+/* Yorliqlar — "kern o'lchagich": chap chetda karotaj chizg'ichi, har qatlamda bir xil o'lchamli legenda plashkasi:
+   doira = stratigrafik indeks (Q, N, Pg, K, J) va uning ICS rangi, o'qli plashka = joy nomi. */
+@media (min-width: 640px) { .strata { --rule: 2.75rem; } }
+.strata::before {
+  content: ""; position: absolute; inset: 0 auto 0 0; width: var(--rule); z-index: 1;
+  border-right: 1px solid rgb(226 180 90 / .45);
+  background:
+    linear-gradient(to bottom, rgb(226 180 90 / .7) 1px, transparent 1px) 100% 0 / 14px 60px repeat-y,
+    linear-gradient(to bottom, rgb(241 246 243 / .3) 1px, transparent 1px) 100% 0 / 7px 12px repeat-y,
+    theme('colors.deep.3');
+}
+.stratum-label {
+  position: absolute; z-index: 2; top: var(--ly); left: calc(var(--rule) / 2 - 1.125rem);
+  display: flex; align-items: center; transform: translateY(-50%); pointer-events: none;
+}
+.stratum-idx {
+  position: relative; z-index: 1; display: grid; place-items: center; flex: none;
+  width: 2.25rem; height: 2.25rem; border-radius: 999px; border: 3px solid theme('colors.deep.3');
+  background: var(--epoch); color: #121A16;
+  font-family: theme('fontFamily.serif'); font-style: italic; font-weight: 600; font-size: .9375rem; line-height: 1;
+}
+.stratum-name {
+  display: flex; align-items: center; width: 10.5rem; height: 1.875rem; margin-left: -.75rem; padding: 0 1.25rem 0 1.25rem;
+  background: rgb(8 43 30 / .9); color: theme('colors.deep.fg'); box-shadow: inset 3px 0 0 var(--epoch);
+  font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; white-space: nowrap;
+  clip-path: polygon(0 0, calc(100% - .625rem) 0, 100% 50%, calc(100% - .625rem) 100%, 0 100%);
+}
+.js .strata.is-pending .stratum { opacity: 0; transform: translateX(28px); }
+.js .strata.is-pending .stratum-label { opacity: 0; transform: translate(-12px, -50%); }
+.js .strata .stratum, .js .strata .stratum-label { transition: opacity .5s ease, transform .5s cubic-bezier(.2,.7,.2,1); transition-delay: calc(var(--i) * 90ms); }
+
+/* Fon: topografik gorizontallar. Faqat transform/opacity animatsiya qilinadi (GPU), ekrandan chiqqanda — pauza. */
+.topo-wrap { position: absolute; inset: 0; overflow: hidden; pointer-events: none; color: theme('colors.deep.acc'); }
+.topo { position: absolute; left: -6%; top: -6%; width: 112%; height: 112%; }
+.topo g { stroke-width: 1; stroke-opacity: .14; }
+.topo .c-index { stroke-width: 1.6; stroke-opacity: .3; }
+.topo-static .topo g { stroke-opacity: .09; }
+.topo-static .topo .c-index { stroke-opacity: .18; }
+.topo-glow {
+  position: absolute; width: 70%; aspect-ratio: 1; right: -15%; top: -10%; border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(226 180 90 / .13), transparent);
+}
+.js .topo-live { animation: topo-drift 46s ease-in-out infinite alternate; will-change: transform; }
+.js .topo-glow { animation: glow-drift 23s ease-in-out infinite alternate; will-change: transform; }
+.hero-panel.is-still .topo-live, .hero-panel.is-still .topo-glow { animation-play-state: paused; }
+@keyframes topo-drift { from { transform: translate3d(0, 0, 0) scale(1); } to { transform: translate3d(-3.5%, 2.5%, 0) scale(1.05); } }
+@keyframes glow-drift { from { transform: translate3d(0, 0, 0); } to { transform: translate3d(-40%, 55%, 0); } }
+.motion-btn {
+  position: absolute; z-index: 2; right: .75rem; bottom: .75rem; display: inline-flex; align-items: center; justify-content: center;
+  width: 2.75rem; height: 2.75rem; border-radius: 999px; border: 1px solid theme('colors.deep.line'); color: theme('colors.deep.muted');
+}
+.motion-btn:hover { color: theme('colors.deep.fg'); border-color: theme('colors.deep.muted'); }
+.no-js .motion-btn { display: none; }
+
+/* Dala: dron videosi */
+.drone-tag {
+  position: absolute; left: 1rem; top: 1rem; padding: .375rem .75rem; background: rgb(8 43 30 / .88); color: theme('colors.deep.fg');
+  font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; box-shadow: inset 3px 0 0 theme('colors.deep.acc');
+}
+.drone-btn {
+  position: absolute; right: 1rem; bottom: 1rem; display: inline-flex; align-items: center; justify-content: center;
+  width: 3rem; height: 3rem; border-radius: 999px; background: rgb(8 43 30 / .88); color: theme('colors.deep.fg');
+}
+.drone-btn:hover { background: theme('colors.deep.3'); }
+
+/* Dasturlar: litologiya namunasi (kichik kern) */
+.swatch { display: block; width: 3.5rem; height: .5rem; border-radius: 999px; background: var(--bands); }
+
+/* Xarita: ranglar mavzudan */
+.map-land { fill: rgb(var(--surface-3)); stroke: rgb(var(--fg-3)); }
+.map-gfu { fill: rgb(var(--brand)); stroke: rgb(var(--surface)); }
+.map-label { fill: rgb(var(--fg)); }
+.dep-dot circle { stroke: rgb(var(--surface)); }
+.route { stroke: rgb(var(--brand)); stroke-dasharray: 2 7; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+  .js .strata.is-pending .stratum { opacity: 1; transform: none; }
+  .js .strata.is-pending .stratum-label { opacity: 1; transform: translateY(-50%); }
+}
+
+@media print {
+  .no-print, nav, footer { display: none !important; }
+  body { background: #fff; color: #000; }
+  .strata { display: none; }
+}

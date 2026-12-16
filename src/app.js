@@ -1,4 +1,4 @@
-// Progressive enhancement: JS'siz ham sahifa to'liq o'qiladi (birinchi tab, bakalavriat kernlari, statik raqamlar).
+// Progressive enhancement: JS'siz ham sahifa to'liq o'qiladi (barcha dasturlar va xizmatlar ko'rinadi).
 (function () {
   'use strict';
 
@@ -10,193 +10,124 @@
   const $ = (s, r = document) => r.querySelector(s);
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
 
-  // ================= 1. Jonli topografik xarita (hero canvas) =================
-  // Marching squares bilan izochiziqlar: har 5-chizig'i "indeks gorizontal" (qalinroq), cho'qqi — oltin.
-  (function contours() {
-    const canvas = $('#contours');
-    if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    const CELL = 14;
-    const LEVELS = [];
-    for (let v = -1.8; v <= 1.81; v += 0.2) LEVELS.push(+v.toFixed(2));
-    let w = 0, h = 0, cols = 0, rows = 0, field = new Float32Array(0);
-    let t = 0, running = false, visible = true, frame = 0;
-    const mouse = { x: -9999, y: -9999, k: 0 };
+  // ================= 1. Hero slayder (WAI-ARIA carousel: pauza, hover/fokusda to'xtaydi, reduced-motion'da avtomatik emas) =================
+  (function heroSlider() {
+    const hero = $('#hero');
+    if (!hero) return;
+    const slides = $$('.slide', hero), btns = $$('[data-go]', hero), wrap = $('#slides');
+    const pauseBtn = $('#slidePause');
+    const SLIDE_MS = 7000;
+    hero.style.setProperty('--slide-ms', SLIDE_MS + 'ms');
+    let cur = 0, userPaused = reduceMotion || storage.get('unigeo.slides') === 'off', hovered = false, focused = false, onScreen = true;
 
-    function resize() {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
-      const r = canvas.getBoundingClientRect();
-      w = r.width; h = r.height;
-      canvas.width = Math.round(w * dpr); canvas.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      cols = Math.ceil(w / CELL) + 1; rows = Math.ceil(h / CELL) + 1;
-      field = new Float32Array(cols * rows);
+    // Rasmlar: 1-slayd darhol; qolganlari sahifa yuklangach (birinchi ekran tezligiga ta'sir qilmaydi)
+    const loadImg = (i) => {
+      const img = $('img', slides[i]);
+      if (!img || !img.dataset.src) return;
+      img.srcset = img.dataset.srcset; img.src = img.dataset.src;
+      delete img.dataset.src; delete img.dataset.srcset;
+    };
+    const loadAll = () => slides.forEach((_, i) => loadImg(i));
+    if (document.readyState === 'complete') setTimeout(loadAll, 300);
+    else window.addEventListener('load', () => setTimeout(loadAll, 300));
+
+    function syncState() {
+      const held = hovered || focused || !onScreen || document.hidden;
+      hero.classList.toggle('is-paused', userPaused);
+      hero.classList.toggle('is-held', held);
+      hero.classList.toggle('is-offscreen', !onScreen || document.hidden);
+      wrap.setAttribute('aria-live', userPaused || focused ? 'polite' : 'off');
+      pauseBtn.setAttribute('aria-pressed', String(userPaused));
+      $('use', pauseBtn).setAttribute('href', userPaused ? '#i-play' : '#i-pause');
     }
 
-    function sample() {
-      const mx = mouse.x, my = mouse.y, mk = mouse.k;
-      for (let j = 0; j < rows; j++) {
-        const y = j * CELL;
-        for (let i = 0; i < cols; i++) {
-          const x = i * CELL;
-          let v = Math.sin(x * 0.0042 + t) * Math.cos(y * 0.0055 - t * 0.7)
-            + 0.55 * Math.sin((x + y) * 0.0031 + t * 1.3)
-            + 0.35 * Math.cos(x * 0.009 - y * 0.007 - t * 0.5)
-            + 0.9 * Math.exp(-(((x - w * 0.78) ** 2) / 90000 + ((y - h * 0.45) ** 2) / 60000)); // tog' tizmasi o'ngda
-          if (mk > 0) {
-            const dx = x - mx, dy = y - my;
-            v += 1.3 * mk * Math.exp(-(dx * dx + dy * dy) / 16000);
-          }
-          field[j * cols + i] = v;
-        }
-      }
-    }
-
-    // Ranglar CSS o'zgaruvchilaridan — mavzu almashganda qayta o'qiladi
-    let palette = {};
-    function readPalette() {
-      const cs = getComputedStyle(document.documentElement);
-      const light = document.documentElement.dataset.theme === 'light';
-      palette = { line: cs.getPropertyValue('--contour').trim().split(/\s+/).join(','), peak: cs.getPropertyValue('--contour-peak').trim().split(/\s+/).join(','), strong: light ? 0.45 : 0.5, weak: light ? 0.22 : 0.24 };
-    }
-    readPalette();
-    window.unigeoRepaint = () => { readPalette(); draw(); };
-    function draw() {
-      ctx.clearRect(0, 0, w, h);
-      sample();
-      LEVELS.forEach((lv, li) => {
-        const index = li % 5 === 0;
-        const top = lv >= 1.6;
-        ctx.beginPath();
-        for (let j = 0; j < rows - 1; j++) {
-          for (let i = 0; i < cols - 1; i++) {
-            const a = field[j * cols + i], b = field[j * cols + i + 1];
-            const c = field[(j + 1) * cols + i + 1], d = field[(j + 1) * cols + i];
-            const code = (a > lv ? 8 : 0) | (b > lv ? 4 : 0) | (c > lv ? 2 : 0) | (d > lv ? 1 : 0);
-            if (code === 0 || code === 15) continue;
-            const x = i * CELL, y = j * CELL;
-            const T = [x + CELL * (lv - a) / (b - a), y];
-            const R = [x + CELL, y + CELL * (lv - b) / (c - b)];
-            const B = [x + CELL * (lv - d) / (c - d), y + CELL];
-            const L = [x, y + CELL * (lv - a) / (d - a)];
-            const seg = (p, q) => { ctx.moveTo(p[0], p[1]); ctx.lineTo(q[0], q[1]); };
-            switch (code) {
-              case 1: case 14: seg(L, B); break;
-              case 2: case 13: seg(B, R); break;
-              case 3: case 12: seg(L, R); break;
-              case 4: case 11: seg(T, R); break;
-              case 5: seg(L, T); seg(B, R); break;
-              case 6: case 9: seg(T, B); break;
-              case 7: case 8: seg(L, T); break;
-              case 10: seg(L, B); seg(T, R); break;
-            }
-          }
-        }
-        ctx.lineWidth = index ? 1.4 : 0.8;
-        ctx.strokeStyle = top ? `rgba(${palette.peak},.85)` : index ? `rgba(${palette.line},${palette.strong})` : `rgba(${palette.line},${palette.weak})`;
-        ctx.stroke();
+    function go(n) {
+      n = (n + slides.length) % slides.length;
+      if (n === cur) return;
+      loadImg(n); loadImg((n + 1) % slides.length);
+      slides.forEach((sl, i) => {
+        const on = i === n;
+        sl.classList.toggle('is-active', on);
+        if (on) sl.removeAttribute('aria-hidden'); else sl.setAttribute('aria-hidden', 'true');
       });
+      btns.forEach((b, i) => { if (i === n) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+      cur = n;
     }
 
-    function loop() {
-      if (!running) return;
-      frame++;
-      if (frame % 2 === 0) { // ~30 fps yetarli
-        t += 0.006;
-        mouse.k += ((mouse.x > -9000 ? 1 : 0) - mouse.k) * 0.08;
-        draw();
-      }
-      requestAnimationFrame(loop);
-    }
-    function setRunning(on) {
-      if (reduceMotion || document.documentElement.classList.contains('paused')) on = false;
-      if (on && !running) { running = true; requestAnimationFrame(loop); }
-      if (!on) running = false;
-    }
-
-    resize(); draw();
-    let resizeQueued = false;
-    window.addEventListener('resize', () => {
-      if (resizeQueued) return;
-      resizeQueued = true;
-      requestAnimationFrame(() => { resizeQueued = false; resize(); draw(); });
+    // Vaqt — faol plashkadagi CSS chiziq animatsiyasi; tugaganda keyingi slayd. Pauza = animation-play-state.
+    hero.addEventListener('animationend', (e) => {
+      if (e.animationName === 'slide-progress' && !userPaused) go(cur + 1);
     });
-    window.unigeoMotion = () => setRunning(visible && !document.hidden);
-    const hero = canvas.parentElement;
-    hero.addEventListener('pointermove', (e) => { const r = canvas.getBoundingClientRect(); mouse.x = e.clientX - r.left; mouse.y = e.clientY - r.top; });
-    hero.addEventListener('pointerleave', () => { mouse.x = -9999; mouse.y = -9999; });
-    new IntersectionObserver(([en]) => { visible = en.isIntersecting; setRunning(visible && !document.hidden); }).observe(hero);
-    document.addEventListener('visibilitychange', () => setRunning(visible && !document.hidden));
-  })();
 
-  // ================= 2. Chuqurlik o'lchagich + header + parallax =================
-  (function depthGauge() {
-    const layers = $$('[data-depth]');
-    const depthEl = $('#gaugeDepth'), unitEl = $('#gaugeUnit'), layerEl = $('#gaugeLayer'), rail = $('#gaugeRail');
-    const header = $('#siteHeader');
-    const para = $$('[data-parallax]');
-    const fmt = (n) => Math.round(n).toLocaleString('ru-RU').replace(/,/g, ' ');
-    let ticking = false;
+    btns.forEach((b) => b.addEventListener('click', () => go(Number(b.dataset.go))));
+    $('#slidePrev').addEventListener('click', () => go(cur - 1));
+    $('#slideNext').addEventListener('click', () => go(cur + 1));
+    pauseBtn.addEventListener('click', () => {
+      userPaused = !userPaused;
+      storage.set('unigeo.slides', userPaused ? 'off' : 'on');
+      syncState();
+    });
+    if (reduceMotion) pauseBtn.hidden = true;
 
-    function update() {
-      ticking = false;
-      const y = window.scrollY + window.innerHeight * 0.5;
-      let i = 0;
-      while (i < layers.length - 1 && layers[i + 1].offsetTop <= y) i++;
-      const cur = layers[i], next = layers[i + 1];
-      const d0 = +cur.dataset.depth;
-      let depth = d0;
-      if (next) {
-        const p = Math.min(1, Math.max(0, (y - cur.offsetTop) / (next.offsetTop - cur.offsetTop)));
-        depth = d0 + (+next.dataset.depth - d0) * (next.tagName === 'FOOTER' ? p ** 6 : p); // yadroga yaqinlashganda tezlashadi
-      }
-      if (depth >= 10000) { depthEl.textContent = fmt(depth / 1000); unitEl.textContent = 'km'; }
-      else { depthEl.textContent = fmt(depth); unitEl.textContent = 'm'; }
-      layerEl.textContent = cur.dataset.layer;
-      const max = document.documentElement.scrollHeight - window.innerHeight;
-      rail.style.transform = `scaleY(${max > 0 ? window.scrollY / max : 0})`;
+    hero.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovered = true; syncState(); } });
+    hero.addEventListener('pointerleave', () => { hovered = false; syncState(); });
+    // Faqat klaviatura fokusi ushlab turadi (sichqoncha/teginish bilan bosish avtomatik almashishni jim to'xtatmasin)
+    hero.addEventListener('focusin', (e) => { if (e.target.matches(':focus-visible')) { focused = true; syncState(); } });
+    hero.addEventListener('focusout', (e) => { if (!hero.contains(e.relatedTarget)) { focused = false; syncState(); } });
+    hero.addEventListener('keydown', (e) => {
+      if (!e.target.closest('#legend')) return;
+      if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); btns[cur].focus(); }
+      if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); btns[cur].focus(); }
+      if (e.key === 'Home') { e.preventDefault(); go(0); btns[cur].focus(); }
+      if (e.key === 'End') { e.preventDefault(); go(slides.length - 1); btns[cur].focus(); }
+    });
 
-      const solid = window.scrollY > 24;
-      header.classList.toggle('bg-surface/90', solid);
-      header.classList.toggle('backdrop-blur', solid);
-      header.classList.toggle('shadow-[0_1px_0_rgb(var(--line))]', solid);
+    // Sensorli ekranda surish
+    let x0 = null, y0 = 0;
+    wrap.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse') { x0 = e.clientX; y0 = e.clientY; } });
+    wrap.addEventListener('pointerup', (e) => {
+      if (x0 === null) return;
+      const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+      if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.5) go(cur + (dx < 0 ? 1 : -1));
+    });
+    wrap.addEventListener('pointercancel', () => { x0 = null; });
 
-      if (!reduceMotion && window.scrollY < window.innerHeight * 1.2) {
-        para.forEach((el) => { el.style.transform = `translateY(${window.scrollY * +el.dataset.parallax}px)`; });
-      }
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => { onScreen = en.isIntersecting; syncState(); }).observe(hero);
     }
-    window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-    window.addEventListener('resize', update);
-    update();
+    document.addEventListener('visibilitychange', syncState);
+    syncState();
   })();
 
-  // ================= 3. Ko'rinishga kirganda paydo bo'lish + raqamlar =================
-  (function reveals() {
-    const items = $$('.reveal');
-    if (reduceMotion || !('IntersectionObserver' in window)) { items.forEach((el) => el.classList.add('is-in')); return; }
-    const io = new IntersectionObserver((entries) => {
-      entries.forEach((en) => {
-        if (!en.isIntersecting) return;
-        en.target.classList.add('is-in');
-        $$('.count', en.target).forEach(countUp);
-        io.unobserve(en.target);
-      });
-    }, { threshold: 0.15, rootMargin: '0px 0px -8% 0px' });
-    items.forEach((el) => io.observe(el));
-
-    function countUp(el) {
-      const to = +el.dataset.to, start = performance.now(), dur = 1400;
-      const step = (now) => {
-        const p = Math.min(1, (now - start) / dur);
-        const v = Math.round(to * (1 - Math.pow(1 - p, 3)));
-        el.textContent = v.toLocaleString('ru-RU').replace(/,/g, ' ');
-        if (p < 1) requestAnimationFrame(step);
-      };
-      requestAnimationFrame(step);
+  // ================= 1b. Dala: dron videosi (build_html.py → DRONE_VIDEO). Ko'ringanda yuklanadi va o'ynaydi =================
+  (function droneVideo() {
+    const box = $('[data-drone]');
+    if (!box) return;
+    const video = $('video', box), btn = $('[data-drone-toggle]', box);
+    const saveData = navigator.connection && navigator.connection.saveData;
+    let loaded = false, userPaused = reduceMotion || saveData;
+    const load = () => {
+      if (loaded) return; loaded = true;
+      $$('source', video).forEach((s) => { s.src = s.dataset.src; });
+      video.load();
+    };
+    const sync = () => {
+      btn.setAttribute('aria-pressed', String(userPaused));
+      $('use', btn).setAttribute('href', userPaused ? '#i-play' : '#i-pause');
+    };
+    const play = () => { load(); const pr = video.play(); if (pr) pr.catch(() => { userPaused = true; sync(); }); };
+    video.addEventListener('play', sync);
+    video.addEventListener('pause', sync);
+    btn.addEventListener('click', () => { userPaused = !userPaused; if (userPaused) video.pause(); else play(); sync(); });
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([en]) => {
+        if (!en.isIntersecting) video.pause(); else if (en.intersectionRatio >= 0.4 && !userPaused && video.paused) play();
+      }, { threshold: 0.4 }).observe(box);
     }
+    sync();
   })();
 
-  // ================= 4. Mega-menyu =================
+  // ================= 2. Mega-menyu =================
   const navItems = $$('#desktopNav .nav-item');
   function closeAllNav(except) {
     navItems.forEach((item) => {
@@ -225,7 +156,7 @@
     if (open) { closeAllNav(); $('.nav-trigger', open).focus(); }
   });
 
-  // ================= 5. Mobil drawer (focus trap + Esc) =================
+  // ================= 3. Mobil drawer (focus trap + Esc) =================
   const drawer = $('#mobileMenu');
   const openBtn = $('#menuOpen');
   const focusables = () => $$('a[href], button, summary', drawer).filter((el) => el.offsetParent !== null);
@@ -254,8 +185,8 @@
     if (e.matches && !drawer.classList.contains('hidden')) closeDrawer();
   });
 
-  // ================= 6. WAI-ARIA tablar =================
-  function setupTabs(list, onSelect) {
+  // ================= 4. WAI-ARIA tablar =================
+  function setupTabs(list, onSelect, keys) {
     const tabs = $$('[role="tab"]', list);
     function select(tab, focus) {
       tabs.forEach((t) => { const on = t === tab; t.setAttribute('aria-selected', String(on)); t.tabIndex = on ? 0 : -1; });
@@ -265,39 +196,92 @@
     tabs.forEach((tab, i) => {
       tab.addEventListener('click', () => select(tab, false));
       tab.addEventListener('keydown', (e) => {
-        const map = { ArrowRight: tabs[(i + 1) % tabs.length], ArrowLeft: tabs[(i - 1 + tabs.length) % tabs.length], Home: tabs[0], End: tabs[tabs.length - 1] };
+        const next = tabs[(i + 1) % tabs.length], prev = tabs[(i - 1 + tabs.length) % tabs.length];
+        const map = { Home: tabs[0], End: tabs[tabs.length - 1] };
+        keys.next.forEach((k) => { map[k] = next; });
+        keys.prev.forEach((k) => { map[k] = prev; });
         if (map[e.key]) { e.preventDefault(); select(map[e.key], true); }
       });
     });
     return select;
   }
+  const H = { next: ['ArrowRight'], prev: ['ArrowLeft'] };
+  const V = { next: ['ArrowDown', 'ArrowRight'], prev: ['ArrowUp', 'ArrowLeft'] };
 
   const whoTabs = $('#whoTabs');
+  if (whoTabs) { // faqat bosh sahifa (news.html da bu bo'limlar yo'q)
   const selectWho = setupTabs(whoTabs, (tab) => {
     $$('[role="tab"]', whoTabs).forEach((t) => {
-      const panel = document.getElementById(t.getAttribute('aria-controls'));
-      panel.toggleAttribute('data-js-hidden', t !== tab);
-      if (t === tab) panel.classList.add('is-in');
+      document.getElementById(t.getAttribute('aria-controls')).toggleAttribute('data-js-hidden', t !== tab);
     });
     storage.set('unigeo.audience', tab.id);
-  });
+  }, H);
   const savedWho = document.getElementById(storage.get('unigeo.audience') || '');
   if (savedWho && whoTabs.contains(savedWho)) selectWho(savedWho, false);
+  // Yordamchi qatordagi "Kimlar uchun" havolalari tegishli tabni ochadi
+  $$('[data-who]').forEach((a) => a.addEventListener('click', () => {
+    const tab = document.getElementById(a.dataset.who);
+    if (tab) selectWho(tab, false);
+  }));
+  }
 
   const progTabs = $('#progTabs');
-  const progList = $('#progList');
-  setupTabs(progTabs, (tab) => {
-    progList.setAttribute('aria-labelledby', tab.id);
-    $$('li[data-level]', progList).forEach((li, k) => {
-      const show = li.dataset.level === tab.dataset.filter;
-      li.toggleAttribute('data-js-hidden', !show);
-      if (show && !reduceMotion) { // kernlar yashikka birma-bir "tushadi"
-        li.animate([{ opacity: 0, transform: 'translateX(-24px)' }, { opacity: 1, transform: 'none' }], { duration: 380, delay: (k % 11) * 45, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' });
-      }
-    });
-  });
+  if (progTabs) {
+  progTabs.setAttribute('aria-orientation', 'vertical');
+  const progPanel = $('#progPanel');
+  const progItems = $$('li[data-level]', progPanel);
+  let currentTab = $('#lv-1');
+  const selectProg = setupTabs(progTabs, (tab) => {
+    currentTab = tab;
+    progPanel.setAttribute('aria-labelledby', tab.id);
+    progItems.forEach((li) => li.toggleAttribute('data-js-hidden', li.dataset.level !== tab.dataset.filter));
+    showStatus(false);
+  }, V);
+  // Yo'nalish plitalari tegishli darajani ochadi (keyin brauzer #dasturlar ga o'tadi)
+  $$('[data-level-link]').forEach((a) => a.addEventListener('click', () => { $('#q').value = ''; selectProg($(`#lv-${a.dataset.levelLink}`), false); }));
 
-  // ================= 7. Konlar xaritasi =================
+  // ================= 4a. Yo'nalish qidiruvi: sahifadagi 22 dastur bo'yicha (JS'siz — /search?q=) =================
+  const norm = (s) => s.toLowerCase().replace(/[‘’'ʻʼ`]/g, '').replace(/\s+/g, ' ').trim();
+  const searchStatus = $('#searchStatus'), searchMsg = $('#searchMsg');
+  let lastSearch = null; // [so'rov, topilganlar soni] — til almashganda xabar qayta yoziladi
+  const searchMsgs = {
+    uz: (q, n) => (n ? `«${q}» bo‘yicha ${n} ta dastur topildi` : `«${q}» bo‘yicha dastur topilmadi — boshqa so‘z bilan urinib ko‘ring.`),
+    ru: (q, n) => (n ? `По запросу «${q}» найдено программ: ${n}` : `По запросу «${q}» ничего не найдено — попробуйте другое слово.`),
+    en: (q, n) => (n ? `${n} programme${n === 1 ? '' : 's'} found for “${q}”` : `Nothing found for “${q}” — try another word.`),
+  };
+  function renderSearchMsg() {
+    if (lastSearch) searchMsg.textContent = (searchMsgs[document.documentElement.lang] || searchMsgs.uz)(...lastSearch);
+  }
+  window.unigeoSearchLang = renderSearchMsg;
+  function showStatus(on) {
+    searchStatus.classList.toggle('hidden', !on);
+    searchStatus.classList.toggle('flex', on);
+    if (!on) lastSearch = null;
+  }
+  $('#progSearch').addEventListener('submit', (e) => {
+    e.preventDefault();
+    const raw = $('#q').value.trim();
+    const q = norm(raw);
+    if (!q) { selectProg(currentTab, false); return; }
+    const hits = progItems.filter((li) => norm(li.dataset.name).includes(q));
+    if (hits.length) {
+      progItems.forEach((li) => li.toggleAttribute('data-js-hidden', !hits.includes(li)));
+      $$('[role="tab"]', progTabs).forEach((t) => t.setAttribute('aria-selected', 'false'));
+      progPanel.setAttribute('aria-labelledby', 'searchMsg');
+    } else { // topilmasa — joriy daraja ro'yxati qaytadi, xabar qoladi
+      progItems.forEach((li) => li.toggleAttribute('data-js-hidden', li.dataset.level !== currentTab.dataset.filter));
+      currentTab.setAttribute('aria-selected', 'true');
+    }
+    lastSearch = [raw, hits.length];
+    renderSearchMsg();
+    showStatus(true);
+    $('#dasturlar').scrollIntoView({ behavior: reduceMotion ? 'auto' : 'smooth' });
+    searchMsg.focus({ preventScroll: true });
+  });
+  $('#searchClear').addEventListener('click', () => { $('#q').value = ''; selectProg(currentTab, true); });
+  }
+
+  // ================= 5. Konlar xaritasi =================
   (function depositMap() {
     const route = $('#mapRoute');
     const items = $$('.dep-item');
@@ -306,25 +290,23 @@
       route.setAttribute('d', btn.dataset.route);
       $$('.dep-dot').forEach((g) => {
         const on = g.dataset.dep === btn.dataset.dep;
-        $('.dep-halo', g).setAttribute('opacity', on ? '.35' : '0');
-        g.querySelector('circle:last-child').setAttribute('r', on ? '10' : '7');
+        $('.dep-halo', g).setAttribute('opacity', on ? '.25' : '0');
+        $('.dep-core', g).setAttribute('r', on ? '11' : '8');
       });
     }
     items.forEach((b) => {
       b.addEventListener('click', () => activate(b));
-      b.addEventListener('mouseenter', () => activate(b));
       b.addEventListener('focus', () => activate(b));
     });
     $$('.dep-dot').forEach((g) => {
       g.style.cursor = 'pointer';
       const btn = items.find((b) => b.dataset.dep === g.dataset.dep);
-      g.addEventListener('mouseenter', () => activate(btn));
       g.addEventListener('click', () => activate(btn));
     });
     if (items[0]) activate(items[0]);
   })();
 
-  // ================= 8. Maxsus imkoniyatlar =================
+  // ================= 6. Maxsus imkoniyatlar =================
   const a11yBtn = $('#a11yToggle');
   function applyA11y(on) {
     document.documentElement.classList.toggle('a11y-large', on);
@@ -338,7 +320,7 @@
     storage.set('unigeo.a11y', on ? '1' : '0');
   });
 
-  // ================= 8a. Yorug' / qorong'i rejim =================
+  // ================= 7. Yorug' / qorong'i rejim =================
   const themeBtn = $('#themeToggle');
   const themeLabels = { uz: 'Qorong‘i rejim', ru: 'Тёмная тема', en: 'Dark mode' };
   function applyTheme(theme) {
@@ -346,10 +328,9 @@
     document.documentElement.dataset.theme = dark ? 'dark' : 'light';
     themeBtn.setAttribute('aria-pressed', String(dark));
     $('#themeIcon').setAttribute('href', dark ? '#i-sun' : '#i-moon');
-    // Toggle: nom o'zgarmaydi ("Qorong'i rejim"), holat aria-pressed orqali
+    // Toggle: nom o'zgarmaydi, holat aria-pressed orqali
     themeBtn.setAttribute('aria-label', themeLabels[document.documentElement.lang] || themeLabels.uz);
-    $('#themeColor').setAttribute('content', dark ? '#0A0E0C' : '#F6F5F0');
-    if (window.unigeoRepaint) window.unigeoRepaint();
+    $('#themeColor').setAttribute('content', '#082B1E');
   }
   applyTheme(document.documentElement.dataset.theme);
   themeBtn.addEventListener('click', () => {
@@ -358,60 +339,84 @@
     storage.set('unigeo.theme', next);
   });
 
-  // ================= 8b. Harakatni to'xtatish (WCAG 2.2.2) =================
-  const motionBtn = $('#motionToggle');
-  const motionIcon = $('#motionIcon');
-  const motionLabels = { uz: ['Animatsiyani to‘xtatish', 'Animatsiyani yoqish'], ru: ['Остановить анимацию', 'Включить анимацию'], en: ['Pause animation', 'Play animation'] };
-  function applyPaused(on) {
-    document.documentElement.classList.toggle('paused', on);
-    motionBtn.setAttribute('aria-pressed', String(on));
-    motionIcon.setAttribute('href', on ? '#i-play' : '#i-pause');
-    motionBtn.setAttribute('aria-label', (motionLabels[document.documentElement.lang] || motionLabels.uz)[on ? 1 : 0]);
-    if (window.unigeoMotion) window.unigeoMotion();
-  }
-  applyPaused(storage.get('unigeo.paused') === '1');
-  motionBtn.addEventListener('click', () => {
-    const on = motionBtn.getAttribute('aria-pressed') !== 'true';
-    applyPaused(on);
-    storage.set('unigeo.paused', on ? '1' : '0');
-  });
-
-  // ================= 9. i18n (interfeys qatorlari; kontent CMS'dan har tilda keladi) =================
+  // ================= 8. i18n (interfeys qatorlari; kontent CMS'dan har tilda keladi) =================
   const dict = {
     ru: {
-      logoLabel: 'Университет геологических наук — главная', motion: 'Остановить анимацию',
-      skip: 'Перейти к основному содержанию', uniName: 'Университет геологических наук', mainNav: 'Главное меню',
+      logoLabel: 'Университет геологических наук — главная', skip: 'Перейти к основному содержанию',
+      uniName: 'Университет геологических наук', mainNav: 'Главное меню', forNav: 'Для кого', forLabel: 'Для кого:',
       navUni: 'Университет', navAdm: 'Приём', navStud: 'Студентам', navSci: 'Наука', navIntl: 'Международное', navNews: 'Новости',
-      a11y: 'Специальные возможности', search: 'Поиск по сайту', ctaApply: 'Приём 2026', menuOpen: 'Открыть меню',
-      heroTag: '0 м · Единственный геологический университет Узбекистана',
-      heroL1: 'Будущее —', heroL2: 'под землёй.',
-      heroLead: 'Золото, медь, уран, нефть и вода — чтобы найти, добыть и сберечь их, нужны специалисты. Мы готовим их в Ташкенте: геология, горное дело, нефть и газ, гидрогеология и искусственный интеллект.',
-      heroCta1: 'Выбрать направление', heroCta2: 'Как поступить?',
-      whoTitle: 'С какого слоя начнёте?', whoLead: 'Выберите роль — нужные сервисы в одном месте. Выбор запомнится до следующего визита.',
-      whoAbt: 'Абитуриент', whoStu: 'Студент', whoStf: 'Сотрудник', whoPrt: 'Выпускник, партнёр',
-      kernTitle: 'Каждое направление — отдельный керн', admTitle: 'Четыре этапа — и вы студент',
-      mapTitle: 'Наши выпускники работают на этих месторождениях', logTitle: 'Каротаж: университет в цифрах', newsTitle: 'Записано в дневник',
+      a11y: 'Специальные возможности', search: 'Поиск направления', ctaApply: 'Приём 2026', menuOpen: 'Открыть меню',
+      heroTag: 'Единственный геологический университет Узбекистана',
+      heroL1: 'Читаем Землю.', heroL2: 'Строим будущее.',
+      heroLead: '22 программы по геологии, горному делу, нефти и газу, гидрогеологии и искусственному интеллекту. Практика — в горах, исследования — в лабораториях, партнёры — в 12 странах.',
+      heroCta1: 'Выбрать направление', heroCta2: 'Как проходит приём',
+      slidesLabel: 'Из жизни университета', slidesNav: 'Слайды', slPrev: 'Предыдущий слайд', slNext: 'Следующий слайд', slPause: 'Остановить слайды', slMore: 'Подробнее', slFieldCta: 'О полевой практике', slLegField: 'Практика', vidPause: 'Остановить видео', droneTag: 'С камеры дрона', droneLabel: 'Студенты на учебном полигоне Аксаката — видео с дрона',
+      statsTitle: 'Университет в цифрах', statStud: 'студентов', statProf: 'профессоров и доцентов', statProg: 'образовательных программ', statIntl: 'стран-партнёров',
+      newsTitle: 'Новости', newsAll: 'Все новости', newsTabsLabel: 'Разделы новостей', newsPageTitle: 'Новости и объявления',
+      crumbHome: 'Главная', crumbLabel: 'Навигационная цепочка', galTitle: 'Фотогалерея', relTitle: 'Другие новости',
+      progTag: 'Обучение', progTitle: 'Науки о Земле — в одном кампусе', progLead: 'Рядом с каждым направлением — его «керн»: цвета горных пород, которые изучает эта область.',
+      progTabs: 'Уровень обучения', lvBach: 'Бакалавриат', lvMast: 'Магистратура', lvJoint: 'Совместные программы', progAll: 'Квоты приёма и стоимость',
+      fieldTag: 'Полевая практика', fieldTitle: 'У нашей аудитории нет стен', fieldCap: 'Учебный полигон Аксаката, Ташкентская область.',
+      fieldLead: 'Каждый год студенты на полигоне Аксаката составляют карты, отбирают образцы и строят разрезы. Производственная практика — на ведущих предприятиях отрасли.',
+      mapTitle: 'Места практики и работы', mapLead: 'Алмалыкский и Навоийский ГМК, «Навоийуран», «Узбекнефтегаз», «Узбекуголь».', mapCap: 'Расположение приблизительное. Граница: Natural Earth.',
+      sciTag: 'Наука', sciTitle: 'От образца до открытия', sciLead: 'Пять научно-исследовательских институтов и более 500 научных сотрудников изучают минерально-сырьевую базу страны — вместе со студентами.',
+      sciL1: 'Научная деятельность', sciL2: 'Лаборатории', sciL3: 'Конференции', deptTitle: 'Кафедры', deptAll: 'Структура и институты',
+      admTag: 'Приём 2026', admTitle: 'Четыре шага — и вы студент', admLead: 'Заявки в бакалавриат подаются через my.uzbmb.uz, в магистратуру — через magistr.edu.uz.',
+      admQ: 'Есть вопрос?', admQ2: 'Ответит контакт-центр для абитуриентов.', admC1: 'Контакт-центр',
+      whoTitle: 'Нужный сервис — в один клик', whoLead: 'Выберите, кто вы — выбор запомнится до следующего визита.',
+      whoAbt: 'Абитуриентам', whoStu: 'Студентам', whoStf: 'Сотрудникам', whoPrt: 'Выпускникам и партнёрам',
+      faqTitle: 'Частые вопросы', faqAll: 'Все вопросы',
+      spotTag: 'В центре внимания', findTag: 'Обучение', findTitle: 'Найдите профессию будущего', findLabel: 'Направление или предмет',
+      findPh: 'Например: neft, geodeziya (названия на узбекском)', findBtn: 'Найти', findClear: 'Сбросить поиск',
+      pathBach: 'Бакалавриат', pathBachT: '11 направлений, 4 года: от геологии до искусственного интеллекта.',
+      pathMast: 'Магистратура', pathMastT: '6 программ, 2 года. Документы 5–25 июня через magistr.edu.uz.',
+      pathJoint: 'Совместные программы', pathJointT: 'С университетами России, Германии, Австрии, Беларуси и Китая.',
+      pathIntl: 'Иностранным абитуриентам', pathIntlT: 'Языковой сертификат (IELTS 5.5+) или собеседование, затем интервью по специальности.',
+      qk1: 'Квоты приёма', qk2: 'Стоимость контракта', qk3: 'Стипендии', qk4: 'Видеоинструкция',
+      newsLead: 'Исследования, сотрудничество и студенческая жизнь — из первых рук.',
     },
     en: {
-      logoLabel: 'University of Geological Sciences — home', motion: 'Pause animation',
-      skip: 'Skip to main content', uniName: 'University of Geological Sciences', mainNav: 'Main menu',
+      logoLabel: 'University of Geological Sciences — home', skip: 'Skip to main content',
+      uniName: 'University of Geological Sciences', mainNav: 'Main menu', forNav: 'Information for', forLabel: 'Information for:',
       navUni: 'University', navAdm: 'Admissions', navStud: 'Students', navSci: 'Research', navIntl: 'International', navNews: 'News',
-      a11y: 'Accessibility', search: 'Search the site', ctaApply: 'Apply 2026', menuOpen: 'Open menu',
-      heroTag: '0 m · Uzbekistan’s only geoscience university',
-      heroL1: 'The future is', heroL2: 'underground.',
-      heroLead: 'Gold, copper, uranium, oil and water — finding, extracting and protecting them takes specialists. We train them in Tashkent: geology, mining, oil and gas, hydrogeology and AI.',
-      heroCta1: 'Choose a programme', heroCta2: 'How do I apply?',
-      whoTitle: 'Which layer do you start from?', whoLead: 'Pick your role — your services in one place. We’ll remember it next time.',
-      whoAbt: 'Applicant', whoStu: 'Student', whoStf: 'Staff', whoPrt: 'Alumni, partner',
-      kernTitle: 'Every programme is a core sample', admTitle: 'Four stages to become a student',
-      mapTitle: 'Our graduates work at these deposits', logTitle: 'Well log: the university in numbers', newsTitle: 'From the field notebook',
+      a11y: 'Accessibility', search: 'Find a programme', ctaApply: 'Apply 2026', menuOpen: 'Open menu',
+      heroTag: 'Uzbekistan’s only geoscience university',
+      heroL1: 'We read the Earth.', heroL2: 'We build the future.',
+      heroLead: '22 programmes in geology, mining, oil and gas, hydrogeology and artificial intelligence. Fieldwork in the mountains, research in the lab, partners in 12 countries.',
+      heroCta1: 'Choose a programme', heroCta2: 'How admission works',
+      slidesLabel: 'University life', slidesNav: 'Slides', slPrev: 'Previous slide', slNext: 'Next slide', slPause: 'Pause slides', slMore: 'Read more', slFieldCta: 'About field practice', slLegField: 'Field work', vidPause: 'Pause video', droneTag: 'Drone footage', droneLabel: 'Students at the Oqsoqota field training ground — drone video',
+      statsTitle: 'The university in numbers', statStud: 'students', statProf: 'professors and associate professors', statProg: 'degree programmes', statIntl: 'partner countries',
+      newsTitle: 'News', newsAll: 'All news', newsTabsLabel: 'News sections', newsPageTitle: 'News and announcements',
+      crumbHome: 'Home', crumbLabel: 'Breadcrumb', galTitle: 'Photo gallery', relTitle: 'More news',
+      progTag: 'Study', progTitle: 'The Earth sciences on one campus', progLead: 'Next to each programme is its “core”: the colours of the rocks that field studies.',
+      progTabs: 'Level of study', lvBach: 'Bachelor’s', lvMast: 'Master’s', lvJoint: 'Joint programmes', progAll: 'Admission quotas and fees',
+      fieldTag: 'Fieldwork', fieldTitle: 'Our classroom has no walls', fieldCap: 'Oqsoqota field training range, Tashkent region.',
+      fieldLead: 'Every year students map, sample and draw cross-sections at the Oqsoqota range. Industrial placements take place at the sector’s leading companies.',
+      mapTitle: 'Where students train and work', mapLead: 'Almalyk and Navoi mining and metallurgical combines, Navoiyuran, Uzbekneftegaz, Uzbekugol.', mapCap: 'Locations are approximate. Border: Natural Earth.',
+      sciTag: 'Research', sciTitle: 'From sample to discovery', sciLead: 'Five research institutes and more than 500 researchers study the country’s mineral resource base — together with students.',
+      sciL1: 'Research activity', sciL2: 'Laboratories', sciL3: 'Conferences', deptTitle: 'Departments', deptAll: 'Structure and institutes',
+      admTag: 'Admission 2026', admTitle: 'Four steps to becoming a student', admLead: 'Apply for bachelor’s programmes at my.uzbmb.uz and for master’s at magistr.edu.uz.',
+      admQ: 'Have a question?', admQ2: 'The applicant contact centre will answer.', admC1: 'Contact centre',
+      whoTitle: 'The service you need, one click away', whoLead: 'Tell us who you are — we’ll remember it next time.',
+      whoAbt: 'Applicants', whoStu: 'Students', whoStf: 'Staff', whoPrt: 'Alumni and partners',
+      faqTitle: 'Frequently asked questions', faqAll: 'All questions',
+      spotTag: 'Spotlight', findTag: 'Study', findTitle: 'Find your future profession', findLabel: 'Programme or subject',
+      findPh: 'E.g. neft, geodeziya (names are in Uzbek)', findBtn: 'Search', findClear: 'Clear search',
+      pathBach: 'Bachelor’s', pathBachT: '11 programmes, 4 years: from geology to artificial intelligence.',
+      pathMast: 'Master’s', pathMastT: '6 programmes, 2 years. Apply 5–25 June at magistr.edu.uz.',
+      pathJoint: 'Joint programmes', pathJointT: 'With universities in Russia, Germany, Austria, Belarus and China.',
+      pathIntl: 'International applicants', pathIntlT: 'Language certificate (IELTS 5.5+) or an interview, then a subject interview.',
+      qk1: 'Admission quotas', qk2: 'Tuition fees', qk3: 'Scholarships', qk4: 'Video guide',
+      newsLead: 'Research, partnerships and student life — first-hand.',
     },
   };
   const nodes = $$('[data-i18n]');
   const ariaNodes = $$('[data-i18n-aria]');
+  const phNodes = $$('[data-i18n-ph]');
   dict.uz = {};
   nodes.forEach((n) => { dict.uz[n.dataset.i18n] = n.textContent.trim(); });
   ariaNodes.forEach((n) => { dict.uz[n.dataset.i18nAria] = n.getAttribute('aria-label'); });
+  phNodes.forEach((n) => { dict.uz[n.dataset.i18nPh] = n.getAttribute('placeholder'); });
 
   const langBtns = $$('.lang-btn');
   // Tarjima qilingan tugun o'z lang'ini oladi; tarjimasiz konteynerlar lang="uz" bo'lib qoladi
@@ -419,16 +424,12 @@
     const d = dict[lang];
     nodes.forEach((n) => { if (d[n.dataset.i18n]) { n.textContent = d[n.dataset.i18n]; n.lang = lang; } });
     ariaNodes.forEach((n) => { if (d[n.dataset.i18nAria]) n.setAttribute('aria-label', d[n.dataset.i18nAria]); });
+    phNodes.forEach((n) => { if (d[n.dataset.i18nPh]) n.setAttribute('placeholder', d[n.dataset.i18nPh]); });
     document.documentElement.lang = lang;
-    applyPaused(document.documentElement.classList.contains('paused'));
     applyTheme(document.documentElement.dataset.theme);
-    langBtns.forEach((b) => {
-      const on = b.dataset.lang === lang;
-      b.setAttribute('aria-pressed', String(on));
-      b.classList.toggle('bg-gold-500', on);
-      b.classList.toggle('text-basalt-950', on);
-      b.classList.toggle('text-fg-3', !on);
-    });
+    if (window.unigeoSearchLang) window.unigeoSearchLang();
+    langBtns.forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
+    document.dispatchEvent(new CustomEvent('unigeo:lang', { detail: lang })); // src/news.js qayta chizadi
   }
   langBtns.forEach((b) => b.addEventListener('click', () => { setLang(b.dataset.lang); storage.set('unigeo.lang', b.dataset.lang); }));
   const urlLang = new URLSearchParams(location.search).get('lang');

@@ -1,0 +1,74 @@
+<main id="main" lang="uz">
+<!-- news.html: header/footer — index.template.html dan (build_html.py build_news_page). Kontent — src/news.js ← api.unigeo.uz -->
+
+<!-- ================= RO'YXAT: tablar + cheksiz scroll ================= -->
+<div id="viewList">
+  <section class="border-b border-line bg-surface-2">
+    <div class="container pt-6 lg:pt-8">
+      <nav aria-label="Navigatsiya yo‘li" data-i18n-aria="crumbLabel">
+        <ol class="crumbs">
+          <li><a href="index.html" data-i18n="crumbHome">Bosh sahifa</a></li>
+          <li><span aria-current="page" data-i18n="newsPageTitle">Yangiliklar va e’lonlar</span></li>
+        </ol>
+      </nav>
+      <h1 class="mt-6 font-serif text-h2 font-medium" data-i18n="newsPageTitle">Yangiliklar va e’lonlar</h1>
+      <p class="mt-4 max-w-2xl text-fg-2" data-i18n="newsLead">Tadqiqotlar, hamkorlik va talabalar hayoti — universitetdan birinchi qo‘l.</p>
+      <div role="tablist" id="newsTabs" aria-label="Yangiliklar bo‘limlari" data-i18n-aria="newsTabsLabel" class="mt-10 flex gap-6 overflow-x-auto sm:gap-8">
+        <!--NEWSTABS-->
+      </div>
+    </div>
+  </section>
+  <section class="bg-surface py-12 lg:py-16">
+    <div class="container">
+      <noscript><p class="news-state">Yangiliklar ro‘yxati JavaScript yordamida yuklanadi. Brauzeringizda JavaScript’ni yoqing.</p></noscript>
+      <div id="newsPanel" role="tabpanel" aria-labelledby="nt-latest" class="news-grid"></div>
+      <div id="newsSentinel" aria-hidden="true"></div>
+      <div class="mt-12 flex flex-col items-center gap-4">
+        <p id="newsCount" class="text-sm text-fg-3"></p>
+        <button type="button" id="newsMore" class="btn-outline" hidden>Ko‘proq yuklash</button>
+      </div>
+      <p id="newsStatus" class="sr-only" aria-live="polite"></p>
+    </div>
+  </section>
+</div>
+
+<!-- ================= MAQOLA: news.html?id=<id> ================= -->
+<div id="viewArticle" hidden>
+  <div class="container pb-16 pt-6 lg:pb-24 lg:pt-8">
+    <nav aria-label="Navigatsiya yo‘li" data-i18n-aria="crumbLabel">
+      <ol class="crumbs">
+        <li><a href="index.html" data-i18n="crumbHome">Bosh sahifa</a></li>
+        <li><a href="news.html" data-i18n="newsPageTitle">Yangiliklar va e’lonlar</a></li>
+        <li><span aria-current="page" id="artCrumb"></span></li>
+      </ol>
+    </nav>
+    <div id="artState"></div>
+    <article id="art" class="mx-auto max-w-4xl" aria-labelledby="artTitle" hidden>
+      <div class="mt-8 flex flex-wrap items-center gap-3">
+        <span class="news-tag" id="artTag"></span>
+        <time id="artDate" class="text-sm text-fg-3"></time>
+      </div>
+      <h1 id="artTitle" class="mt-5 font-serif text-[clamp(1.875rem,1.3rem+2.3vw,3rem)] font-medium leading-[1.12]"></h1>
+      <figure id="artHero" class="mt-8 lg:mt-10">
+        <img id="artImg" alt="" width="1280" height="720" decoding="async" class="aspect-[16/9] w-full bg-surface-3 object-cover">
+      </figure>
+      <div id="artBody" class="prose-news mt-10"></div>
+      <section id="artGallery" class="mt-14" aria-labelledby="galTitle" hidden>
+        <h2 id="galTitle" class="font-serif text-h3 font-medium" data-i18n="galTitle">Fotogalereya</h2>
+        <ul class="gallery mt-6"></ul>
+      </section>
+      <p class="mt-12 border-t border-line pt-6">
+        <a href="news.html" id="artBack" class="link-arrow"><svg class="rotate-180" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg><span data-i18n="newsAll">Barcha yangiliklar</span></a>
+      </p>
+    </article>
+  </div>
+  <section id="artRelated" class="bg-surface-2 py-16 lg:py-20" aria-labelledby="relTitle" hidden>
+    <div class="container">
+      <h2 id="relTitle" class="font-serif text-h3 font-medium" data-i18n="relTitle">Boshqa yangiliklar</h2>
+      <div class="news-grid mt-8"></div>
+    </div>
+  </section>
+</div>
+
+<template id="newsCardTpl"><!--NEWSTPL--></template>
+</main>
