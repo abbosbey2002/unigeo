@@ -7,8 +7,8 @@ module.exports = {
   theme: {
     container: {
       center: true,
-      padding: { DEFAULT: '1rem', sm: '1.5rem', lg: '2.5rem' },
-      screens: { '2xl': '1320px' },
+      padding: { DEFAULT: '1rem', sm: '1.5rem', lg: '2rem', xl: '2.5rem' },
+      screens: { '2xl': '1480px' },
     },
     extend: {
       colors: {
@@ -34,12 +34,12 @@ module.exports = {
         sans: ['"Golos Text"', '-apple-system', '"Segoe UI"', 'Roboto', 'Arial', 'sans-serif'],
       },
       fontSize: {
-        eyebrow: ['0.8125rem', { lineHeight: '1.4', fontWeight: '600', letterSpacing: '0.08em' }],
-        lead: ['clamp(1.0625rem, 1rem + .35vw, 1.25rem)', { lineHeight: '1.65' }],
-        h3: ['clamp(1.1875rem, 1.05rem + .4vw, 1.375rem)', { lineHeight: '1.3' }],
-        h2: ['clamp(1.875rem, 1.4rem + 1.8vw, 2.75rem)', { lineHeight: '1.12', letterSpacing: '-0.015em' }],
-        h1: ['clamp(2.25rem, 1.65rem + 2.6vw, 3.75rem)', { lineHeight: '1.08', letterSpacing: '-0.022em' }],
-        stat: ['clamp(2.25rem, 1.75rem + 2vw, 3.25rem)', { lineHeight: '1.05', letterSpacing: '-0.02em' }],
+        eyebrow: ['0.875rem', { lineHeight: '1.4', fontWeight: '600', letterSpacing: '0.07em' }],
+        lead: ['clamp(1.125rem, 1.05rem + .45vw, 1.35rem)', { lineHeight: '1.65' }],
+        h3: ['clamp(1.25rem, 1.12rem + .45vw, 1.5rem)', { lineHeight: '1.28' }],
+        h2: ['clamp(2rem, 1.45rem + 1.9vw, 2.875rem)', { lineHeight: '1.12', letterSpacing: '-0.015em' }],
+        h1: ['clamp(2.375rem, 1.75rem + 2.6vw, 3.875rem)', { lineHeight: '1.08', letterSpacing: '-0.022em' }],
+        stat: ['clamp(2.375rem, 1.85rem + 2vw, 3.375rem)', { lineHeight: '1.05', letterSpacing: '-0.02em' }],
       },
       maxWidth: { prose: '65ch' },
     },

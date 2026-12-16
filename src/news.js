@@ -10,8 +10,8 @@
   const LIST = '/api/main/news/';
   const TIMEOUT_MS = 12000;
   const CAT_NEWS = 2, CAT_ANN = 1;          // news-categories: 2 = Yangilik, 1 = Elon
-  const HOME_PAGE = 8, HOME_MAX_PAGES = 3;  // fetch 8 so filtering empty-title CMS items still yields 1 + 4 editorial cards; "Load more" up to 3 pages
-  const HOME_SHOW = 5;
+  const HOME_PAGE = 10, HOME_MAX_PAGES = 3; // 1 + 2 + 4 = 7 bento karta + bo'sh CMS sarlavhalarini filtrlash uchun zaxira
+  const HOME_SHOW = 7;
   const PAGE = 12, AUTO_PAGES = 5;          // news.html: 5 sahifa avtomatik, keyin tugma (footer'ga yetish uchun)
 
   const $ = (s, r = document) => r.querySelector(s);
@@ -234,13 +234,23 @@
       feat.className = 'news-skel news-card--feature';
       feat.setAttribute('aria-hidden', 'true');
       frag.appendChild(feat);
+      const mid = document.createElement('div');
+      mid.className = 'news-mid-col';
+      mid.setAttribute('aria-hidden', 'true');
+      for (let i = 1; i < Math.min(3, n); i += 1) {
+        const s = document.createElement('div');
+        s.className = 'news-skel';
+        s.style.minHeight = '11rem';
+        mid.appendChild(s);
+      }
+      frag.appendChild(mid);
       const col = document.createElement('div');
       col.className = 'news-secondary-col gap-3 border-t-0';
       col.setAttribute('aria-hidden', 'true');
-      for (let i = 1; i < n; i += 1) {
+      for (let i = 3; i < n; i += 1) {
         const s = document.createElement('div');
         s.className = 'news-skel';
-        s.style.minHeight = '6.25rem';
+        s.style.minHeight = '5.5rem';
         col.appendChild(s);
       }
       frag.appendChild(col);
@@ -372,9 +382,15 @@
           const shown = feed.items.slice(0, HOME_SHOW);
           panel.appendChild(makeCard(shown[0], true));
           if (shown.length > 1) {
+            const mid = document.createElement('div');
+            mid.className = 'news-mid-col';
+            shown.slice(1, 3).forEach((it) => mid.appendChild(makeCard(it, false)));
+            panel.appendChild(mid);
+          }
+          if (shown.length > 3) {
             const col = document.createElement('div');
             col.className = 'news-secondary-col';
-            shown.slice(1).forEach((it) => col.appendChild(makeCard(it, false)));
+            shown.slice(3).forEach((it) => col.appendChild(makeCard(it, false)));
             panel.appendChild(col);
           }
           if (feed.page > 1 && feed.items.length > HOME_SHOW) {

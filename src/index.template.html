@@ -37,20 +37,40 @@
   <symbol id="i-flask" viewBox="0 0 24 24"><path d="M10 2v7.527a2 2 0 0 1-.211.896L4.72 20.55a1 1 0 0 0 .9 1.45h12.76a1 1 0 0 0 .9-1.45l-5.069-10.127A2 2 0 0 1 14 9.527V2"/><path d="M8.5 2h7"/><path d="M7 16h10"/></symbol>
   <symbol id="i-book" viewBox="0 0 24 24"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></symbol>
+  <symbol id="i-tg" viewBox="0 0 24 24"><path d="m21.5 3.5-19 7.3 5.3 2 2 6.2 3.1-3.1 4.9 3.6 3.7-16z"/><path d="M8 12.8 18 6.5"/></symbol>
+  <symbol id="i-ig" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="0.8" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-yt" viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9.5 5 2.5-5 2.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-fb" viewBox="0 0 24 24"><path d="M15 3h-3a4 4 0 0 0-4 4v3H5v4h3v7h4v-7h3l1-4h-4V7a1 1 0 0 1 1-1h2z"/></symbol>
 </svg>
 
 <a href="#main" class="sr-only z-[70] bg-brand px-5 py-3 font-semibold text-brand-on focus:not-sr-only focus:fixed focus:left-4 focus:top-4" data-i18n="skip">Asosiy kontentga o‘tish</a>
 
-<!-- ======== TOP UTILITY BAR (Slim) ======== -->
-<div class="on-deep no-print relative z-50 bg-deep text-[11px] text-deep-muted min-[360px]:text-xs sm:text-sm">
+<!-- ======== TOP UTILITY BAR (Slim, NewUU contact + portal links) ======== -->
+<div class="on-deep no-print relative z-50 bg-deep text-xs text-deep-muted min-[360px]:text-[0.8125rem] sm:text-[0.9375rem]">
   <div class="container flex min-h-[40px] items-center justify-between gap-2">
-    <nav aria-label="Ichki tizimlar" data-i18n-aria="utilNav" class="flex min-w-0 items-center gap-2.5 sm:gap-5">
-      <a href="/hemis" class="inline-flex min-h-[38px] items-center whitespace-nowrap font-medium text-deep-fg/95 transition-colors hover:text-deep-acc" data-i18n="uHemis">HEMIS</a>
-      <a href="/elektron-kutubxona" class="inline-flex min-h-[38px] items-center whitespace-nowrap font-medium text-deep-fg/95 transition-colors hover:text-deep-acc" data-i18n="uLib">E-Kutubxona</a>
-      <a href="https://murojaat.unigeo.uz/" target="_blank" rel="noopener noreferrer" class="hidden min-h-[38px] items-center whitespace-nowrap font-medium text-deep-fg/95 transition-colors hover:text-deep-acc sm:inline-flex" data-i18n="uReception">Virtual qabulxona</a>
-    </nav>
+    <div class="flex min-w-0 items-center gap-3 lg:gap-5">
+      <nav aria-label="Ichki tizimlar" data-i18n-aria="utilNav" class="flex min-w-0 items-center gap-2.5 sm:gap-4">
+        <a href="/hemis" class="inline-flex min-h-[38px] items-center whitespace-nowrap font-medium text-deep-fg/95 transition-colors hover:text-deep-acc" data-i18n="uHemis">HEMIS</a>
+        <a href="https://lms.unigeo.uz/" target="_blank" rel="noopener noreferrer" class="inline-flex min-h-[38px] items-center whitespace-nowrap font-medium text-deep-fg/95 transition-colors hover:text-deep-acc" data-i18n="uLms">LMS</a>
+        <a href="/elektron-kutubxona" class="inline-flex min-h-[38px] items-center whitespace-nowrap font-medium text-deep-fg/95 transition-colors hover:text-deep-acc" data-i18n="uLib">E-Kutubxona</a>
+        <a href="https://vacancy.unigeo.uz/" target="_blank" rel="noopener noreferrer" class="hidden min-h-[38px] items-center whitespace-nowrap font-medium text-deep-fg/95 transition-colors hover:text-deep-acc lg:inline-flex" data-i18n="nStuVacancy">Vakansiyalar</a>
+        <a href="https://murojaat.unigeo.uz/" target="_blank" rel="noopener noreferrer" class="hidden min-h-[38px] items-center whitespace-nowrap font-medium text-deep-fg/95 transition-colors hover:text-deep-acc sm:inline-flex" data-i18n="uReception">Virtual qabulxona</a>
+      </nav>
+      <span class="hidden h-3.5 w-px bg-deep-line 2xl:block" aria-hidden="true"></span>
+      <div class="hidden items-center gap-4 text-sm text-deep-muted 2xl:flex">
+        <a href="tel:+998712090860" class="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-deep-fg"><svg class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><use href="#i-phone"/></svg>+998 71 209 08 60</a>
+        <a href="mailto:info@unigeo.uz" class="inline-flex items-center gap-1.5 whitespace-nowrap hover:text-deep-fg"><svg class="h-3.5 w-3.5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><use href="#i-mail"/></svg>info@unigeo.uz</a>
+      </div>
+    </div>
 
-    <div class="flex shrink-0 items-center gap-1 sm:gap-3">
+    <div class="flex shrink-0 items-center gap-1 sm:gap-2.5">
+      <div role="group" aria-label="Ijtimoiy tarmoqlar" data-i18n-aria="socLabel" class="hidden items-center gap-0.5 md:flex">
+        <a href="https://t.me/gfu_rasmiy_kanali" target="_blank" rel="noopener noreferrer" aria-label="Telegram" data-i18n-aria="socTg" class="inline-flex h-8 w-8 items-center justify-center rounded text-deep-muted transition-colors hover:bg-deep-2 hover:text-deep-acc"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-tg"/></svg></a>
+        <a href="https://www.instagram.com/geologiya_fanlari_universitet/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-i18n-aria="socIg" class="inline-flex h-8 w-8 items-center justify-center rounded text-deep-muted transition-colors hover:bg-deep-2 hover:text-deep-acc"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-ig"/></svg></a>
+        <a href="https://www.youtube.com/channel/UCHbNGfH1JzavP51xMmNN_eQ" target="_blank" rel="noopener noreferrer" aria-label="YouTube" data-i18n-aria="socYt" class="inline-flex h-8 w-8 items-center justify-center rounded text-deep-muted transition-colors hover:bg-deep-2 hover:text-deep-acc"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-yt"/></svg></a>
+        <a href="https://www.facebook.com/geoscience.official" target="_blank" rel="noopener noreferrer" aria-label="Facebook" data-i18n-aria="socFb" class="inline-flex h-8 w-8 items-center justify-center rounded text-deep-muted transition-colors hover:bg-deep-2 hover:text-deep-acc"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-fb"/></svg></a>
+      </div>
+      <span class="hidden h-4 w-px bg-deep-line md:block" aria-hidden="true"></span>
       <div class="relative">
         <button type="button" id="a11yToggle" aria-expanded="false" aria-controls="a11yPanel" aria-label="Maxsus imkoniyatlar" data-i18n-aria="a11y" class="inline-flex min-h-[38px] items-center gap-1.5 rounded px-1.5 text-deep-fg/95 transition-colors hover:bg-deep-2 hover:text-deep-fg sm:px-2">
           <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-eye"/></svg>
@@ -85,25 +105,29 @@
   </div>
 </div>
 
-<!-- ======== MAIN HEADER (white, sticky with backdrop blur, crisp border) ======== -->
-<header class="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur" id="siteHeader">
-  <div class="container flex min-h-[70px] items-center justify-between gap-2 sm:min-h-[76px] sm:gap-5">
+<!-- ======== MAIN HEADER (glassy over full hero at y=0, solid crisp white sticky on scroll) ======== -->
+<header class="sticky top-0 z-40 border-b border-line bg-surface/95 backdrop-blur-md" id="siteHeader" data-over-hero="true">
+  <div class="container flex min-h-[70px] items-center justify-between gap-2 sm:min-h-[76px] sm:gap-3 xl:gap-2.5 2xl:gap-5">
     <a href="index.html" class="flex min-w-0 flex-1 items-center gap-2 sm:gap-3 xl:flex-initial xl:shrink-0" aria-label="Geologiya fanlari universiteti — bosh sahifa" data-i18n-aria="logoLabel">
-      <img src="assets/logo.png" alt="" width="48" height="51" class="h-10 w-auto shrink-0 sm:h-12">
-      <span class="block min-w-0 font-serif text-[0.9375rem] font-medium leading-tight text-fg sm:max-w-[14.5rem] sm:text-lg" data-i18n="uniName">Geologiya fanlari universiteti</span>
+      <img src="assets/logo.png" alt="" width="48" height="51" class="header-logo-ring h-10 w-auto shrink-0 transition-colors sm:h-12">
+      <span class="header-brand-text block min-w-0 font-serif text-base font-medium leading-tight text-fg transition-colors sm:max-w-[14.5rem] sm:text-lg xl:max-w-[11.75rem] xl:text-[0.95rem] 2xl:max-w-[14.5rem] 2xl:text-lg" data-i18n="uniName">Geologiya fanlari universiteti</span>
     </a>
 
     <nav aria-label="Asosiy menyu" data-i18n-aria="mainNav" class="hidden xl:block">
       <ul class="flex items-center gap-0.5" id="desktopNav">
         <!--NAV-->
-        <li><a href="news.html" class="inline-flex min-h-[48px] items-center whitespace-nowrap rounded-md px-3 py-2 text-[0.9375rem] font-medium text-fg transition-colors hover:bg-surface-2 hover:text-brand" data-i18n="navNews">Yangiliklar</a></li>
+        <li><a href="news.html" class="nav-plain-link inline-flex min-h-[46px] items-center whitespace-nowrap rounded-md px-2 py-2 text-[0.9375rem] font-medium text-fg transition-colors hover:bg-surface-2 hover:text-brand 2xl:px-3 2xl:text-base" data-i18n="navNews">Yangiliklar</a></li>
       </ul>
     </nav>
 
-    <div class="flex shrink-0 items-center gap-1 sm:gap-1.5">
+    <div class="flex shrink-0 items-center gap-1.5 sm:gap-2">
       <button type="button" id="headerSearchToggle" aria-expanded="false" aria-controls="headerSearchBar" aria-label="Qidiruvni ochish" data-i18n-aria="search" class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-transparent text-fg-2 transition-colors hover:border-line hover:bg-surface-2 hover:text-brand sm:h-11 sm:w-11">
         <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-search"/></svg>
       </button>
+      <a href="/talim_yonalishlari" class="header-cta hidden items-center gap-1.5 whitespace-nowrap rounded-full bg-brand px-4 py-2 text-xs font-semibold text-brand-on shadow-sm transition-colors duration-150 hover:bg-brand-2 md:inline-flex 2xl:px-5 2xl:text-sm">
+        <span data-i18n="ctaApply">Qabul 2026</span>
+        <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
       <noscript><a href="/sayt_xaritasi" class="btn-outline text-sm">Sayt xaritasi</a></noscript>
       <button type="button" id="menuOpen" class="inline-flex h-10 w-10 items-center justify-center rounded-md text-fg hover:bg-surface-2 sm:h-11 sm:w-11 xl:hidden" aria-label="Menyuni ochish" data-i18n-aria="menuOpen" aria-controls="mobileMenu" aria-expanded="false">
         <svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><use href="#i-menu"/></svg>
@@ -111,19 +135,37 @@
     </div>
   </div>
 
-  <!-- Expandable Header Search Bar -->
-  <div id="headerSearchBar" class="hidden border-t border-line bg-surface-2/95">
-    <div class="container py-3">
-      <form id="headerSearchForm" action="index.html#dasturlar" method="get" role="search" class="mx-auto flex max-w-3xl items-center gap-1.5 sm:gap-2">
-        <label for="headerSearchInput" class="sr-only" data-i18n="findLabel">Yo‘nalish yoki fan nomi</label>
-        <input id="headerSearchInput" name="q" type="search" autocomplete="off" placeholder="Ta’lim yo‘nalishi yoki so‘z bo‘yicha qidirish…" data-i18n-ph="headerSearchPh" class="min-h-[44px] min-w-0 flex-1 rounded-md border border-line-strong bg-surface px-3 text-sm text-fg placeholder:text-fg-3 focus:border-brand focus:outline-none sm:min-h-[46px] sm:px-4 sm:text-base">
-        <button type="submit" class="btn-primary min-h-[44px] px-3.5 sm:min-h-[46px] sm:px-5" data-i18n="findBtn">Qidirish</button>
-        <button type="button" id="headerSearchClose" class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-fg-3 hover:bg-surface-3 hover:text-fg sm:h-11 sm:w-11" aria-label="Qidiruvni yopish" data-i18n-aria="searchClose">
-          <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><use href="#i-x"/></svg>
-        </button>
-      </form>
+  <!-- Expandable Header Search Bar with Live Results & Quick Chips -->
+  <div id="headerSearchBar" class="hidden border-t border-line bg-surface text-fg shadow-xl">
+    <div class="container py-3.5 sm:py-4">
+      <div class="mx-auto max-w-3xl">
+        <form id="headerSearchForm" action="index.html#dasturlar" method="get" role="search" class="flex items-center gap-1.5 sm:gap-2">
+          <label for="headerSearchInput" class="sr-only" data-i18n="findLabel">Yo‘nalish yoki fan nomi</label>
+          <div class="relative flex min-w-0 flex-1 items-center">
+            <svg class="pointer-events-none absolute left-3 h-4 w-4 shrink-0 text-fg-3 sm:left-3.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-search"/></svg>
+            <input id="headerSearchInput" name="q" type="search" autocomplete="off" placeholder="Ta’lim yo‘nalishi yoki so‘z bo‘yicha qidirish…" data-i18n-ph="headerSearchPh" class="min-h-[44px] w-full min-w-0 rounded-xl border border-line-strong bg-surface-2 pl-9 pr-3 text-sm text-fg placeholder:text-fg-3 focus:border-brand focus:bg-surface focus:outline-none sm:min-h-[46px] sm:pl-10 sm:pr-4 sm:text-base">
+          </div>
+          <button type="submit" class="btn-primary min-h-[44px] rounded-xl px-3 text-xs sm:min-h-[46px] sm:px-5 sm:text-sm" data-i18n="findBtn">Qidirish</button>
+          <button type="button" id="headerSearchClose" class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-line text-fg-2 transition-colors hover:border-line-strong hover:bg-surface-2 hover:text-fg" aria-label="Qidiruvni yopish" data-i18n-aria="searchClose">
+            <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><use href="#i-x"/></svg>
+          </button>
+        </form>
+
+        <div id="headerSearchQuick" class="mt-2.5 flex flex-wrap items-center gap-1.5">
+          <span class="mr-1 text-xs font-medium text-fg-3" data-i18n="searchQuickLabel">Tezkor:</span>
+          <button type="button" class="search-chip" data-search-chip data-i18n="sqGeo">Geologiya</button>
+          <button type="button" class="search-chip" data-search-chip data-i18n="sqOil">Neft-gaz</button>
+          <button type="button" class="search-chip" data-search-chip data-i18n="sqBach">Bakalavriat</button>
+          <button type="button" class="search-chip" data-search-chip data-i18n="sqLab">Laboratoriya</button>
+          <button type="button" class="search-chip" data-search-chip data-i18n="sqHemis">HEMIS</button>
+          <button type="button" class="search-chip" data-search-chip data-i18n="sqField">Oqsoqota</button>
+        </div>
+
+        <div id="headerSearchResults" role="region" aria-live="polite" class="mt-3 hidden max-h-[55vh] overflow-y-auto rounded-xl border border-line bg-surface-2 p-1.5"></div>
+      </div>
     </div>
   </div>
+  <div id="scrollProgress" class="pointer-events-none absolute inset-x-0 bottom-0 h-[2px] origin-left bg-gradient-to-r from-[#E2B45A] via-[#166344] to-[#0E4A33]" aria-hidden="true"></div>
 </header>
 
 <!-- Mobile Navigation Drawer -->
@@ -142,8 +184,15 @@
       <a href="news.html" class="flex min-h-[52px] items-center px-3 font-semibold text-fg hover:text-brand" data-i18n="navNews">Yangiliklar</a>
       <div class="mt-4 border-t border-line pt-3">
         <a href="/hemis" class="flex min-h-[46px] items-center px-3 text-sm font-medium text-fg-2 hover:text-brand" data-i18n="uHemis">HEMIS</a>
+        <a href="https://lms.unigeo.uz/" target="_blank" rel="noopener noreferrer" class="flex min-h-[46px] items-center px-3 text-sm font-medium text-fg-2 hover:text-brand" data-i18n="uLms">LMS</a>
         <a href="/elektron-kutubxona" class="flex min-h-[46px] items-center px-3 text-sm font-medium text-fg-2 hover:text-brand" data-i18n="uLib">E-Kutubxona</a>
         <a href="https://murojaat.unigeo.uz/" target="_blank" rel="noopener noreferrer" class="flex min-h-[46px] items-center px-3 text-sm font-medium text-fg-2 hover:text-brand" data-i18n="uReception">Virtual qabulxona</a>
+      </div>
+      <div class="mt-3 flex items-center gap-2 border-t border-line px-3 pt-4" role="group" aria-label="Ijtimoiy tarmoqlar" data-i18n-aria="socLabel">
+        <a href="https://t.me/gfu_rasmiy_kanali" target="_blank" rel="noopener noreferrer" aria-label="Telegram" data-i18n-aria="socTg" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line text-fg-2 hover:border-brand hover:bg-brand-soft hover:text-brand"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-tg"/></svg></a>
+        <a href="https://www.instagram.com/geologiya_fanlari_universitet/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-i18n-aria="socIg" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line text-fg-2 hover:border-brand hover:bg-brand-soft hover:text-brand"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-ig"/></svg></a>
+        <a href="https://www.youtube.com/channel/UCHbNGfH1JzavP51xMmNN_eQ" target="_blank" rel="noopener noreferrer" aria-label="YouTube" data-i18n-aria="socYt" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line text-fg-2 hover:border-brand hover:bg-brand-soft hover:text-brand"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-yt"/></svg></a>
+        <a href="https://www.facebook.com/geoscience.official" target="_blank" rel="noopener noreferrer" aria-label="Facebook" data-i18n-aria="socFb" class="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-line text-fg-2 hover:border-brand hover:bg-brand-soft hover:text-brand"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-fb"/></svg></a>
       </div>
     </nav>
     <a href="tel:+998712090860" class="flex min-h-[56px] items-center gap-2 border-t border-line px-5 font-semibold text-brand">
@@ -153,7 +202,7 @@
 
 <main id="main">
 
-<!-- ================= 1. HERO: unimelb-inspired full-bleed editorial banner with controlled left gradient ================= -->
+<!-- ================= 1. HERO: NewUU-inspired 2-col layout (left headline/CTA + right 4 quick-access cards) ================= -->
 <section id="hero" class="hero-banner on-deep" aria-labelledby="hero-title">
   <img
     src="assets/photos/campus-1600.jpg"
@@ -166,71 +215,148 @@
     decoding="async"
     class="hero-bg">
   <div class="hero-scrim" aria-hidden="true"></div>
+  <div class="parallax-bg geo-contours z-[1]" data-parallax="-48" aria-hidden="true"></div>
 
-  <div class="relative z-10 mx-auto w-full max-w-[1280px] px-4 py-14 sm:px-6 sm:py-20 lg:px-10 lg:py-28">
-    <div class="max-w-[40rem]">
-      <p class="inline-flex items-center rounded-full border border-deep-acc/45 bg-deep-3/75 px-3.5 py-1.5 text-xs font-medium leading-snug tracking-wide text-deep-acc sm:text-[0.8125rem]" data-i18n="heroTag">Geologiya fanlari universiteti</p>
-      <h1 id="hero-title" class="mt-5 font-serif text-h1 font-medium text-white">
-        <span class="block" data-i18n="heroL1">Yer qa’ri sirlaridan —</span>
-        <span class="block italic text-deep-acc" data-i18n="heroL2">kelajak texnologiyalari sari</span>
-      </h1>
-      <p class="mt-5 max-w-[36rem] text-lead text-white/90" data-i18n="heroLead">Fundamental ilm-fan, 5 ta yetakchi ilmiy-tadqiqot instituti va tog‘ ekspeditsiyalarini birlashtirib, yangi avlod geologlarini tayyorlaymiz.</p>
-      <div class="mt-8 flex flex-wrap items-center gap-3">
-        <a href="/talim_yonalishlari" class="hero-pill-primary">
-          <span data-i18n="heroCta1">Abituriyentlar — Qabul</span>
-          <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg>
-        </a>
-        <a href="#ilm-fan" class="hero-pill-secondary" data-i18n="heroCta2">Ilmiy markazlar</a>
-        <a href="#dasturlar" class="hero-pill-secondary" data-i18n="heroCta3">Ta’lim dasturlari</a>
+  <!-- Signature architectural double-framed emblem watermark centered in the sky -->
+  <div class="pointer-events-none absolute inset-x-0 top-1/2 z-[2] hidden -translate-y-[62%] justify-center sm:flex" aria-hidden="true">
+    <div class="hero-emblem parallax-frame" data-parallax="-32">
+      <div class="hero-emblem-outer"></div>
+      <div class="hero-emblem-inner"></div>
+    </div>
+  </div>
+
+  <div class="container relative z-10 w-full pb-14 pt-36 sm:pb-20 sm:pt-44 lg:pb-24 lg:pt-52">
+    <div class="grid items-end gap-6 lg:grid-cols-12 lg:gap-12">
+      <div class="lg:col-span-7">
+        <p class="hero-stagger inline-flex items-center gap-2 rounded-full border border-white/25 bg-deep-3/55 px-4 py-1.5 text-xs font-semibold tracking-wider text-deep-acc backdrop-blur-md sm:text-sm" style="--stagger:0">
+          <span class="h-1.5 w-1.5 rounded-full bg-deep-acc" aria-hidden="true"></span>
+          <span data-i18n="heroTag">Geologiya fanlari universiteti</span>
+        </p>
+        <h1 id="hero-title" class="hero-stagger mt-4 font-serif text-[clamp(2.25rem,5.2vw,4.35rem)] font-medium leading-[1.03] tracking-tight text-white" style="--stagger:1">
+          <span class="block" data-i18n="heroL1">Yer qa’ri sirlaridan —</span>
+          <span class="block italic text-deep-acc" data-i18n="heroL2">kelajak texnologiyalari sari</span>
+        </h1>
+      </div>
+
+      <div class="hero-stagger lg:col-span-5 lg:pb-1.5" style="--stagger:2">
+        <p class="max-w-md text-[1rem] leading-relaxed text-white/90 sm:text-[1.09375rem]" data-i18n="heroLead">Fundamental ilm-fan, 5 ta yetakchi ilmiy-tadqiqot instituti va tog‘ ekspeditsiyalarini birlashtirib, yangi avlod geologlarini tayyorlaymiz.</p>
+        <div class="mt-5 flex flex-wrap items-center gap-3.5">
+          <a href="#dasturlar" class="hero-pill-primary">
+            <span data-i18n="heroCtaProgs">Ta’lim yo‘nalishlari</span>
+            <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+          <a href="/talim_yonalishlari" class="hero-pill-secondary" data-i18n="heroCtaAdm">Qabul komissiyasi</a>
+        </div>
+      </div>
+    </div>
+    <a href="#manifesto" class="hero-scroll-cue absolute bottom-10 left-1/2 hidden -translate-x-1/2 items-center justify-center rounded-full border border-white/25 bg-deep-3/50 p-2 text-white/80 backdrop-blur-sm transition-colors hover:border-deep-acc hover:text-deep-acc lg:inline-flex" aria-hidden="true" tabindex="-1">
+      <svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><use href="#i-chev"/></svg>
+    </a>
+  </div>
+</section>
+
+<!-- ================= 2. INSTITUTIONAL MANIFESTO (EDITORIAL LIGHT STATEMENT) ================= -->
+<section id="manifesto" class="relative overflow-hidden border-b border-line bg-surface py-16 sm:py-24 lg:py-28">
+  <div class="parallax-bg geo-contours-light opacity-65" data-parallax="58" aria-hidden="true"></div>
+  <div class="container relative z-10">
+    <div class="grid items-center gap-10 lg:grid-cols-12 lg:gap-16">
+      <div class="lg:col-span-6" data-reveal>
+        <p class="inline-flex items-center gap-3 text-xs font-semibold uppercase tracking-[0.2em] text-ochre sm:text-sm">
+          <span class="h-px w-8 bg-ochre" aria-hidden="true"></span>
+          <span data-i18n="visEyebrow">Kelajak geologiyasi</span>
+        </p>
+        <blockquote class="mt-5 border-l-4 border-ochre pl-5 font-serif text-[1.5rem] font-medium leading-[1.22] tracking-tight text-fg sm:pl-6 sm:text-[2rem] lg:text-[2.25rem]" data-i18n="visQuote">«Ilm-fan, raqamli texnologiyalar va dala ekspeditsiyalari uyg‘unligi — O‘zbekiston mineral-xomashyo salohiyatining poydevoridir.»</blockquote>
+        <p class="mt-6 max-w-xl text-[1rem] leading-relaxed text-fg-2 sm:text-[1.0625rem]" data-i18n="visSub">Tog‘-kon sanoati va geologiya vazirligi huzuridagi ilmiy-ta’lim klasteri</p>
+        <div class="mt-8">
+          <a href="#ilm-fan" class="group inline-flex min-h-[46px] items-center gap-2.5 rounded-full bg-brand px-6 py-3 text-[0.9375rem] font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-deep hover:shadow-md">
+            <span data-i18n="visCta">Ilmiy salohiyat</span>
+            <svg class="h-4 w-4 shrink-0 transition-transform duration-200 group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
+      </div>
+
+      <div class="lg:col-span-6" data-reveal style="--stagger:1">
+        <div class="manifesto-gallery relative">
+          <div class="manifesto-plate aspect-[16/11] w-full overflow-hidden rounded-2xl border border-line bg-surface-3 shadow-xl">
+            <div class="parallax-frame h-full w-full" data-parallax="-20">
+              <img src="assets/photos/field-1280.jpg" srcset="assets/photos/field-800.jpg 800w, assets/photos/field-1280.jpg 1280w" sizes="(min-width: 1024px) 48vw, 100vw" alt="" width="1280" height="853" loading="lazy" decoding="async" class="h-full w-full object-cover">
+            </div>
+          </div>
+          <div class="manifesto-inset relative z-10 -mt-10 ml-auto mr-3 aspect-[4/3] w-[58%] overflow-hidden rounded-xl border-4 border-surface bg-deep shadow-2xl sm:-mt-16 sm:mr-6 sm:w-[46%]">
+            <div class="parallax-frame h-full w-full" data-parallax="24">
+              <img src="assets/photos/lab-1600.jpg" srcset="assets/photos/lab-800.jpg 800w, assets/photos/lab-1600.jpg 1600w" sizes="(min-width: 1024px) 24vw, 58vw" alt="Geologiya fanlari universiteti ilmiy laboratoriyasi" data-i18n-alt="visImgAlt" width="1600" height="1067" loading="lazy" decoding="async" class="h-full w-full object-cover">
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ================= 2. TARGET AUDIENCE GATEWAY: 4 equal-priority cards ================= -->
-<section id="auditoriya" class="border-b border-line bg-surface-2 py-14 lg:py-20" aria-labelledby="aud-title">
-  <div class="container">
-    <div class="max-w-2xl">
-      <p class="eyebrow" data-i18n="audEyebrow">Maqsadli yo‘nalishlar</p>
-      <h2 id="aud-title" class="h-section mt-3" data-i18n="audTitle">O‘zingizga kerakli bo‘limni tanlang</h2>
+<!-- ================= 2b. EQUAL-PRIORITY AUDIENCE GATEWAY (DARK ARCHITECTURAL ROWS) ================= -->
+<section id="auditoriya" class="aud-showcase relative overflow-hidden border-b border-white/10 py-14 text-white sm:py-20 lg:py-24" aria-labelledby="aud-title">
+  <div class="parallax-bg opacity-25" data-parallax="78" aria-hidden="true">
+    <img src="assets/photos/campus-1600.jpg" srcset="assets/photos/campus-800.jpg 800w, assets/photos/campus-1600.jpg 1600w" sizes="100vw" alt="" loading="lazy" decoding="async" class="h-full w-full object-cover object-center grayscale contrast-125">
+  </div>
+  <div class="aud-backdrop-scrim pointer-events-none absolute inset-0" aria-hidden="true"></div>
+  <div class="parallax-bg geo-contours-dark opacity-30" data-parallax="-32" aria-hidden="true"></div>
+  <div class="container relative z-10">
+    <div class="grid items-end gap-5 lg:grid-cols-12">
+      <div class="lg:col-span-7">
+        <p class="text-xs font-semibold uppercase tracking-[0.2em] text-deep-acc sm:text-sm" data-i18n="audEyebrow">Maqsadli yo‘nalishlar</p>
+        <h2 id="aud-title" class="mt-3 font-serif text-[2rem] font-medium leading-[1.1] tracking-tight text-white sm:text-[2.625rem] lg:text-[3rem]">
+          <span data-i18n="audTitle1">O‘zingizga kerakli</span>
+          <br class="hidden sm:block">
+          <span class="text-deep-acc" data-i18n="audTitle2">bo‘limni tanlang</span>
+        </h2>
+      </div>
+      <div class="lg:col-span-5 lg:pb-1">
+        <p class="max-w-md text-[0.96875rem] leading-relaxed text-white/75 sm:text-base lg:ml-auto" data-i18n="audLead">Abituriyentlar, tadqiqotchilar, talabalar va xalqaro hamkorlar uchun universitetning barcha xizmatlari yagona ekotizimda.</p>
+      </div>
     </div>
-    <div class="mt-9 grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
+    <div class="mt-10 divide-y divide-white/15 border-y border-white/15 lg:mt-12">
       <!--AUDIENCE-->
     </div>
   </div>
 </section>
 
-<!-- ================= 3. ACADEMIC PROGRAMS & RESEARCH SHOWCASE (max 4 cards per tab) ================= -->
-<section id="dasturlar" class="border-b border-line bg-surface py-14 lg:py-20" aria-labelledby="prog-title">
-  <span id="ilm-fan" class="sr-only" aria-hidden="true"></span>
-  <div class="container">
-    <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+<!-- ================= 3. ACADEMIC PROGRAMS: 4 DEGREE TABS ================= -->
+<section id="dasturlar" class="relative overflow-hidden border-b border-line bg-surface py-12 sm:py-16 lg:py-20" aria-labelledby="prog-title">
+  <div class="parallax-bg geo-contours-light opacity-55" data-parallax="-30" aria-hidden="true"></div>
+  <div class="container relative">
+    <div class="flex flex-col gap-5 lg:flex-row lg:items-end lg:justify-between">
       <div class="max-w-2xl">
         <p class="eyebrow" data-i18n="scEyebrow">Ta’lim va ilm-fan</p>
-        <h2 id="prog-title" class="h-section mt-3" data-i18n="scTitle">Kelajak kasblari va tadqiqot markazlari</h2>
-        <p class="mt-3 text-fg-2" data-i18n="scLead">Auditoriyadagi fundamental nazariyani tog‘-dala ekspeditsiyalari va ilg‘or laboratoriya tahlillari bilan bog‘lovchi tizim.</p>
+        <h2 id="prog-title" class="h-section mt-3">
+          <span class="text-fg" data-i18n="scTitle1">Kelajak kasblari va</span>
+          <span class="text-brand" data-i18n="scTitle2">ta’lim dasturlari</span>
+        </h2>
+        <p class="mt-3 text-base text-fg-2 sm:text-[1.0625rem]" data-i18n="scLead">Auditoriyadagi fundamental nazariyani tog‘-dala ekspeditsiyalari va ilg‘or laboratoriya tahlillari bilan bog‘lovchi tizim.</p>
       </div>
-      <div role="tablist" aria-label="Yo‘nalishlar va laboratoriyalar" data-i18n-aria="scTabsAria" id="showcaseTabs" class="flex max-w-full flex-wrap gap-1.5 rounded-lg border border-line bg-surface-2 p-1 sm:inline-flex sm:flex-nowrap">
-        <button type="button" role="tab" id="sc-tab-edu" data-sc-tab="edu" aria-controls="sc-panel-edu" aria-selected="true" class="min-h-[42px] whitespace-nowrap rounded-md px-4 py-2 text-sm font-semibold text-fg-2 transition-colors aria-selected:bg-brand aria-selected:text-brand-on" data-i18n="scTabEdu">Ta’lim yo‘nalishlari</button>
-        <button type="button" role="tab" id="sc-tab-sci" data-sc-tab="sci" aria-controls="sc-panel-sci" aria-selected="false" tabindex="-1" class="min-h-[42px] whitespace-nowrap rounded-md px-4 py-2 text-sm font-semibold text-fg-2 transition-colors aria-selected:bg-brand aria-selected:text-brand-on" data-i18n="scTabSci">Ilmiy laboratoriyalar va markazlar</button>
+      <div role="tablist" aria-label="Ta’lim bosqichlari" data-i18n-aria="scTabsAria" id="showcaseTabs" class="flex max-w-full flex-wrap gap-1.5 rounded-2xl border border-line bg-surface p-1 shadow-xs sm:inline-flex sm:rounded-full sm:flex-nowrap">
+        <button type="button" role="tab" id="sc-tab-bach" data-sc-tab="bach" aria-controls="sc-panel-bach" aria-selected="true" class="min-h-[44px] whitespace-nowrap rounded-full px-4 py-2 text-[0.9375rem] font-semibold text-fg-2 transition-colors aria-selected:bg-brand aria-selected:text-brand-on sm:text-base" data-i18n="nEduBach">Bakalavriat</button>
+        <button type="button" role="tab" id="sc-tab-mast" data-sc-tab="mast" aria-controls="sc-panel-mast" aria-selected="false" tabindex="-1" class="min-h-[44px] whitespace-nowrap rounded-full px-4 py-2 text-[0.9375rem] font-semibold text-fg-2 transition-colors aria-selected:bg-brand aria-selected:text-brand-on sm:text-base" data-i18n="nEduMast">Magistratura</button>
+        <button type="button" role="tab" id="sc-tab-phd" data-sc-tab="phd" aria-controls="sc-panel-phd" aria-selected="false" tabindex="-1" class="min-h-[44px] whitespace-nowrap rounded-full px-4 py-2 text-[0.9375rem] font-semibold text-fg-2 transition-colors aria-selected:bg-brand aria-selected:text-brand-on sm:text-base" data-i18n="footPhd">Doktorantura</button>
+        <button type="button" role="tab" id="sc-tab-joint" data-sc-tab="joint" aria-controls="sc-panel-joint" aria-selected="false" tabindex="-1" class="min-h-[44px] whitespace-nowrap rounded-full px-4 py-2 text-[0.9375rem] font-semibold text-fg-2 transition-colors aria-selected:bg-brand aria-selected:text-brand-on sm:text-base" data-i18n="nEduJoint">Qo‘shma dasturlar</button>
       </div>
     </div>
 
-    <div id="sc-panel-edu" role="tabpanel" aria-labelledby="sc-tab-edu" class="mt-8">
-      <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-        <!--SHOWCASE_EDU-->
-      </div>
+    <div id="sc-panel-bach" data-sc-panel="bach" role="tabpanel" aria-labelledby="sc-tab-bach" class="mt-8">
+      <div class="prog-plates"><!--PROGRAM_BACH--></div>
     </div>
-
-    <div id="sc-panel-sci" role="tabpanel" aria-labelledby="sc-tab-sci" class="mt-8" data-js-hidden>
-      <div class="grid gap-6 sm:grid-cols-2 xl:grid-cols-4">
-        <!--SHOWCASE_SCI-->
-      </div>
+    <div id="sc-panel-mast" data-sc-panel="mast" role="tabpanel" aria-labelledby="sc-tab-mast" class="mt-8" data-js-hidden>
+      <div class="prog-plates"><!--PROGRAM_MAST--></div>
+    </div>
+    <div id="sc-panel-phd" data-sc-panel="phd" role="tabpanel" aria-labelledby="sc-tab-phd" class="mt-8" data-js-hidden>
+      <div class="prog-plates"><!--PROGRAM_PHD--></div>
+    </div>
+    <div id="sc-panel-joint" data-sc-panel="joint" role="tabpanel" aria-labelledby="sc-tab-joint" class="mt-8" data-js-hidden>
+      <div class="prog-plates"><!--PROGRAM_JOINT--></div>
     </div>
 
     <div class="mt-10 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-7">
-      <p class="text-sm text-fg-3" data-i18n="scNote">11 ta bakalavriat, 6 ta magistratura, 5 ta qo‘shma dastur hamda 5 ta ilmiy-tadqiqot instituti.</p>
-      <a href="/talimdasturlari" class="btn-primary">
+      <p class="text-base text-fg-2" data-i18n="scNote">11 ta bakalavriat, 6 ta magistratura, 5 ta qo‘shma dastur hamda 5 ta ilmiy-tadqiqot instituti.</p>
+      <a href="/talimdasturlari" class="btn-primary rounded-full px-6 text-[0.9375rem] sm:text-base">
         <span data-i18n="scAllBtn">Barcha yo‘nalishlarni ko‘rish</span>
         <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg>
       </a>
@@ -238,19 +364,71 @@
   </div>
 </section>
 
-<!-- ================= 4. NEWS & EVENTS: unimelb editorial 12-col asymmetric grid ================= -->
-<section id="yangiliklar" class="border-b border-line bg-surface-2 py-14 lg:py-20" aria-labelledby="news-title" data-news="home">
-  <div class="container">
+<!-- ================= 4. RESEARCH INSTITUTES & LABORATORIES (PQ-4740 + Batafsil Modal) ================= -->
+<section id="ilm-fan" class="relative overflow-hidden border-b border-line bg-surface-2 py-12 sm:py-16 lg:py-20" aria-labelledby="inst-title">
+  <div class="parallax-bg geo-contours-light opacity-75" data-parallax="48" aria-hidden="true"></div>
+  <div class="container relative">
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-2xl">
+        <p class="eyebrow" data-i18n="instEyebrow">Ilmiy klaster</p>
+        <h2 id="inst-title" class="h-section mt-3">
+          <span class="text-fg" data-i18n="instTitle1">Ilmiy-tadqiqot institutlari</span>
+          <span class="text-brand" data-i18n="instTitle2">va laboratoriyalar</span>
+        </h2>
+      </div>
+      <p class="max-w-lg text-[0.96875rem] leading-relaxed text-fg-2 lg:text-[1.0625rem]" data-i18n="instLead">PQ-4740 qarori asosida universitet tarkibiga birlashtirilgan 5 ta davlat ilmiy-tadqiqot instituti, Geologiya muzeyi va markaziy laboratoriyalar.</p>
+    </div>
+    <div class="mt-8 grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+      <!--INSTITUTES-->
+    </div>
+  </div>
+</section>
+
+<!-- ================= 3B. CAMPUS LIFE & FIELD ARCHIVE PLATES ================= -->
+<section id="kampus" class="relative overflow-hidden border-b border-line bg-surface-2 py-12 sm:py-16 lg:py-20" aria-labelledby="campus-title">
+  <div class="parallax-bg geo-contours-light" data-parallax="64" aria-hidden="true"></div>
+  <div class="container relative">
+    <div class="flex flex-col gap-4 lg:flex-row lg:items-end lg:justify-between">
+      <div class="max-w-2xl">
+        <p class="eyebrow" data-i18n="campEyebrow">Kampus va ekspeditsiyalar</p>
+        <h2 id="campus-title" class="h-section mt-3">
+          <span class="text-fg" data-i18n="campTitle1">Zamonaviy kampus va</span>
+          <span class="text-brand" data-i18n="campTitle2">dala amaliyoti</span>
+        </h2>
+      </div>
+      <p class="max-w-lg text-[0.96875rem] leading-relaxed text-fg-2 lg:text-[1.0625rem]" data-i18n="campLead">Geologiya shaharchasidagi noyob mineralogiya muzeyi, zamonaviy laboratoriyalar va O‘zbekiston bo‘ylab ilmiy ekspeditsiyalar muhiti.</p>
+    </div>
+    <div class="mt-7 grid grid-cols-2 gap-3.5 sm:mt-9 sm:gap-6 lg:grid-cols-4">
+      <!--CAMPUS_ARCH-->
+    </div>
+  </div>
+</section>
+
+<!-- ================= 4. NEWS & EVENTS: NewUU-inspired 1+2+4 editorial bento grid ================= -->
+<section id="yangiliklar" class="relative overflow-hidden border-b border-line bg-surface py-14 lg:py-20" aria-labelledby="news-title" data-news="home">
+  <div class="parallax-bg geo-contours-light opacity-55" data-parallax="-32" aria-hidden="true"></div>
+  <!-- Subtle architectural/geological line accent -->
+  <svg class="parallax-svg pointer-events-none absolute -right-24 top-10 hidden h-80 w-80 text-brand/[0.06] lg:block" data-parallax="80" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="1.2" aria-hidden="true">
+    <polygon points="100,12 182,56 182,144 100,188 18,144 18,56"/>
+    <polygon points="100,36 160,68 160,132 100,164 40,132 40,68"/>
+    <line x1="100" y1="12" x2="100" y2="188"/>
+    <line x1="18" y1="56" x2="182" y2="144"/>
+    <line x1="182" y1="56" x2="18" y2="144"/>
+  </svg>
+  <div class="container relative">
     <div class="flex flex-col gap-5 border-b border-line pb-6 lg:flex-row lg:items-end lg:justify-between">
       <div>
         <p class="eyebrow" data-i18n="newsEyebrow">Matbuot xizmati</p>
-        <h2 id="news-title" class="h-section mt-3" data-i18n="newsTitle">Universitet yangiliklari va tadbirlari</h2>
+        <h2 id="news-title" class="h-section mt-3">
+          <span class="text-fg" data-i18n="newsTitle1">Universitet yangiliklari</span>
+          <span class="text-brand" data-i18n="newsTitle2">va tadbirlari</span>
+        </h2>
       </div>
       <div class="flex flex-wrap items-center justify-between gap-4 lg:justify-end">
-        <div role="tablist" id="newsTabs" aria-label="Yangiliklar bo‘limlari" data-i18n-aria="newsTabsLabel" class="inline-flex max-w-full gap-1 overflow-x-auto overflow-y-hidden rounded-full border border-line bg-surface p-1">
+        <div role="tablist" id="newsTabs" aria-label="Yangiliklar bo‘limlari" data-i18n-aria="newsTabsLabel" class="inline-flex max-w-full gap-1 overflow-x-auto overflow-y-hidden rounded-full border border-line bg-surface-2 p-1">
           <!--NEWSTABS-->
         </div>
-        <a href="news.html" id="newsAllLink" class="link-arrow whitespace-nowrap text-sm"><span data-i18n="newsAll">Barcha yangiliklarni o‘qish</span><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a href="news.html" id="newsAllLink" class="link-arrow whitespace-nowrap text-[0.9375rem] sm:text-base"><span data-i18n="newsAll">Barcha yangiliklarni o‘qish</span><svg fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg></a>
       </div>
     </div>
     <div id="newsPanel" role="tabpanel" aria-labelledby="nt-latest" class="news-editorial mt-8">
@@ -264,51 +442,135 @@
   <template id="newsCardTpl"><!--NEWSTPL--></template>
 </section>
 
-<!-- ================= 5. UNIVERSITY IN NUMBERS & PARTNERS ================= -->
-<section id="stats" class="bg-surface py-14 lg:py-20" aria-labelledby="stats-title">
-  <div class="container">
-    <div class="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <p class="eyebrow" data-i18n="statsEyebrow">Asosiy ko‘rsatkichlar</p>
-        <h2 id="stats-title" class="h-section mt-3" data-i18n="statsTitle">Universitetning ilmiy va ta’lim ko‘lami</h2>
+<!-- ================= 5. ABOUT UNIVERSITY + 2x2 STATS + PARTNERS (NewUU 3-col block) ================= -->
+<section id="stats" class="relative overflow-hidden bg-surface-2 py-10 sm:py-14 lg:py-20" aria-labelledby="stats-title">
+  <div class="parallax-bg geo-contours-light" data-parallax="64" aria-hidden="true"></div>
+  <div class="container relative">
+    <div class="grid gap-8 lg:grid-cols-12 lg:items-stretch">
+      <div class="flex flex-col justify-between gap-6 lg:col-span-4">
+        <div>
+          <p class="eyebrow" data-i18n="aboutEyebrow">Universitet haqida</p>
+          <h2 id="stats-title" class="h-section mt-3">
+            <span class="text-fg" data-i18n="aboutTitle1">Geologiya va konchilikdagi</span>
+            <span class="text-brand" data-i18n="aboutTitle2">yetakchi ta’lim</span>
+          </h2>
+          <p class="mt-4 text-base leading-relaxed text-fg-2 sm:text-[1.0625rem]" data-i18n="aboutLead">O‘zbekiston Respublikasi Tog‘-kon sanoati va geologiya vazirligi huzuridagi universitet 5 ta ilmiy-tadqiqot instituti va 6 ta mutaxassislik kafedrasini yagona klasterga birlashtiradi.</p>
+          <p class="mt-3 text-sm font-medium text-fg-3" data-i18n="statsNote">5 ta ilmiy-tadqiqot instituti va 6 ta mutaxassislik kafedrasi bilan birgalikda</p>
+        </div>
+        <div>
+          <a href="/universitet_haqida" class="btn-primary rounded-full px-6 text-[0.9375rem] sm:text-base">
+            <span data-i18n="aboutBtn">Universitet haqida</span>
+            <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg>
+          </a>
+        </div>
       </div>
-      <p class="text-sm text-fg-3" data-i18n="statsNote">5 ta ilmiy-tadqiqot instituti va 6 ta mutaxassislik kafedrasi bilan birgalikda</p>
+
+      <div class="lg:col-span-4">
+        <div class="h-full overflow-hidden rounded-2xl border border-line bg-surface p-2 shadow-sm">
+          <div class="h-full overflow-hidden rounded-xl bg-surface-3 aspect-[4/3] lg:aspect-auto lg:min-h-[21rem]">
+            <div class="parallax-frame h-full w-full" data-parallax="22">
+              <img src="assets/photos/campus-1600.jpg" srcset="assets/photos/campus-800.jpg 800w, assets/photos/campus-1600.jpg 1600w" sizes="(min-width: 1024px) 33vw, 100vw" alt="Geologiya fanlari universiteti axborot-resurs markazi" data-i18n-alt="aboutPhotoAlt" width="1600" height="1063" loading="lazy" decoding="async" class="h-full w-full object-cover object-[50%_40%]">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-4">
+        <dl class="grid h-full grid-cols-2 gap-3 sm:gap-4">
+          <!--STATS-->
+        </dl>
+      </div>
     </div>
 
-    <dl class="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-4 lg:gap-6">
-      <!--STATS-->
-    </dl>
-
-    <div class="mt-12 border-t border-line pt-10">
-      <p class="text-xs font-semibold uppercase tracking-wider text-fg-3" data-i18n="partnersTitle">Vazirliklar va strategik sanoat hamkorlari</p>
+    <div class="mt-14 border-t border-line pt-10">
+      <p class="text-sm font-semibold uppercase tracking-wider text-fg-3" data-i18n="partnersTitle">Vazirliklar va strategik sanoat hamkorlari</p>
       <div class="mt-5 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
         <!--PARTNERS-->
+      </div>
+    </div>
+
+    <!-- Interactive Campus & Admissions Contact Card -->
+    <div class="mt-12 rounded-2xl border border-line bg-surface p-6 shadow-xs sm:p-8">
+      <div class="grid gap-6 lg:grid-cols-12 lg:items-center">
+        <div class="lg:col-span-5">
+          <p class="eyebrow" data-i18n="contactEyebrow">Kampus va bog‘lanish</p>
+          <h3 class="mt-2.5 font-serif text-h3 font-medium text-fg" data-i18n="contactTitle">Geologiya shaharchasi va Qabul bo‘limi</h3>
+          <p class="mt-2 text-base text-fg-2" data-i18n="footAddr">Toshkent sh., Mirzo Ulug‘bek tumani, Olimlar ko‘chasi, 64</p>
+        </div>
+        <div class="grid gap-4 sm:grid-cols-3 lg:col-span-7">
+          <a href="tel:+998712090860" class="rounded-xl border border-line bg-surface-2 p-4 transition-colors hover:border-brand">
+            <span class="block text-sm font-medium text-fg-3" data-i18n="contactPhoneLabel">Qabul va ma’lumotxona</span>
+            <span class="mt-1 block font-serif text-lg font-semibold text-fg">+998 71 209 08 60</span>
+            <span class="mt-1 block text-sm text-fg-3" data-i18n="contactHours">Du–Sha: 09:00–18:00</span>
+          </a>
+          <a href="mailto:info@unigeo.uz" class="rounded-xl border border-line bg-surface-2 p-4 transition-colors hover:border-brand">
+            <span class="block text-sm font-medium text-fg-3" data-i18n="contactEmailLabel">Elektron pochta</span>
+            <span class="mt-1 block font-serif text-lg font-semibold text-fg break-all">info@unigeo.uz</span>
+            <span class="mt-1 block text-sm text-fg-3" data-i18n="contactOfficial">Rasmiy murojaatlar</span>
+          </a>
+          <a href="https://maps.google.com/?q=Olimlar+ko'chasi+64,+Toshkent" target="_blank" rel="noopener noreferrer" class="flex flex-col justify-between rounded-xl border border-brand/25 bg-brand-soft p-4 transition-colors hover:border-brand hover:bg-brand hover:text-brand-on group">
+            <span class="text-sm font-semibold text-brand group-hover:text-brand-on" data-i18n="footMapTitle">Geologiya shaharchasi xaritasi</span>
+            <span class="mt-2 inline-flex items-center gap-1.5 text-sm font-semibold text-brand group-hover:text-brand-on">
+              <span data-i18n="contactOpenMap">Xaritada ko‘rish</span>
+              <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><use href="#i-ext"/></svg>
+            </span>
+          </a>
+        </div>
       </div>
     </div>
   </div>
 </section>
 
+<!-- Institute Detail Modal -->
+<div id="instModal" class="fixed inset-0 z-[75] hidden items-center justify-center p-4" role="dialog" aria-modal="true" aria-labelledby="instModalTitle">
+  <div class="absolute inset-0 bg-slate-950/60 backdrop-blur-xs" data-inst-close></div>
+  <div class="relative z-10 w-full max-w-xl rounded-2xl border border-line bg-surface p-6 shadow-2xl sm:p-8">
+    <div class="flex items-start justify-between gap-4">
+      <span id="instModalTag" class="inline-flex rounded-full bg-brand-soft px-3 py-1 text-sm font-semibold text-brand"></span>
+      <button type="button" id="instModalCloseBtn" data-inst-close class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-line text-fg-2 hover:bg-surface-2 hover:text-fg" aria-label="Yopish" data-i18n-aria="menuClose">
+        <svg class="h-5 w-5" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <h3 id="instModalTitle" class="mt-4 font-serif text-2xl font-medium leading-snug text-fg"></h3>
+    <p id="instModalBody" class="mt-3 text-base leading-relaxed text-fg-2"></p>
+    <div class="mt-6 flex flex-wrap items-center justify-end gap-3 border-t border-line pt-5">
+      <button type="button" data-inst-close class="btn-outline text-[0.9375rem]" data-i18n="instClose">Yopish</button>
+      <a id="instModalLink" href="/structure" class="btn-primary text-[0.9375rem]">
+        <span data-i18n="instOpenPage">To‘liq ma’lumotga o‘tish</span>
+        <svg class="h-4 w-4 shrink-0" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg>
+      </a>
+    </div>
+  </div>
+</div>
+
 </main>
 
 <!-- ================= GLOBAL FOOTER ================= -->
-<footer class="on-deep bg-deep text-deep-muted">
-  <div class="container grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
+<footer class="on-deep relative overflow-hidden border-t-2 border-deep-acc/40 bg-deep text-deep-muted">
+  <div class="parallax-bg geo-contours" data-parallax="-34" aria-hidden="true"></div>
+  <div class="container relative grid gap-10 py-14 sm:grid-cols-2 lg:grid-cols-12">
     <div class="lg:col-span-4">
       <div class="flex items-center gap-3">
         <img src="assets/logo.png" alt="" width="48" height="51" class="h-12 w-auto rounded-full bg-white p-0.5" loading="lazy">
         <span class="max-w-[14rem] font-serif text-lg font-medium leading-tight text-deep-fg" data-i18n="uniName">Geologiya fanlari universiteti</span>
       </div>
-      <p class="mt-4 max-w-sm text-sm leading-relaxed text-deep-muted" data-i18n="footDesc">O‘zbekiston Respublikasi Tog‘-kon sanoati va geologiya vazirligi huzuridagi geologiya, konchilik va yer fanlari bo‘yicha yetakchi oliy ta’lim va tadqiqot markazi.</p>
-      <address class="mt-6 space-y-3 text-sm not-italic">
+      <p class="mt-4 max-w-sm text-[0.9375rem] leading-relaxed text-deep-muted" data-i18n="footDesc">O‘zbekiston Respublikasi Tog‘-kon sanoati va geologiya vazirligi huzuridagi geologiya, konchilik va yer fanlari bo‘yicha yetakchi oliy ta’lim va tadqiqot markazi.</p>
+      <address class="mt-6 space-y-3 text-[0.9375rem] not-italic">
         <a href="https://maps.google.com/?q=Olimlar+ko'chasi+64,+Toshkent" target="_blank" rel="noopener noreferrer" class="flex gap-3 transition-colors hover:text-deep-fg"><svg class="mt-0.5 h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><use href="#i-pin"/></svg><span data-i18n="footAddr">Toshkent sh., Mirzo Ulug‘bek tumani, Olimlar ko‘chasi, 64</span></a>
         <a href="tel:+998712090860" class="flex gap-3 transition-colors hover:text-deep-fg"><svg class="mt-0.5 h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><use href="#i-phone"/></svg><span>+998 71 209 08 60</span></a>
         <a href="mailto:info@unigeo.uz" class="flex gap-3 transition-colors hover:text-deep-fg"><svg class="mt-0.5 h-5 w-5 shrink-0" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><use href="#i-mail"/></svg><span>info@unigeo.uz</span></a>
       </address>
+      <div class="mt-6 flex items-center gap-2.5" role="group" aria-label="Ijtimoiy tarmoqlar" data-i18n-aria="socLabel">
+        <a href="https://t.me/gfu_rasmiy_kanali" target="_blank" rel="noopener noreferrer" aria-label="Telegram" data-i18n-aria="socTg" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-deep-line bg-white/[0.04] text-deep-fg transition-colors hover:border-deep-acc hover:bg-deep-acc hover:text-deep-3"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-tg"/></svg></a>
+        <a href="https://www.instagram.com/geologiya_fanlari_universitet/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" data-i18n-aria="socIg" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-deep-line bg-white/[0.04] text-deep-fg transition-colors hover:border-deep-acc hover:bg-deep-acc hover:text-deep-3"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-ig"/></svg></a>
+        <a href="https://www.youtube.com/channel/UCHbNGfH1JzavP51xMmNN_eQ" target="_blank" rel="noopener noreferrer" aria-label="YouTube" data-i18n-aria="socYt" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-deep-line bg-white/[0.04] text-deep-fg transition-colors hover:border-deep-acc hover:bg-deep-acc hover:text-deep-3"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-yt"/></svg></a>
+        <a href="https://www.facebook.com/geoscience.official" target="_blank" rel="noopener noreferrer" aria-label="Facebook" data-i18n-aria="socFb" class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-deep-line bg-white/[0.04] text-deep-fg transition-colors hover:border-deep-acc hover:bg-deep-acc hover:text-deep-3"><svg class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-fb"/></svg></a>
+      </div>
     </div>
 
     <nav aria-label="Universitet" data-i18n-aria="navUni" class="lg:col-span-2">
-      <h2 class="font-semibold text-deep-fg" data-i18n="navUni">Universitet</h2>
-      <ul class="mt-3 space-y-1 text-sm">
+      <h2 class="text-base font-semibold text-deep-fg" data-i18n="navUni">Universitet</h2>
+      <ul class="mt-3 space-y-1 text-[0.9375rem]">
         <li><a class="inline-flex min-h-[36px] items-center hover:text-deep-fg hover:underline" href="/rektorat" data-i18n="nUniLeadership">Rahbariyat</a></li>
         <li><a class="inline-flex min-h-[36px] items-center hover:text-deep-fg hover:underline" href="/structure" data-i18n="nUniStruct">Tuzilma</a></li>
         <li><a class="inline-flex min-h-[36px] items-center hover:text-deep-fg hover:underline" href="/meyoriyhujjatlar" data-i18n="footDocs">Hujjatlar</a></li>
@@ -317,8 +579,8 @@
     </nav>
 
     <nav aria-label="Ta’lim va Ilm-fan" data-i18n-aria="footEduSci" class="lg:col-span-3">
-      <h2 class="font-semibold text-deep-fg" data-i18n="footEduSci">Ta’lim va Ilm-fan</h2>
-      <ul class="mt-3 space-y-1 text-sm">
+      <h2 class="text-base font-semibold text-deep-fg" data-i18n="footEduSci">Ta’lim va Ilm-fan</h2>
+      <ul class="mt-3 space-y-1 text-[0.9375rem]">
         <li><a class="inline-flex min-h-[36px] items-center hover:text-deep-fg hover:underline" href="#dasturlar" data-i18n="footBach">Bakalavriat</a></li>
         <li><a class="inline-flex min-h-[36px] items-center hover:text-deep-fg hover:underline" href="#dasturlar" data-i18n="footMast">Magistratura</a></li>
         <li><a class="inline-flex min-h-[36px] items-center hover:text-deep-fg hover:underline" href="/ilmiyfaoliyat" data-i18n="footPhd">Doktorantura</a></li>
@@ -327,18 +589,25 @@
     </nav>
 
     <nav aria-label="Tezkor havolalar" data-i18n-aria="footQuick" class="lg:col-span-3">
-      <h2 class="font-semibold text-deep-fg" data-i18n="footQuick">Tezkor havolalar</h2>
-      <ul class="mt-3 space-y-1 text-sm">
+      <h2 class="text-base font-semibold text-deep-fg" data-i18n="footQuick">Tezkor havolalar</h2>
+      <ul class="mt-3 space-y-1 text-[0.9375rem]">
         <li><a class="inline-flex min-h-[36px] items-center hover:text-deep-fg hover:underline" href="/hemis" data-i18n="uHemis">HEMIS</a></li>
         <li><a class="inline-flex min-h-[36px] items-center hover:text-deep-fg hover:underline" href="/elektron-kutubxona" data-i18n="uLib">E-Kutubxona</a></li>
         <li><a class="inline-flex min-h-[36px] items-center hover:text-deep-fg hover:underline" href="https://murojaat.unigeo.uz/" target="_blank" rel="noopener noreferrer" data-i18n="uReception">Virtual qabulxona</a></li>
         <li><a class="inline-flex min-h-[36px] items-center hover:text-deep-fg hover:underline" href="news.html" data-i18n="newsEyebrow">Matbuot xizmati</a></li>
       </ul>
       <div class="mt-4 flex flex-wrap gap-2">
-        <a href="https://lms.unigeo.uz/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full border border-deep-line px-3 py-1 text-xs font-medium text-deep-fg/90 transition-colors hover:border-deep-acc hover:text-deep-acc">LMS</a>
-        <a href="https://my.gov.uz/uz" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full border border-deep-line px-3 py-1 text-xs font-medium text-deep-fg/90 transition-colors hover:border-deep-acc hover:text-deep-acc">my.gov.uz</a>
-        <a href="https://uz.wikipedia.org/wiki/Geologiya_fanlari_universiteti" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full border border-deep-line px-3 py-1 text-xs font-medium text-deep-fg/90 transition-colors hover:border-deep-acc hover:text-deep-acc">Wikipedia</a>
+        <a href="https://lms.unigeo.uz/" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full border border-deep-line px-3.5 py-1 text-sm font-medium text-deep-fg/90 transition-colors hover:border-deep-acc hover:text-deep-acc">LMS</a>
+        <a href="https://my.gov.uz/uz" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full border border-deep-line px-3.5 py-1 text-sm font-medium text-deep-fg/90 transition-colors hover:border-deep-acc hover:text-deep-acc">my.gov.uz</a>
+        <a href="https://uz.wikipedia.org/wiki/Geologiya_fanlari_universiteti" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full border border-deep-line px-3.5 py-1 text-sm font-medium text-deep-fg/90 transition-colors hover:border-deep-acc hover:text-deep-acc">Wikipedia</a>
       </div>
+      <a href="https://maps.google.com/?q=Olimlar+ko'chasi+64,+Toshkent" target="_blank" rel="noopener noreferrer" class="mt-5 flex items-center justify-between gap-3 rounded-xl border border-deep-line bg-white/[0.04] px-3.5 py-3 text-sm transition-colors hover:border-deep-acc hover:bg-white/[0.08]">
+        <span class="min-w-0">
+          <span class="block font-semibold text-deep-fg" data-i18n="footMapTitle">Geologiya shaharchasi xaritasi</span>
+          <span class="mt-0.5 block truncate text-deep-muted" data-i18n="footMapSub">Olimlar ko‘chasi, 64 — xaritada ochish</span>
+        </span>
+        <svg class="h-4 w-4 shrink-0 text-deep-acc" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><use href="#i-ext"/></svg>
+      </a>
     </nav>
   </div>
 

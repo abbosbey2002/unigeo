@@ -1,13 +1,23 @@
-# Task: Redesign Hero Section (`unigeo.uz` Content + `unimelb.edu.au` Layout)
-Inspect the current Hero component in the codebase. Keep the core institutional identity and text from `unigeo.uz`, but restructure the layout to eliminate overlapping text and match `unimelb.edu.au`'s editorial precision.
+# 02 — Hero Section (`newuu.uz` 2-Column Split + Quick-Access Cards)
 
-## Requirements:
-1. **Layout Structure:**
-   - Asymmetric split or full-bleed editorial banner with a dedicated left-aligned content container (`max-width: 1280px`) and a controlled dark/brand gradient overlay ONLY behind the text area so contrast ratio exceeds WCAG AA (4.5:1) on all screen sizes.
-   - Zero text overlapping edges or floating elements colliding on mobile/tablet.
-2. **Content:**
-   - Institutional badge/eyebrow: "O‘zbekiston Respublikasi Tog‘-kon sanoati va geologiya vazirligi huzuridagi..." (keep concise).
-   - Main H1 Headline: Clear, authoritative university title/motto from the current codebase.
-   - Short 2-line subtitle describing the university's mission in geological sciences and modern research.
-   - **Quick-Action Pills / Buttons at the bottom of the Hero:** 3 clear CTAs representing the main user paths (`Yo‘nalishlar va Qabul`, `Ilmiy tadqiqotlar`, `Universitet haqida`).
-3. **Imagery:** Use the best existing campus/geology image from the repo or a high-res geological research/campus placeholder with `object-cover` and smooth loading (no blocking black preloader screen).
+## Objective
+Redesign the Hero section to follow `newuu.uz`'s signature asymmetric 2-column layout over a full-bleed atmospheric campus backdrop—pairing bold institutional storytelling on the left with 4 stacked quick-access academic cards on the right.
+
+## Specifications
+1. **Backdrop & Scrim:**
+   - Full-bleed campus image (`assets/photos/campus-1600.jpg` + `campus-800.jpg` `srcset`, `object-cover`, `fetchpriority="high"`, zero blocking preloader).
+   - Deep forest-green gradient scrim (`#07281C` / `#0B3A28`) providing `>= 7:1` contrast behind all text and cards across desktop, tablet, and mobile.
+
+2. **Left Column (`lg:col-span-7`):**
+   - **Institutional Pill Eyebrow:** `"Geologiya fanlari universiteti"` (concise, warm gold border/accent).
+   - **Two-Tone Display H1:** Bold serif headline (`"Yer qa’ri sirlaridan — kelajak texnologiyalari sari"`) with `"kelajak texnologiyalari sari"` highlighted in warm gold `#E2B45A`.
+   - **Subtitle (2–3 lines max):** Highlights fundamental science, 5 research institutes, and mountain field expeditions.
+   - **Primary CTA Pill:** `"Universitet haqida →"` (NewUU-style gradient pill button) + secondary `"Qabul yo‘riqnomasi"` outline pill.
+
+3. **Right Column (`lg:col-span-5`) — 4 Quick-Access Program Cards (NewUU Motif):**
+   - 4 vertically stacked horizontal cards on desktop (clean `2x2` grid on mobile/tablet—never hidden on mobile!):
+     1. **Bakalavriat** — *11 ta yo‘nalishni ko‘rish* (`#dasturlar`)
+     2. **Magistratura** — *6 ta mutaxassislikni ko‘rish* (`#dasturlar`)
+     3. **Qo‘shma dasturlar** — *5 ta xalqaro dastur* (`#dasturlar`)
+     4. **Ilm-fan va Tadqiqotlar** — *5 ta ilmiy institut va poligon* (`#ilm-fan`)
+   - **Card Styling:** Translucent deep-emerald / mineral-teal / slate-green surface with crisp `1px` border, white rounded icon badge on left, title + 1-line subtitle, subtle watermark icon + `→` arrow on right, smooth hover lift.
